@@ -1,0 +1,2574 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>터치명함 | 친환경 스마트 전자명함</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    :root {
+      --bg-pc: radial-gradient(circle at 20% 20%, #dbeafe 0%, #e0f2fe 35%, #cbd5e1 100%);
+      --bg-app: #f3f6f9;
+      --bg-card: #ffffff;
+      --bg-soft: #f8fafc;
+      --bg-pill: #eef2f6;
+      --text-main: #111827;
+      --text-sub: #4b5563;
+      --text-muted: #6b7280;
+      --border: #e5e7eb;
+      --primary: #14532d;
+      --primary-light: #16a34a;
+      --primary-soft: #dcfce7;
+      --navy: #172554;
+      --naver: #03c75a;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      --dock-bg: rgba(255, 255, 255, 0.94);
+    }
+
+    body.dark {
+      --bg-pc: radial-gradient(circle at 20% 20%, #0f172a 0%, #020617 70%, #000000 100%);
+      --bg-app: #0b1120;
+      --bg-card: #151e32;
+      --bg-soft: #1e293b;
+      --bg-pill: #253349;
+      --text-main: #f8fafc;
+      --text-sub: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border: #283548;
+      --primary: #22c55e;
+      --primary-light: #4ade80;
+      --primary-soft: rgba(34, 197, 94, 0.16);
+      --navy: #3b82f6;
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+      --dock-bg: rgba(21, 30, 50, 0.94);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg-pc);
+      background-attachment: fixed;
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    /* PC 뒷배경 장식 */
+    .pc-backdrop-decor {
+      display: none;
+    }
+    @media (min-width: 768px) {
+      .pc-backdrop-decor {
+        display: block;
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: 0;
+      }
+      .pc-orb {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(70px);
+        opacity: 0.45;
+      }
+      .pc-orb.one { width: 420px; height: 420px; background: #34d399; top: -80px; left: 8%; }
+      .pc-orb.two { width: 380px; height: 380px; background: #38bdf8; bottom: -60px; right: 10%; }
+      .pc-side-info {
+        position: fixed;
+        left: 40px;
+        bottom: 40px;
+        z-index: 1;
+        background: var(--dock-bg);
+        backdrop-filter: blur(12px);
+        padding: 16px 20px;
+        border-radius: 18px;
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow);
+        max-width: 240px;
+        font-size: 13px;
+        color: var(--text-sub);
+        line-height: 1.5;
+      }
+      .pc-side-info strong { color: var(--text-main); display: block; margin-bottom: 4px; font-size: 14px; }
+    }
+    @media (max-width: 1080px) {
+      .pc-side-info { display: none; }
+    }
+
+    /* 메인 앱 컨테이너 */
+    .app-shell {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 440px;
+      min-height: 100vh;
+      background: var(--bg-app);
+      box-shadow: 0 0 50px rgba(0, 0, 0, 0.18);
+      padding-bottom: 105px;
+      transition: background 0.3s ease;
+    }
+    @media (min-width: 520px) {
+      .app-shell {
+        margin: 20px 0;
+        border-radius: 28px;
+        overflow: hidden;
+        border: 1px solid var(--border);
+      }
+    }
+
+    /* 상단 헤더 */
+    .top-banner {
+      padding: 12px 16px 10px;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+    }
+    .eco-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      color: var(--primary-light);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .top-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .icon-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text-main);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 14px;
+      transition: transform 0.15s;
+    }
+    .icon-btn:active { transform: scale(0.92); }
+    .sub-promo-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .promo-copy {
+      font-size: 12px;
+      line-height: 1.35;
+      color: var(--text-sub);
+    }
+    .promo-copy strong { color: var(--text-main); display: block; font-size: 13px; }
+    .point-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 12px;
+      border: 1px solid rgba(22, 163, 74, 0.25);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* 공통 카드 섹션 */
+    .section-card {
+      background: var(--bg-card);
+      margin: 12px 14px;
+      border-radius: 20px;
+      padding: 18px 16px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+    .section-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: var(--bg-pill);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+    .mini-btn {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text-sub);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* 히어로 카드 + 슬라이더 */
+    .hero-card {
+      background: var(--bg-card);
+      margin: 12px 14px;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+    .slider-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3.8;
+      background: #1e293b;
+      overflow: hidden;
+    }
+    .slides-track {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+    .slide-item {
+      min-width: 100%;
+      height: 100%;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .slide-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .slide-caption-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 28px 16px 12px;
+      background: linear-gradient(to top, rgba(0,0,0,0.68), transparent);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .floating-stat {
+      position: absolute;
+      top: 12px;
+      z-index: 5;
+      background: rgba(15, 23, 42, 0.62);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .floating-stat.like { left: 12px; }
+    .floating-stat.like.liked { background: rgba(225, 29, 72, 0.85); }
+    .floating-stat.share { right: 12px; }
+    .slide-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.42);
+      color: #fff;
+      border: none;
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 4;
+    }
+    .slide-arrow.prev { left: 10px; }
+    .slide-arrow.next { right: 10px; }
+
+    .slogan-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px 8px;
+      gap: 10px;
+    }
+    .slogan-text {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    body.dark .slogan-text { color: #60a5fa; }
+    .slide-dots { display: flex; gap: 5px; }
+    .slide-dot {
+      width: 7px; height: 7px; border-radius: 99px; background: var(--border); cursor: pointer; transition: all 0.2s;
+    }
+    .slide-dot.active { width: 18px; background: var(--navy); }
+
+    .profile-head {
+      padding: 6px 16px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .profile-org { font-size: 13px; font-weight: 700; color: var(--text-sub); }
+    .profile-role { font-size: 12.5px; color: var(--text-muted); margin-top: 2px; }
+    .profile-name { font-size: 27px; font-weight: 800; margin-top: 4px; letter-spacing: -0.5px; }
+    .profile-actions { display: flex; flex-direction: column; gap: 7px; min-width: 112px; }
+    .btn-primary {
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+    .btn-outline {
+      background: var(--bg-soft);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    /* 연락처 리스트 */
+    .contact-list { padding: 0 16px 16px; display: flex; flex-direction: column; gap: 9px; }
+    .contact-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 12px;
+      text-decoration: none;
+      color: var(--text-main);
+      gap: 10px;
+      cursor: pointer;
+    }
+    .contact-left { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .contact-ico {
+      width: 36px; height: 36px; border-radius: 11px; background: var(--bg-card);
+      border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0;
+    }
+    .contact-label { font-size: 11px; color: var(--text-muted); }
+    .contact-val { font-size: 14px; font-weight: 700; word-break: keep-all; }
+    .call-chip {
+      background: var(--navy);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 7px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* 주요 알림 */
+    .notice-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .notice-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 13.5px;
+      color: var(--text-sub);
+      line-height: 1.45;
+      padding: 8px 10px;
+      background: var(--bg-soft);
+      border-radius: 11px;
+    }
+    .notice-dot {
+      color: var(--primary-light);
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    /* 네이버페이 배너 */
+    .npay-bar {
+      margin: 12px 14px;
+      background: var(--naver);
+      color: #fff;
+      border-radius: 16px;
+      padding: 13px 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 8px 20px rgba(3, 199, 90, 0.25);
+    }
+    .npay-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 14.5px;
+      cursor: pointer;
+    }
+    .npay-logo {
+      background: #fff;
+      color: #03c75a;
+      font-weight: 900;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 13px;
+    }
+    .npay-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .npay-actions button {
+      background: rgba(255,255,255,0.16);
+      border: none;
+      color: #fff;
+      padding: 5px 9px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* 서비스 4열 그리드 */
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px 8px;
+    }
+    .service-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      background: none;
+      border: none;
+      color: var(--text-main);
+      cursor: pointer;
+      position: relative;
+    }
+    .service-ico {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      transition: transform 0.15s;
+    }
+    .service-item:active .service-ico { transform: scale(0.92); }
+    .service-label { font-size: 11.5px; font-weight: 600; color: var(--text-sub); text-align: center; }
+    .admin-tag {
+      position: absolute;
+      top: -4px;
+      right: 6px;
+      background: #ef4444;
+      color: #fff;
+      font-size: 9px;
+      font-weight: 800;
+      padding: 2px 5px;
+      border-radius: 99px;
+    }
+
+    /* 주요 플랫폼 그리드 */
+    .platform-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .platform-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 12px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .platform-ico { font-size: 18px; }
+
+    /* 매거진 4개 카테고리 (꿀팁/꿀템/핫이슈/사는이야기) */
+    .board-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .board-cat-card {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 14px 12px;
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.15s;
+    }
+    .board-cat-card:active { transform: scale(0.97); }
+    .board-cat-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-size: 20px; }
+    .board-cat-count { font-size: 11px; font-weight: 700; color: var(--primary-light); background: var(--primary-soft); padding: 2px 7px; border-radius: 99px; }
+    .board-cat-name { font-size: 14px; font-weight: 800; color: var(--text-main); }
+    .board-cat-desc { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; }
+
+    /* 다가오는 일정 */
+    .event-list { display: flex; flex-direction: column; gap: 10px; }
+    .event-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      cursor: pointer;
+    }
+    .date-badge {
+      width: 44px;
+      height: 46px;
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .date-badge .m { font-size: 10px; color: var(--navy); font-weight: 700; }
+    .date-badge .d { font-size: 17px; font-weight: 800; color: var(--text-main); line-height: 1.1; }
+    .event-info { flex: 1; min-width: 0; }
+    .event-title { font-size: 13.5px; font-weight: 700; color: var(--text-main); display: flex; align-items: center; gap: 6px; }
+    .event-meta { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+    .tag-sample { background: #fef3c7; color: #b45309; font-size: 10px; padding: 1px 6px; border-radius: 6px; font-weight: 700; }
+
+    /* 하단 홍보 배너 */
+    .promo-footer-banner {
+      margin: 14px;
+      border-radius: 20px;
+      padding: 20px 18px;
+      background: linear-gradient(135deg, #064e3b 0%, #0f766e 55%, #1e3a8a 100%);
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+    .promo-footer-banner h3 { font-size: 17px; font-weight: 800; margin-bottom: 4px; }
+    .promo-footer-banner p { font-size: 12.5px; opacity: 0.88; margin-bottom: 14px; line-height: 1.45; }
+    .promo-footer-btn {
+      width: 100%;
+      padding: 12px;
+      border-radius: 13px;
+      border: none;
+      background: #fff;
+      color: #064e3b;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    /* 푸터 */
+    .app-footer {
+      text-align: center;
+      padding: 12px 16px 24px;
+      color: var(--text-muted);
+      font-size: 12px;
+      line-height: 1.7;
+    }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 8px;
+    }
+    .footer-links button {
+      background: none;
+      border: none;
+      color: var(--text-sub);
+      text-decoration: underline;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .company-detail {
+      display: none;
+      margin-top: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      font-size: 11.5px;
+    }
+    .company-detail.open { display: block; }
+
+    /* 하단 고정 독 (9번 요구사항) */
+    .bottom-dock {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 440px;
+      background: var(--dock-bg);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      align-items: center;
+      padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
+      z-index: 40;
+    }
+    .dock-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      background: none;
+      border: none;
+      color: var(--text-sub);
+      font-size: 10.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .dock-item .ico { font-size: 19px; }
+    .dock-share-center {
+      margin-top: -22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      background: none;
+      border: none;
+      color: var(--navy);
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    body.dark .dock-share-center { color: #60a5fa; }
+    .dock-share-circle {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      box-shadow: 0 6px 18px rgba(23, 37, 84, 0.35);
+      border: 3px solid var(--bg-card);
+    }
+
+    /* 모달 공통 */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .modal-backdrop.open { display: flex; }
+    @media (min-width: 520px) {
+      .modal-backdrop { align-items: center; padding: 16px; }
+    }
+    .modal-sheet {
+      width: 100%;
+      max-width: 440px;
+      max-height: 90vh;
+      background: var(--bg-card);
+      color: var(--text-main);
+      border-radius: 24px 24px 0 0;
+      overflow-y: auto;
+      padding: 20px 18px 24px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+      animation: slideUp 0.22s ease;
+    }
+    @media (min-width: 520px) {
+      .modal-sheet { border-radius: 24px; }
+    }
+    @keyframes slideUp {
+      from { transform: translateY(30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .modal-title { font-size: 18px; font-weight: 800; }
+    .close-x {
+      width: 34px; height: 34px; border-radius: 50%; border: none;
+      background: var(--bg-pill); color: var(--text-main); font-size: 18px; cursor: pointer;
+    }
+
+    /* 폼 요소 */
+    .form-group { margin-bottom: 12px; }
+    .form-label { display: block; font-size: 12.5px; font-weight: 700; color: var(--text-sub); margin-bottom: 5px; }
+    .form-input, .form-textarea, .form-select {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text-main);
+      font-size: 14px;
+      font-family: inherit;
+    }
+    .form-textarea { min-height: 80px; resize: vertical; }
+    .full-btn {
+      width: 100%;
+      padding: 13px;
+      border-radius: 14px;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+
+    /* 공유 팝업 (이미지 4 스타일) */
+    .kakao-preview-box {
+      background: #bacee0;
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: flex-end;
+      align-items: flex-end;
+      gap: 8px;
+    }
+    .kakao-preview-time { font-size: 11px; color: #334155; }
+    .kakao-card {
+      width: 220px;
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      color: #111827;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .kakao-card-img {
+      height: 110px;
+      background: linear-gradient(135deg, #14532d, #0f766e);
+      color: #fff;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .kakao-card-body { padding: 10px 12px; font-size: 12px; }
+    .share-channels {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+    .share-ch-btn {
+      background: none; border: none; color: var(--text-main); cursor: pointer; font-size: 12px; font-weight: 600;
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+    }
+    .share-ch-ico {
+      width: 48px; height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800;
+    }
+    .qr-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+    #qrcode { background: #fff; padding: 6px; border-radius: 8px; flex-shrink: 0; }
+
+    /* 언어 선택 팝업 (이미지 5 스타일) */
+    .lang-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .lang-option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 12px;
+      border-radius: 14px;
+      background: var(--bg-soft);
+      border: 2px solid transparent;
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+    .lang-option.active { border-color: var(--primary); background: var(--primary-soft); }
+    .lang-badge {
+      width: 30px; height: 30px; border-radius: 9px; color: #fff; font-weight: 800; font-size: 13px;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+
+    /* 달력 팝업 (이미지 2, 3 스타일) */
+    .cal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .cal-nav { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 800; }
+    .cal-nav button { background: none; border: none; color: var(--text-main); font-size: 18px; cursor: pointer; padding: 4px 8px; }
+    .cal-today-btn { background: var(--primary); color: #fff; border: none; border-radius: 10px; padding: 6px 12px; font-weight: 700; cursor: pointer; font-size: 12.5px; }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
+    .cal-dow { font-size: 12px; font-weight: 700; color: var(--text-muted); padding: 6px 0; }
+    .cal-dow.sun { color: #ef4444; }
+    .cal-dow.sat { color: #3b82f6; }
+    .cal-day {
+      min-height: 52px;
+      border-radius: 12px;
+      padding: 5px 2px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      border: 2px solid transparent;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .cal-day.other { opacity: 0.35; }
+    .cal-day.selected { border-color: var(--primary); background: var(--primary-soft); }
+    .cal-day .num { width: 24px; height: 24px; border-radius: 7px; display: flex; align-items: center; justify-content: center; }
+    .cal-day.has-ev .num { background: var(--primary); color: #fff; }
+    .cal-mini-tag { font-size: 9px; background: #fef3c7; color: #92400e; border-radius: 4px; padding: 1px 3px; max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+    .cal-detail-box {
+      margin-top: 14px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+    }
+    .cal-action-links { display: flex; gap: 14px; margin-top: 10px; font-size: 12.5px; font-weight: 700; }
+    .cal-action-links button, .cal-action-links a {
+      background: none; border: none; color: var(--primary-light); cursor: pointer; text-decoration: none; padding: 0; font-size: 12.5px; font-weight: 700;
+    }
+
+    /* 탭 & 게시판 */
+    .tab-row { display: flex; gap: 6px; margin-bottom: 14px; overflow-x: auto; padding-bottom: 2px; }
+    .tab-chip {
+      padding: 7px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg-soft);
+      color: var(--text-sub); font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
+    }
+    .tab-chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .post-card {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px;
+      margin-bottom: 10px;
+    }
+    .post-title { font-size: 14.5px; font-weight: 800; cursor: pointer; color: var(--text-main); margin-bottom: 4px; }
+    .post-meta { font-size: 11.5px; color: var(--text-muted); display: flex; justify-content: space-between; margin-bottom: 8px; }
+    .post-summary {
+      display: none;
+      font-size: 13px;
+      color: var(--text-sub);
+      line-height: 1.55;
+      padding: 10px;
+      background: var(--bg-card);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      border: 1px solid var(--border);
+    }
+    .post-summary.open { display: block; }
+    .post-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .post-btn {
+      padding: 5px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-card);
+      color: var(--text-sub); font-size: 11.5px; font-weight: 700; cursor: pointer; text-decoration: none;
+    }
+    .pagination { display: flex; justify-content: center; gap: 6px; margin-top: 12px; }
+    .page-btn {
+      width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--bg-soft); color: var(--text-main); font-weight: 700; cursor: pointer;
+    }
+    .page-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    /* AI 비서 */
+    .ai-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0; }
+    .ai-btn {
+      padding: 10px 6px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg-soft);
+      color: var(--text-main); font-size: 12px; font-weight: 700; cursor: pointer; text-align: center;
+      text-decoration: none;
+    }
+    .toast {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.92);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      z-index: 200;
+      display: none;
+    }
+    .toast.show { display: block; }
+  </style>
+</head>
+<body>
+  <!-- PC 뒷배경 장식 (0번 요구사항) -->
+  <div class="pc-backdrop-decor">
+    <div class="pc-orb one"></div>
+    <div class="pc-orb two"></div>
+  </div>
+  <div class="pc-side-info">
+    <strong>🌿 친환경 터치명함</strong>
+    PC에서도 모바일과 동일한 감성으로 명함을 확인하고 QR코드로 즉시 전달할 수 있습니다.<br><br>
+    <span id="pcModeLabel">☀️ 깔끔한 라이트 모드</span>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <main class="app-shell">
+    <!-- 상단 친환경 배너 & 테마/언어/포인트 -->
+    <header class="top-banner">
+      <div class="eco-row">
+        <span data-i18n="ecoMsg">🌿 종이명함은 만들 때 자연훼손! 나눌 때 환경오염!</span>
+        <div class="top-controls">
+          <button class="icon-btn" id="themeToggleBtn" title="라이트/다크 테마 전환">🌙</button>
+          <button class="icon-btn" onclick="openLangModal()" title="언어 변환">🌐</button>
+        </div>
+      </div>
+      <div class="sub-promo-row">
+        <div class="promo-copy">
+          <span data-i18n="promoLine1">터치명함 1장 전달하면</span>
+          <strong data-i18n="promoLine2">에코포인트(LTE) 자동 적립</strong>
+        </div>
+        <button class="point-pill" onclick="openAdModal()">
+          <span>🪙</span>
+          <span id="pointDisplay">1,250 P</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 1. 중앙 이미지 슬라이드 & 좋아요/공유 & 프로필 & 2. 연락처 -->
+    <section class="hero-card">
+      <div class="slider-wrap" id="sliderWrap">
+        <button class="floating-stat like" id="likeBtn" onclick="toggleLike()">
+          <span>❤️</span> <span id="likeCount">148</span>
+        </button>
+        <button class="floating-stat share" onclick="openShareModal()">
+          <span>🔗</span> <span id="shareCount">36</span>
+        </button>
+
+        <div class="slides-track" id="slidesTrack"></div>
+
+        <button class="slide-arrow prev" onclick="moveSlide(-1)">‹</button>
+        <button class="slide-arrow next" onclick="moveSlide(1)">›</button>
+      </div>
+
+      <div class="slogan-bar">
+        <div class="slogan-text" id="cardSlogan">세상을 비추는 등대가 되겠습니다!</div>
+        <div class="slide-dots" id="slideDots"></div>
+      </div>
+
+      <div class="profile-head">
+        <div>
+          <div class="profile-org" id="cardCompany">Weekly아시아경제</div>
+          <div class="profile-role" id="cardRole">대표이사 / 발행인</div>
+          <div class="profile-name" id="cardName">오성령</div>
+        </div>
+        <div class="profile-actions">
+          <button class="btn-primary" onclick="openShareModal()" data-i18n="sendCard">✈️ 명함 보내기</button>
+          <button class="btn-outline" onclick="downloadVCard()" data-i18n="saveCard">🔖 명함 저장</button>
+        </div>
+      </div>
+
+      <div class="contact-list">
+        <a class="contact-row" id="phoneLink" href="tel:01030898859">
+          <div class="contact-left">
+            <div class="contact-ico">📞</div>
+            <div>
+              <div class="contact-label" data-i18n="phoneLabel">전화번호</div>
+              <div class="contact-val" id="cardPhone">010-3089-8859</div>
+            </div>
+          </div>
+          <span class="call-chip" data-i18n="callNow">전화 걸기</span>
+        </a>
+
+        <a class="contact-row" id="emailLink" href="mailto:osr@weeklyasia.kr">
+          <div class="contact-left">
+            <div class="contact-ico">✉️</div>
+            <div>
+              <div class="contact-label" data-i18n="emailLabel">이메일</div>
+              <div class="contact-val" id="cardEmail">osr@weeklyasia.kr</div>
+            </div>
+          </div>
+          <span style="color:var(--text-muted)">›</span>
+        </a>
+
+        <a class="contact-row" id="addressLink" target="_blank" rel="noopener">
+          <div class="contact-left">
+            <div class="contact-ico">📍</div>
+            <div>
+              <div class="contact-label" data-i18n="addrLabel">주소 (네이버 지도 연결)</div>
+              <div class="contact-val" id="cardAddress">서울시 구로구 구로디지털단지 에이스타워1차 409호</div>
+            </div>
+          </div>
+          <span style="color:var(--text-muted)">›</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 3. 주요 알림 (기존 주요 약력 -> 주요 알림) -->
+    <section class="section-card">
+      <div class="section-head">
+        <div class="section-title">
+          <span class="section-badge">🔔</span>
+          <span data-i18n="noticeTitle">주요 알림</span>
+        </div>
+        <button class="mini-btn admin-only" style="display:none" onclick="openEditNotices()">편집</button>
+      </div>
+      <ul class="notice-list" id="noticeList"></ul>
+    </section>
+
+    <!-- 4. 네이버페이 연결하기 -->
+    <div class="npay-bar">
+      <div class="npay-left" onclick="openNaverPayAction('connect')">
+        <span class="npay-logo">N pay</span>
+        <span id="npayStatusText" data-i18n="npayConnect">연결하기</span>
+      </div>
+      <div class="npay-actions">
+        <button onclick="openNaverPayAction('송금')" data-i18n="npaySend">송금</button>
+        <button onclick="openNaverPayAction('내역')" data-i18n="npayHistory">내역</button>
+        <button onclick="openNaverPayAction('결제')" data-i18n="npayPay">결제</button>
+      </div>
+    </div>
+
+    <!-- 5. 주요 서비스 -->
+    <section class="section-card">
+      <div class="section-head">
+        <div class="section-title">
+          <span class="section-badge">🎛️</span>
+          <span data-i18n="serviceTitle">주요 서비스</span>
+        </div>
+        <span style="font-size:11.5px; color:var(--text-muted)" data-i18n="touchToUse">터치해서 바로 이용</span>
+      </div>
+      <div class="service-grid">
+        <button class="service-item" onclick="doAttendance()">
+          <div class="service-ico">📅</div>
+          <span class="service-label" data-i18n="srvCheckin">출석체크</span>
+        </button>
+        <button class="service-item" onclick="openCardBook()">
+          <div class="service-ico">📒</div>
+          <span class="service-label" data-i18n="srvCardbook">내 명함첩</span>
+        </button>
+        <button class="service-item" onclick="openCreateCard()">
+          <span class="admin-tag">관리자</span>
+          <div class="service-ico">✏️</div>
+          <span class="service-label" data-i18n="srvCreate">명함 만들기</span>
+        </button>
+        <button class="service-item" onclick="openGiftModal()">
+          <div class="service-ico">🎁</div>
+          <span class="service-label" data-i18n="srvGift">톡선물하기</span>
+        </button>
+        <button class="service-item" onclick="openAiModal()">
+          <div class="service-ico">🤖</div>
+          <span class="service-label" data-i18n="srvAi">AI 비서</span>
+        </button>
+        <button class="service-item" onclick="openVideoModal()">
+          <div class="service-ico">🎬</div>
+          <span class="service-label" data-i18n="srvVideo">홍보영상</span>
+        </button>
+        <button class="service-item" onclick="openAdModal()">
+          <div class="service-ico">📺</div>
+          <span class="service-label" data-i18n="srvAd">광고보기</span>
+        </button>
+        <button class="service-item" onclick="openOpenTalk()">
+          <div class="service-ico">💬</div>
+          <span class="service-label" data-i18n="srvTalk">오픈톡가기</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 6. 주요 플랫폼 바로가기 (관리자에서 수정 가능) -->
+    <section class="section-card">
+      <div class="section-head">
+        <div class="section-title">
+          <span class="section-badge">🌐</span>
+          <span data-i18n="platformTitle">주요 플랫폼 바로가기</span>
+        </div>
+        <button class="mini-btn admin-only" style="display:none" onclick="openEditPlatforms()">관리자 수정</button>
+      </div>
+      <div class="platform-grid" id="platformGrid"></div>
+    </section>
+
+    <!-- 6-1. 꿀팁정보 / 꿀템정보 / 핫이슈 / 사는이야기 -->
+    <section class="section-card">
+      <div class="section-head">
+        <div class="section-title">
+          <span class="section-badge">📰</span>
+          <span data-i18n="magazineTitle">커뮤니티 & 정보 매거진</span>
+        </div>
+        <button class="mini-btn admin-only" style="display:none" onclick="openAddPostModal()">+ 글 등록</button>
+      </div>
+      <div class="board-grid" id="boardCategoryGrid"></div>
+    </section>
+
+    <!-- 7. 다가오는 일정 (메인 3개 + 일정표 보기 달력 팝업) -->
+    <section class="section-card">
+      <div class="section-head">
+        <div class="section-title">
+          <span class="section-badge">📆</span>
+          <span data-i18n="scheduleTitle">다가오는 일정</span>
+        </div>
+        <button class="mini-btn" onclick="openCalendarModal()" data-i18n="viewCalendar">일정표 보기</button>
+      </div>
+      <div class="event-list" id="mainEventList"></div>
+    </section>
+
+    <!-- 하단 배너 -->
+    <section class="promo-footer-banner">
+      <h3>종이 대신, 나도 이런 명함</h3>
+      <p>모바일로 바로 전달하고 광고·정보·일정까지 한 번에 홍보하는 나만의 스마트 전자명함을 만들어 보세요.</p>
+      <button class="promo-footer-btn" onclick="openCreateCard()">스마트 명함 제작 문의 / 만들기</button>
+    </section>
+
+    <!-- 8. 하단 개인정보보호, 로그인 기능 -->
+    <footer class="app-footer">
+      <div>종이명함은 만들 때 자연훼손! 종이명함은 나눌 때 환경오염!</div>
+      <strong>친환경 전자명함 플랫폼 / 터치명함 스튜디오</strong><br>
+      <button style="background:none;border:none;color:var(--text-sub);cursor:pointer;font-size:12px;margin-top:4px" onclick="document.getElementById('companyDetail').classList.toggle('open')">회사 정보 ▾</button>
+      <div class="company-detail" id="companyDetail">
+        상호: Weekly아시아경제 | 대표: 오성령<br>
+        주소: 서울시 구로구 구로디지털단지 에이스타워1차 409호<br>
+        문의: 010-3089-8859 / osr@weeklyasia.kr
+      </div>
+      <div class="footer-links">
+        <button onclick="openPrivacyModal()">개인정보 처리방침</button>
+        <button id="loginFooterBtn" onclick="openAuthModal('login')">로그인 / 관리자</button>
+      </div>
+      <div id="loggedUserStatus" style="margin-top:6px; font-weight:700; color:var(--primary-light)"></div>
+    </footer>
+  </main>
+
+  <!-- 9. 제일 하단 공유 + 메뉴 나열 -->
+  <nav class="bottom-dock">
+    <button class="dock-item" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+      <span class="ico">🪪</span>
+      <span data-i18n="dockHome">명함홈</span>
+    </button>
+    <button class="dock-item" onclick="openAiModal()">
+      <span class="ico">🤖</span>
+      <span data-i18n="dockAi">AI비서</span>
+    </button>
+    <button class="dock-share-center" onclick="openShareModal()">
+      <div class="dock-share-circle">🔗</div>
+      <span data-i18n="dockShare">공유</span>
+    </button>
+    <button class="dock-item" onclick="openCardBook()">
+      <span class="ico">📒</span>
+      <span data-i18n="dockBook">내 명함첩</span>
+    </button>
+    <button class="dock-item" onclick="openBoardModal('꿀팁정보')">
+      <span class="ico">📰</span>
+      <span data-i18n="dockBoard">정보마당</span>
+    </button>
+  </nav>
+
+  <!-- ================= 모달 영역 ================= -->
+
+  <!-- 공유 모달 (이미지 4 스타일) -->
+  <div class="modal-backdrop" id="shareModal">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div>
+          <div class="modal-title" id="shareModalTitle">오성령 님 명함 보내기</div>
+          <div style="font-size:12.5px; color:var(--text-muted)">이 명함을 다른 분에게 전해 주세요.</div>
+        </div>
+        <button class="close-x" onclick="closeModal('shareModal')">✕</button>
+      </div>
+
+      <div class="kakao-preview-box">
+        <span class="kakao-preview-time" id="previewTime">오후 2:00</span>
+        <div class="kakao-card">
+          <div class="kakao-card-img">
+            <span style="font-size:10px; opacity:0.85" id="shareCardRole">대표이사/발행인</span>
+            <strong style="font-size:18px; margin:2px 0" id="shareCardName">오성령</strong>
+            <span style="font-size:11px; opacity:0.9" id="shareCardComp">Weekly아시아경제</span>
+            <span style="font-size:9.5px; margin-top:8px; opacity:0.8">모바일 명함이 도착했어요</span>
+          </div>
+          <div class="kakao-card-body">
+            <strong id="shareCardFull">오성령 · Weekly아시아경제</strong>
+            <div style="color:#6b7280; margin-top:2px" id="shareCardSub">대표이사/발행인</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="share-channels">
+        <button class="share-ch-btn" onclick="shareVia('kakao')">
+          <div class="share-ch-ico" style="background:#fee500; color:#3c1e1e">TALK</div>
+          <span>카카오톡</span>
+        </button>
+        <button class="share-ch-btn" onclick="shareVia('sms')">
+          <div class="share-ch-ico" style="background:#22c55e; color:#fff">💬</div>
+          <span>문자</span>
+        </button>
+        <button class="share-ch-btn" onclick="shareVia('copy')">
+          <div class="share-ch-ico" style="background:#334155; color:#fff">❐</div>
+          <span>링크 복사</span>
+        </button>
+        <button class="share-ch-btn" onclick="shareVia('native')">
+          <div class="share-ch-ico" style="background:var(--bg-pill); color:var(--text-main)">📤</div>
+          <span>더 보기</span>
+        </button>
+      </div>
+
+      <div class="qr-box">
+        <div id="qrcode"></div>
+        <div>
+          <strong style="font-size:14px">만나서 바로 전할 때</strong>
+          <p style="font-size:12px; color:var(--text-muted); margin-top:4px; line-height:1.45">
+            상대방 휴대전화 카메라로 비추면 명함이 바로 열립니다.
+          </p>
+        </div>
+      </div>
+      <button class="btn-outline" style="width:100%; padding:12px" onclick="closeModal('shareModal')">닫기</button>
+    </div>
+  </div>
+
+  <!-- 언어 선택 모달 (이미지 5 스타일) -->
+  <div class="modal-backdrop" id="langModal">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div class="modal-title">언어 고르기</div>
+        <button class="close-x" onclick="closeModal('langModal')">✕</button>
+      </div>
+      <div class="lang-grid">
+        <button class="lang-option active" data-lang="ko" onclick="setLang('ko')">
+          <span class="lang-badge" style="background:#14532d">한</span> 한국어
+        </button>
+        <button class="lang-option" data-lang="en" onclick="setLang('en')">
+          <span class="lang-badge" style="background:#2563eb">A</span> English
+        </button>
+        <button class="lang-option" data-lang="ja" onclick="setLang('ja')">
+          <span class="lang-badge" style="background:#db2777">あ</span> 日本語
+        </button>
+        <button class="lang-option" data-lang="zh" onclick="setLang('zh')">
+          <span class="lang-badge" style="background:#c2410c">中</span> 中文
+        </button>
+        <button class="lang-option" data-lang="es" onclick="setLang('es')">
+          <span class="lang-badge" style="background:#a16207">Ñ</span> Español
+        </button>
+      </div>
+      <p style="font-size:12px; color:var(--text-muted)">
+        안내 메뉴와 버튼이 선택한 언어로 즉시 바뀝니다. (사용자가 직접 작성한 본문은 원문 유지)
+      </p>
+    </div>
+  </div>
+
+  <!-- 간편 가입 / 로그인 모달 (이미지 6 스타일) -->
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div class="modal-title" id="authModalTitle">간단 가입</div>
+        <button class="close-x" onclick="closeModal('authModal')">✕</button>
+      </div>
+      <div class="tab-row" style="background:var(--bg-soft); padding:4px; border-radius:14px">
+        <button class="tab-chip active" id="tabSignupBtn" style="flex:1; text-align:center" onclick="switchAuthTab('signup')">가입</button>
+        <button class="tab-chip" id="tabLoginBtn" style="flex:1; text-align:center" onclick="switchAuthTab('login')">로그인</button>
+      </div>
+
+      <div id="signupPane">
+        <p style="font-size:13px; color:var(--text-sub); margin-bottom:12px">세 가지만 넣으면 내 명함과 네이버페이 연동이 시작돼요.</p>
+        <div class="form-group">
+          <label class="form-label">휴대전화 번호</label>
+          <input class="form-input" id="regPhone" placeholder="010 0000 0000" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">이름</label>
+          <input class="form-input" id="regName" placeholder="명함에 들어갈 이름" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">비밀번호</label>
+          <input class="form-input" id="regPw" type="password" placeholder="8자 이상" />
+        </div>
+        <label style="display:flex; align-items:flex-start; gap:8px; font-size:13px; margin:10px 0; cursor:pointer">
+          <input type="checkbox" id="regAgree" style="margin-top:3px; width:16px; height:16px" />
+          <span><strong>개인정보 수집에 동의해요 (필수)</strong><br>
+          <span style="font-size:11.5px; color:var(--text-muted)">전화번호와 이름은 로그인과 명함·페이 연동에 쓰며, 탈퇴 시 즉시 삭제합니다.</span></span>
+        </label>
+        <button class="full-btn" onclick="submitSignup()">가입하기</button>
+      </div>
+
+      <div id="loginPane" style="display:none">
+        <div class="form-group">
+          <label class="form-label">휴대전화 번호 또는 관리자 아이디(admin)</label>
+          <input class="form-input" id="loginId" placeholder="010 0000 0000 또는 admin" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">비밀번호 (관리자 기본: admin1234)</label>
+          <input class="form-input" id="loginPw" type="password" placeholder="비밀번호 입력" />
+        </div>
+        <button class="full-btn" onclick="submitLogin()">로그인하기</button>
+        <button class="btn-outline" id="logoutBtn" style="width:100%; margin-top:8px; display:none" onclick="doLogout()">로그아웃</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 일정표 달력 모달 (이미지 2, 3 스타일) -->
+  <div class="modal-backdrop" id="calendarModal">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div class="modal-title" id="calOwnerTitle">오성령 님 일정표</div>
+        <button class="close-x" onclick="closeModal('calendarModal')">✕</button>
+      </div>
+      <div class="cal-header">
+        <div class="cal-nav">
+          <button onclick="changeMonth(-1)">‹</button>
+          <span id="calMonthLabel">2026년 12월</span>
+          <button onclick="changeMonth(1)">›</button>
+        </div>
+        <button class="cal-today-btn" onclick="goCalToday()">오늘</button>
+      </div>
+      <div class="cal-grid" id="calGrid"></div>
+      <div class="cal-detail-box" id="calDetailBox"></div>
+    </div>
+  </div>
+
+  <!-- 매거진 게시판 모달 (6-1 요구사항: 10개 단위 페이지네이션, 요약, 임베드, 원문링크, 좋아요/공유/댓글) -->
+  <div class="modal-backdrop" id="boardModal">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div class="modal-title" id="boardModalTitle">꿀팁정보</div>
+        <button class="close-x" onclick="closeModal('boardModal')">✕</button>
+      </div>
+      <div class="tab-row" id="boardCatTabs"></div>
+      <div id="boardAdminBar" style="margin-bottom:10px; display:none">
+        <button class="btn-primary" style="width:100%" onclick="openAddPostModal()">+ 현재 카테고리에 새 글 등록 (관리자)</button>
+      </div>
+      <div id="boardPostList"></div>
+      <div class="pagination" id="boardPagination"></div>
+    </div>
+  </div>
+
+  <!-- 관리자 글 등록 모달 -->
+  <div class="modal-backdrop" id="addPostModal">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div class="modal-title">매거진 글 등록 (관리자)</div>
+        <button class="close-x" onclick="closeModal('addPostModal')">✕</button>
+      </div>
+      <div class="form-group">
+        <label class="form-label">카테고리</label>
+        <select class="form-select" id="newPostCat">
+          <option value="꿀팁정보">꿀팁정보</option>
+          <option value="꿀템정보">꿀템정보</option>
+          <option value="핫이슈">핫이슈</option>
+          <option value="사는이야기">사는이야기</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">제목</label>
+        <input class="form-input" id="newPostTitle" placeholder="글 제목을 입력하세요" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">요약 내용 (제목 클릭 시 표시)</label>
+        <textarea class="form-textarea" id="newPostSummary" placeholder="핵심 요약글을 입력하세요"></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label">원문 URL (블로그, 뉴스, 유튜브 링크)</label>
+        <input class="form-input" id="newPostUrl" placeholder="https://blog.naver.com/... 또는 https://youtu.be/..." />
+      </div>
+      <div class="form-group">
+        <label class="form-label">임베드 이미지 또는 유튜브 주소 (선택)</label>
+        <input class="form-input" id="newPostEmbed" placeholder="유튜브 링크 또는 카드뉴스 이미지 URL" />
+      </div>
+      <button class="full-btn" onclick="saveNewPost()">등록하기</button>
+    </div>
+  </div>
+
+  <!-- AI 비서 모달 -->
+  <div class="modal-backdrop" id="aiModal">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div class="modal-title">🤖 스마트 명함 AI 비서</div>
+        <button class="close-x" onclick="closeModal('aiModal')">✕</button>
+      </div>
+      <div style="background:var(--primary-soft); color:var(--primary); padding:13px; border-radius:14px; font-size:13.5px; font-weight:700; line-height:1.5">
+        "안녕하세요! 명함 비서예요. 전화·문자·일정·LTE를 말로 시켜 보세요."
+      </div>
+
+      <div class="ai-grid">
+        <a class="ai-btn" href="https://gemini.google.com" target="_blank">✨ 제미나이</a>
+        <a class="ai-btn" href="https://chatgpt.com" target="_blank">💬 챗지피티</a>
+        <a class="ai-btn" href="https://claude.ai" target="_blank">🧠 클로드</a>
+        <a class="ai-btn" href="https://peekle.ai" target="_blank" onclick="showToast('피클 AI로 이동합니다')">🥒 피클</a>
+        <a class="ai-btn" href="https://www.muse.ai" target="_blank" onclick="showToast('뮤즈 AI로 이동합니다')">🎵 뮤즈</a>
+        <button class="ai-btn" onclick="startVoiceCommand()">🎙️ 음성 명령</button>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">비서에게 바로 시키기 (예: "전화", "문자", "일정", "포인트")</label>
+        <div style="display:flex; gap:6px">
+          <input class="form-input" id="aiCmdInput" placeholder="명령을 입력하거나 말해보세요" />
+          <button class="btn-primary" style="white-space:nowrap" onclick="runAiCommand()">실행</button>
+        </div>
+      </div>
+      <div id="aiReplyBox" style="font-size:13px; color:var(--text-sub); min-height:24px"></div>
+    </div>
+  </div>
+
+  <!-- 광고보기 & 네이버페이 지급 모달 -->
+  <div class="modal-backdrop" id="adModal">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div class="modal-title">📺 광고 보고 포인트 받기</div>
+        <button class="close-x" onclick="closeModal('adModal')">✕</button>
+      </div>
+      <div style="background:var(--bg-soft); border:1px solid var(--border); padding:14px; border-radius:14px; margin-bottom:14px; display:flex; justify-content:space-between; align-items:center">
+        <div>
+          <div style="font-size:12px; color:var(--text-muted)">내 적립 포인트</div>
+          <div style="font-size:22px; font-weight:800; color:var(--primary-light)" id="adModalPoints">1,250 P</div>
+        </div>
+        <button class="btn-primary" style="background:var(--naver)" onclick="requestNpayPayout()">네이버페이 지급받기</button>
+      </div>
+      <p style="font-size:12px; color:var(--text-muted); margin-bottom:12px">
+        ※ 내 블로그·영상 광고를 시청하면 수익금 공유 포인트(+300P)가 적립되며, 5,000P 이상부터 네이버페이로 지급 신청할 수 있습니다.
+      </p>
+      <div id="adList"></div>
+    </div>
+  </div>
+
+  <!-- 명함 만들기 (관리자 전용) 모달 -->
+  <div class="modal-backdrop" id="createCardModal">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div class="modal-title">✏️ 명함 만들기 (관리자 전용)</div>
+        <button class="close-x" onclick="closeModal('createCardModal')">✕</button>
+      </div>
+      <div id="createCardLockMsg" style="display:none; background:#fef2f2; color:#b91c1c; padding:12px; border-radius:12px; font-size:13px; margin-bottom:12px">
+        🔒 다른 사람 명함 제작은 <strong>관리자 로그인</strong> 후 이용할 수 있습니다.
+        <button class="btn-primary" style="width:100%; margin-top:8px" onclick="closeModal('createCardModal'); openAuthModal('login')">관리자 로그인 하기</button>
+      </div>
+      <div id="createCardFormWrap">
+        <div class="form-group">
+          <label class="form-label">이름</label>
+          <input class="form-input" id="mkName" placeholder="예: 홍길동" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">전화번호</label>
+          <input class="form-input" id="mkPhone" placeholder="010-1234-5678" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">소속 / 직책</label>
+          <input class="form-input" id="mkRole" placeholder="예: OO기업 / 대표이사" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">이메일</label>
+          <input class="form-input" id="mkEmail" placeholder="name@company.com" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">포함할 플랫폼 선택</label>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; font-size:13px">
+            <label><input type="checkbox" class="mk-plat" value="홈페이지" checked /> 홈페이지</label>
+            <label><input type="checkbox" class="mk-plat" value="네이버 블로그" checked /> 네이버 블로그</label>
+            <label><input type="checkbox" class="mk-plat" value="유튜브" /> 유튜브</label>
+            <label><input type="checkbox" class="mk-plat" value="인스타그램" /> 인스타그램</label>
+          </div>
+        </div>
+        <button class="full-btn" onclick="generateCustomCardUrl()">고유 전자명함 링크 생성</button>
+        <div id="generatedUrlBox" style="display:none; margin-top:12px; background:var(--bg-soft); padding:12px; border-radius:12px; font-size:12px; word-break:break-all"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 내 명함첩 / 범용 모달 -->
+  <div class="modal-backdrop" id="genericModal">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div class="modal-title" id="genericModalTitle">알림</div>
+        <button class="close-x" onclick="closeModal('genericModal')">✕</button>
+      </div>
+      <div id="genericModalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       1. 기본 설정 및 데이터 (GitHub에 올릴 때 여기를 수정하면 기본값이 됩니다)
+       ===================================================================== */
+    const ADMIN_ID = 'admin';
+    const ADMIN_PW = 'admin1234'; // 깃허브 업로드 전 원하는 비밀번호로 변경하세요
+
+    const DEFAULT_STATE = {
+      card: {
+        name: '오성령',
+        company: 'Weekly아시아경제',
+        role: '대표이사 / 발행인',
+        slogan: '세상을 비추는 등대가 되겠습니다!',
+        phone: '010-3089-8859',
+        email: 'osr@weeklyasia.kr',
+        address: '서울시 구로구 구로디지털단지 에이스타워1차 409호',
+        openTalkUrl: 'https://open.kakao.com',
+        promoVideoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ'
+      },
+      slides: [
+        {
+          img: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=900&q=80',
+          caption: 'Weekly아시아경제 발행인 오성령입니다.'
+        },
+        {
+          img: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=900&q=80',
+          caption: '종이 명함 대신 친환경 디지털 명함으로 지구를 지켜요 🌿'
+        },
+        {
+          img: 'https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=900&q=80',
+          caption: '비즈니스 파트너와 1초 만에 연결되는 스마트 터치명함'
+        }
+      ],
+      notices: [
+        '[알림] 친환경 디지털 전자명함 무료 시연회 안내 (매주 목요일)',
+        '[알림] Weekly아시아경제 신년 특집 경제 분석 리포트 발행',
+        '[알림] 안전관리실천국민운동본부 생활안전 캠페인 참여 모집',
+        '[공지] 블로그·유튜브 제휴 홍보 및 광고 문의 상시 접수'
+      ],
+      platforms: [
+        { name: '공식 홈페이지', icon: '🏠', url: 'https://www.naver.com' },
+        { name: '네이버 블로그', icon: '📝', url: 'https://blog.naver.com' },
+        { name: '유튜브 채널', icon: '▶️', url: 'https://www.youtube.com' },
+        { name: '오픈채팅방', icon: '💬', url: 'https://open.kakao.com' }
+      ],
+      events: [
+        { date: '2026-12-31', time: '14:00', place: '온라인', title: '디지털 명함 만들기 교실', sample: true },
+        { date: '2027-01-07', time: '19:00', place: '장소는 정해지면 알려드려요', title: "영화 '피렌체' 함께 보기", sample: true },
+        { date: '2027-01-21', time: '11:00', place: '구로디지털단지 에이스타워', title: '홍보대사 만남의 날', sample: true }
+      ],
+      posts: [
+        {
+          id: 101, category: '꿀팁정보', date: '2026-12-20',
+          title: '스마트폰으로 1초 만에 종이명함 대신 내 명함 보내는 법',
+          summary: '카카오톡, 문자, QR코드를 활용해 상대방 휴대폰 연락처에 바로 저장시키는 터치명함 200% 활용 팁입니다.',
+          url: 'https://blog.naver.com',
+          embed: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80',
+          likes: 42, comments: ['정말 유용한 정보네요!']
+        },
+        {
+          id: 102, category: '꿀팁정보', date: '2026-12-18',
+          title: '연말정산 & 중소기업 세금 절약 핵심 체크리스트 5가지',
+          summary: '개인사업자와 직장인이 놓치기 쉬운 공제 항목을 3분 만에 정리해 드립니다.',
+          url: 'https://blog.naver.com',
+          embed: '',
+          likes: 29, comments: []
+        },
+        {
+          id: 103, category: '꿀템정보', date: '2026-12-19',
+          title: '사무실·차량 필수템! 초고속 무선충전 거치대 실사용 후기',
+          summary: '복잡한 선 없이 거치만 해도 15W 고속충전되는 가성비 추천 아이템을 소개합니다.',
+          url: 'https://shopping.naver.com',
+          embed: 'https://images.unsplash.com/photo-1586953208448-b95a79798f07?auto=format&fit=crop&w=800&q=80',
+          likes: 53, comments: []
+        },
+        {
+          id: 104, category: '핫이슈', date: '2026-12-21',
+          title: '2027년 경제 전망과 소상공인 AI 활용 트렌드 요약',
+          summary: 'AI 비서와 디지털 명함을 활용해 마케팅 비용을 80% 줄인 실제 사례를 살펴봅니다.',
+          url: 'https://www.youtube.com',
+          embed: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+          likes: 64, comments: []
+        },
+        {
+          id: 105, category: '사는이야기', date: '2026-12-15',
+          title: '구로디지털단지에서 만난 따뜻한 겨울 커피 한 잔의 여유',
+          summary: '바쁜 하루 속에서도 서로 안부를 묻고 명함을 나누는 소중한 만남의 기록입니다.',
+          url: 'https://blog.naver.com',
+          embed: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80',
+          likes: 37, comments: []
+        }
+      ],
+      ads: [
+        { id: 1, title: '[블로그] 친환경 전자명함 도입 기업 인터뷰 보기', reward: 300, url: 'https://blog.naver.com' },
+        { id: 2, title: '[영상] AI 시대 1인 미디어 수익화 전략', reward: 500, url: 'https://www.youtube.com' },
+        { id: 3, title: '[꿀템] 기업 판촉물 친환경 에코세트 안내', reward: 300, url: 'https://shopping.naver.com' }
+      ],
+      likeCount: 148,
+      liked: false,
+      shareCount: 36,
+      points: 1250,
+      lastCheckin: '',
+      cardBook: [
+        { name: '김민수 대표', phone: '010-2233-4455', company: '그린테크' },
+        { name: '이서연 팀장', phone: '010-8877-6655', company: '에코미디어' }
+      ],
+      user: null, // { name, phone, isAdmin }
+      npayConnected: false
+    };
+
+    const STORAGE_KEY = 'touch_bizcard_v1';
+    let state = loadState();
+    let slideIndex = 0;
+    let currentLang = 'ko';
+    let calYear = 2026, calMonth = 11; // 11 = 12월
+    let selectedCalDate = '2026-12-31';
+    let currentBoardCat = '꿀팁정보';
+    let currentBoardPage = 1;
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        const base = saved ? { ...structuredClone(DEFAULT_STATE), ...JSON.parse(saved) } : structuredClone(DEFAULT_STATE);
+        // URL 파라미터로 전달된 명함(?c=base64)이 있으면 즉시 적용 (관리자 명함 만들기 결과용)
+        const params = new URLSearchParams(location.search);
+        const customParam = params.get('c');
+        if (customParam) {
+          const decoded = JSON.parse(decodeURIComponent(escape(atob(customParam))));
+          base.card = { ...base.card, ...decoded.card };
+          if (decoded.platforms) base.platforms = decoded.platforms;
+        }
+        return base;
+      } catch (e) {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    /* =====================================================================
+       2. 다국어 사전 (언어 변환 기능)
+       ===================================================================== */
+    const I18N = {
+      ko: {
+        ecoMsg: '🌿 종이명함은 만들 때 자연훼손! 나눌 때 환경오염!',
+        promoLine1: '터치명함 1장 전달하면',
+        promoLine2: '에코포인트(LTE) 자동 적립',
+        sendCard: '✈️ 명함 보내기', saveCard: '🔖 명함 저장',
+        phoneLabel: '전화번호', callNow: '전화 걸기', emailLabel: '이메일', addrLabel: '주소 (네이버 지도 연결)',
+        noticeTitle: '주요 알림', npayConnect: '연결하기', npaySend: '송금', npayHistory: '내역', npayPay: '결제',
+        serviceTitle: '주요 서비스', touchToUse: '터치해서 바로 이용',
+        srvCheckin: '출석체크', srvCardbook: '내 명함첩', srvCreate: '명함 만들기', srvGift: '톡선물하기',
+        srvAi: 'AI 비서', srvVideo: '홍보영상', srvAd: '광고보기', srvTalk: '오픈톡가기',
+        platformTitle: '주요 플랫폼 바로가기', magazineTitle: '커뮤니티 & 정보 매거진',
+        scheduleTitle: '다가오는 일정', viewCalendar: '일정표 보기',
+        dockHome: '명함홈', dockAi: 'AI비서', dockShare: '공유', dockBook: '내 명함첩', dockBoard: '정보마당'
+      },
+      en: {
+        ecoMsg: '🌿 Paper cards harm nature! Go digital & eco-friendly!',
+        promoLine1: 'Share 1 Touch Card',
+        promoLine2: 'Earn Eco Points Automatically',
+        sendCard: '✈️ Send Card', saveCard: '🔖 Save Contact',
+        phoneLabel: 'Phone', callNow: 'Call Now', emailLabel: 'Email', addrLabel: 'Address (Naver Map)',
+        noticeTitle: 'Key Notices', npayConnect: 'Connect', npaySend: 'Send', npayHistory: 'History', npayPay: 'Pay',
+        serviceTitle: 'Main Services', touchToUse: 'Tap to use',
+        srvCheckin: 'Check-in', srvCardbook: 'Card Wallet', srvCreate: 'Create Card', srvGift: 'Send Gift',
+        srvAi: 'AI Assistant', srvVideo: 'Promo Video', srvAd: 'Watch Ads', srvTalk: 'Open Talk',
+        platformTitle: 'Main Platforms', magazineTitle: 'Tips & Magazine',
+        scheduleTitle: 'Upcoming Schedule', viewCalendar: 'Calendar',
+        dockHome: 'Home', dockAi: 'AI', dockShare: 'Share', dockBook: 'Wallet', dockBoard: 'Magazine'
+      },
+      ja: {
+        ecoMsg: '🌿 紙の名刺は自然破壊！エコなデジタル名刺を！',
+        promoLine1: 'タッチ名刺を1枚送ると',
+        promoLine2: 'エコポイント自動付与',
+        sendCard: '✈️ 名刺を送る', saveCard: '🔖 名刺を保存',
+        phoneLabel: '電話番号', callNow: '電話する', emailLabel: 'メール', addrLabel: '住所 (地図)',
+        noticeTitle: '主なお知らせ', npayConnect: '連携する', npaySend: '送金', npayHistory: '履歴', npayPay: '決済',
+        serviceTitle: '主なサービス', touchToUse: 'タッチして利用',
+        srvCheckin: '出席チェック', srvCardbook: '名刺帳', srvCreate: '名刺作成', srvGift: 'ギフト',
+        srvAi: 'AI秘書', srvVideo: '紹介動画', srvAd: '広告を見る', srvTalk: 'オープンチャット',
+        platformTitle: '主要プラットフォーム', magazineTitle: 'お役立ち情報',
+        scheduleTitle: '今後の予定', viewCalendar: 'カレンダー',
+        dockHome: 'ホーム', dockAi: 'AI秘書', dockShare: '共有', dockBook: '名刺帳', dockBoard: '情報'
+      },
+      zh: {
+        ecoMsg: '🌿 纸质名片破坏自然！环保电子名片！',
+        promoLine1: '每分享1张电子名片',
+        promoLine2: '自动获得环保积分',
+        sendCard: '✈️ 发送名片', saveCard: '🔖 保存名片',
+        phoneLabel: '电话号码', callNow: '拨打电话', emailLabel: '电子邮箱', addrLabel: '地址 (导航)',
+        noticeTitle: '重要通知', npayConnect: '绑定支付', npaySend: '转账', npayHistory: '明细', npayPay: '付款',
+        serviceTitle: '主要服务', touchToUse: '点击使用',
+        srvCheckin: '每日签到', srvCardbook: '名片夹', srvCreate: '制作名片', srvGift: '送礼物',
+        srvAi: 'AI助手', srvVideo: '宣传视频', srvAd: '看广告赚积分', srvTalk: '交流群',
+        platformTitle: '主要平台直达', magazineTitle: '精选资讯',
+        scheduleTitle: '近期日程', viewCalendar: '查看日历',
+        dockHome: '首页', dockAi: 'AI助手', dockShare: '分享', dockBook: '名片夹', dockBoard: '资讯'
+      },
+      es: {
+        ecoMsg: '🌿 ¡Tarjeta digital ecológica sin papel!',
+        promoLine1: 'Comparte 1 tarjeta',
+        promoLine2: 'Gana puntos ecológicos',
+        sendCard: '✈️ Enviar', saveCard: '🔖 Guardar',
+        phoneLabel: 'Teléfono', callNow: 'Llamar', emailLabel: 'Correo', addrLabel: 'Dirección (Mapa)',
+        noticeTitle: 'Avisos Importantes', npayConnect: 'Conectar', npaySend: 'Enviar', npayHistory: 'Historial', npayPay: 'Pagar',
+        serviceTitle: 'Servicios', touchToUse: 'Toca para usar',
+        srvCheckin: 'Asistencia', srvCardbook: 'Cartera', srvCreate: 'Crear', srvGift: 'Regalo',
+        srvAi: 'Asistente AI', srvVideo: 'Video', srvAd: 'Ver Anuncios', srvTalk: 'Chat',
+        platformTitle: 'Plataformas', magazineTitle: 'Revista & Tips',
+        scheduleTitle: 'Próximos Eventos', viewCalendar: 'Calendario',
+        dockHome: 'Inicio', dockAi: 'AI', dockShare: 'Compartir', dockBook: 'Cartera', dockBoard: 'Revista'
+      }
+    };
+
+    /* =====================================================================
+       3. 초기 렌더링 함수들
+       ===================================================================== */
+    function renderAll() {
+      // 프로필
+      const c = state.card;
+      document.getElementById('cardSlogan').textContent = c.slogan;
+      document.getElementById('cardCompany').textContent = c.company;
+      document.getElementById('cardRole').textContent = c.role;
+      document.getElementById('cardName').textContent = c.name;
+      document.getElementById('cardPhone').textContent = c.phone;
+      document.getElementById('phoneLink').href = 'tel:' + c.phone.replace(/[^0-9+]/g, '');
+      document.getElementById('cardEmail').textContent = c.email;
+      document.getElementById('emailLink').href = 'mailto:' + c.email;
+      document.getElementById('cardAddress').textContent = c.address;
+      document.getElementById('addressLink').href = 'https://map.naver.com/v5/search/' + encodeURIComponent(c.address);
+
+      // 좋아요 & 공유 & 포인트
+      document.getElementById('likeCount').textContent = state.likeCount.toLocaleString();
+      document.getElementById('likeBtn').classList.toggle('liked', state.liked);
+      document.getElementById('shareCount').textContent = state.shareCount.toLocaleString();
+      document.getElementById('pointDisplay').textContent = state.points.toLocaleString() + ' P';
+
+      // 네이버페이 연결 상태
+      document.getElementById('npayStatusText').textContent = state.npayConnected ? '연결완료 ✓' : I18N[currentLang].npayConnect;
+
+      // 슬라이드
+      const track = document.getElementById('slidesTrack');
+      const dots = document.getElementById('slideDots');
+      track.innerHTML = state.slides.map(s => `
+        <div class="slide-item">
+          <img src="${s.img}" alt="프로필 슬라이드" onerror="this.src='https://via.placeholder.com/600x550/14532d/ffffff?text=Touch+Card'"/>
+          <div class="slide-caption-overlay">${s.caption}</div>
+        </div>
+      `).join('');
+      dots.innerHTML = state.slides.map((_, i) => `<span class="slide-dot ${i===slideIndex?'active':''}" onclick="goSlide(${i})"></span>`).join('');
+      updateSlidePosition();
+
+      // 주요 알림
+      document.getElementById('noticeList').innerHTML = state.notices.map(n => `
+        <li class="notice-item"><span class="notice-dot">•</span><span>${n}</span></li>
+      `).join('');
+
+      // 주요 플랫폼
+      document.getElementById('platformGrid').innerHTML = state.platforms.map(p => `
+        <a class="platform-btn" href="${p.url}" target="_blank" rel="noopener">
+          <span class="platform-ico">${p.icon || '🔗'}</span>
+          <span>${p.name}</span>
+        </a>
+      `).join('');
+
+      // 매거진 카테고리 4개
+      const cats = [
+        { name: '꿀팁정보', icon: '💡', desc: '생활·비즈니스 유용한 팁' },
+        { name: '꿀템정보', icon: '🛍️', desc: '검증된 추천 아이템 모음' },
+        { name: '핫이슈', icon: '🔥', desc: '놓치면 안 될 최신 이슈' },
+        { name: '사는이야기', icon: '☕', desc: '따뜻한 일상과 소통 기록' }
+      ];
+      document.getElementById('boardCategoryGrid').innerHTML = cats.map(cat => {
+        const cnt = state.posts.filter(p => p.category === cat.name).length;
+        return `
+          <button class="board-cat-card" onclick="openBoardModal('${cat.name}')">
+            <div class="board-cat-top"><span>${cat.icon}</span><span class="board-cat-count">${cnt}건</span></div>
+            <div class="board-cat-name">${cat.name}</div>
+            <div class="board-cat-desc">${cat.desc}</div>
+          </button>
+        `;
+      }).join('');
+
+      // 다가오는 일정 3개
+      const sortedEvents = [...state.events].sort((a, b) => a.date.localeCompare(b.date)).slice(0, 3);
+      document.getElementById('mainEventList').innerHTML = sortedEvents.map(ev => {
+        const parts = ev.date.split('-');
+        return `
+          <div class="event-row" onclick="openCalendarForDate('${ev.date}')">
+            <div class="date-badge">
+              <span class="m">${parseInt(parts[1], 10)}월</span>
+              <span class="d">${parseInt(parts[2], 10)}</span>
+            </div>
+            <div class="event-info">
+              <div class="event-title">${ev.title} ${ev.sample ? '<span class="tag-sample">견본</span>' : ''}</div>
+              <div class="event-meta">${ev.time} · ${ev.place}</div>
+            </div>
+            <span style="color:var(--text-muted)">›</span>
+          </div>
+        `;
+      }).join('');
+
+      // 관리자 UI 표시 여부
+      const isAdmin = !!(state.user && state.user.isAdmin);
+      document.querySelectorAll('.admin-only').forEach(el => {
+        el.style.display = isAdmin ? 'inline-block' : 'none';
+      });
+      const statusEl = document.getElementById('loggedUserStatus');
+      if (state.user) {
+        statusEl.textContent = isAdmin ? `👑 관리자 로그인 중 (${state.user.name})` : `👤 ${state.user.name} 님 로그인 중`;
+        document.getElementById('loginFooterBtn').textContent = '계정 / 로그아웃';
+      } else {
+        statusEl.textContent = '';
+        document.getElementById('loginFooterBtn').textContent = '로그인 / 관리자';
+      }
+    }
+
+    /* =====================================================================
+       4. 테마(라이트/다크), 슬라이드, 좋아요, 명함저장(.vcf)
+       ===================================================================== */
+    document.getElementById('themeToggleBtn').addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      const isDark = document.body.classList.contains('dark');
+      document.getElementById('themeToggleBtn').textContent = isDark ? '☀️' : '🌙';
+      document.getElementById('pcModeLabel').textContent = isDark ? '🌙 어두운 다크 모드' : '☀️ 깔끔한 라이트 모드';
+      localStorage.setItem('touch_theme', isDark ? 'dark' : 'light');
+    });
+    if (localStorage.getItem('touch_theme') === 'dark') {
+      document.body.classList.add('dark');
+      document.getElementById('themeToggleBtn').textContent = '☀️';
+      document.getElementById('pcModeLabel').textContent = '🌙 어두운 다크 모드';
+    }
+
+    function moveSlide(dir) {
+      slideIndex = (slideIndex + dir + state.slides.length) % state.slides.length;
+      updateSlidePosition();
+    }
+    function goSlide(i) {
+      slideIndex = i;
+      updateSlidePosition();
+    }
+    function updateSlidePosition() {
+      document.getElementById('slidesTrack').style.transform = `translateX(-${slideIndex * 100}%)`;
+      document.querySelectorAll('.slide-dot').forEach((d, idx) => d.classList.toggle('active', idx === slideIndex));
+    }
+    // 모바일 터치 스와이프
+    let touchStartX = 0;
+    const sliderWrap = document.getElementById('sliderWrap');
+    sliderWrap.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
+    sliderWrap.addEventListener('touchend', e => {
+      const diff = touchStartX - e.changedTouches[0].clientX;
+      if (Math.abs(diff) > 40) moveSlide(diff > 0 ? 1 : -1);
+    });
+
+    function toggleLike() {
+      state.liked = !state.liked;
+      state.likeCount += state.liked ? 1 : -1;
+      saveState();
+      renderAll();
+      if (state.liked) showToast('❤️ 좋아요를 눌렀습니다!');
+    }
+
+    function downloadVCard() {
+      const c = state.card;
+      const vcf = [
+        'BEGIN:VCARD',
+        'VERSION:3.0',
+        `FN:${c.name}`,
+        `ORG:${c.company}`,
+        `TITLE:${c.role}`,
+        `TEL;TYPE=CELL:${c.phone}`,
+        `EMAIL:${c.email}`,
+        `ADR;TYPE=WORK:;;${c.address}`,
+        `URL:${location.href}`,
+        'END:VCARD'
+      ].join('\n');
+      const blob = new Blob([vcf], { type: 'text/vcard;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `${c.name}_전자명함.vcf`;
+      a.click();
+      showToast('📇 연락처 파일(.vcf)이 저장되었습니다!');
+    }
+
+    /* =====================================================================
+       5. 공유 기능 + QR코드 + 언어 변환
+       ===================================================================== */
+    function openShareModal() {
+      const c = state.card;
+      document.getElementById('shareModalTitle').textContent = `${c.name} 님 명함 보내기`;
+      document.getElementById('shareCardRole').textContent = c.role;
+      document.getElementById('shareCardName').textContent = c.name;
+      document.getElementById('shareCardComp').textContent = c.company;
+      document.getElementById('shareCardFull').textContent = `${c.name} · ${c.company}`;
+      document.getElementById('shareCardSub').textContent = c.role;
+
+      const qrEl = document.getElementById('qrcode');
+      qrEl.innerHTML = '';
+      if (window.QRCode) {
+        new QRCode(qrEl, { text: location.href, width: 88, height: 88, colorDark: '#111827', colorLight: '#ffffff' });
+      }
+      openModal('shareModal');
+    }
+
+    function shareVia(type) {
+      state.shareCount += 1;
+      state.points += 100;
+      saveState();
+      renderAll();
+      const shareText = `[터치명함] ${state.card.name} (${state.card.company} ${state.card.role})\n${location.href}`;
+
+      if (type === 'copy') {
+        navigator.clipboard?.writeText(location.href);
+        showToast('🔗 명함 링크가 복사되었습니다! (+100P 적립)');
+      } else if (type === 'sms') {
+        location.href = `sms:?body=${encodeURIComponent(shareText)}`;
+      } else if (type === 'kakao') {
+        navigator.clipboard?.writeText(shareText);
+        showToast('💬 카톡 전송용 명함 문구가 복사되었습니다! 채팅방에 붙여넣기 하세요.');
+      } else if (type === 'native') {
+        if (navigator.share) {
+          navigator.share({ title: `${state.card.name} 전자명함`, text: shareText, url: location.href }).catch(() => {});
+        } else {
+          navigator.clipboard?.writeText(location.href);
+          showToast('🔗 링크가 복사되었습니다!');
+        }
+      }
+    }
+
+    function openLangModal() { openModal('langModal'); }
+    function setLang(lang) {
+      currentLang = lang;
+      const dict = I18N[lang] || I18N.ko;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+      document.querySelectorAll('.lang-option').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+      renderAll();
+      closeModal('langModal');
+      showToast('🌐 언어가 변경되었습니다.');
+    }
+
+    /* =====================================================================
+       6. 네이버페이 & 가입/로그인
+       ===================================================================== */
+    function openNaverPayAction(action) {
+      if (!state.user || !state.npayConnected) {
+        openAuthModal('signup');
+        showToast('💚 간편 가입 후 네이버페이가 연결됩니다!');
+        return;
+      }
+      openGenericModal(`N pay ${action}`, `
+        <div style="background:#03c75a; color:#fff; padding:16px; border-radius:16px; margin-bottom:14px">
+          <div style="font-size:12px; opacity:0.9">연결된 계정: ${state.user.name} (${state.user.phone})</div>
+          <div style="font-size:20px; font-weight:800; margin-top:4px">네이버페이 ${action} 준비 완료</div>
+        </div>
+        <p style="font-size:13px; color:var(--text-sub); line-height:1.5; margin-bottom:12px">
+          전환 가능한 에코 포인트: <strong>${state.points.toLocaleString()} P</strong>
+        </p>
+        <a class="full-btn" style="display:block; text-align:center; text-decoration:none; background:#03c75a" href="https://new-m.pay.naver.com" target="_blank">네이버페이 앱/웹으로 바로 이동</a>
+      `);
+    }
+
+    function openAuthModal(tab) {
+      switchAuthTab(tab);
+      document.getElementById('logoutBtn').style.display = state.user ? 'block' : 'none';
+      openModal('authModal');
+    }
+
+    function switchAuthTab(tab) {
+      document.getElementById('signupPane').style.display = tab === 'signup' ? 'block' : 'none';
+      document.getElementById('loginPane').style.display = tab === 'login' ? 'block' : 'none';
+      document.getElementById('tabSignupBtn').classList.toggle('active', tab === 'signup');
+      document.getElementById('tabLoginBtn').classList.toggle('active', tab === 'login');
+      document.getElementById('authModalTitle').textContent = tab === 'signup' ? '간단 가입' : '로그인';
+    }
+
+    function submitSignup() {
+      const phone = document.getElementById('regPhone').value.trim();
+      const name = document.getElementById('regName').value.trim();
+      const pw = document.getElementById('regPw').value.trim();
+      const agree = document.getElementById('regAgree').checked;
+      if (!phone || !name || pw.length < 4) return showToast('전화번호, 이름, 비밀번호를 입력해 주세요.');
+      if (!agree) return showToast('개인정보 수집 동의(필수)에 체크해 주세요.');
+      state.user = { name, phone, isAdmin: false };
+      state.npayConnected = true;
+      saveState();
+      renderAll();
+      closeModal('authModal');
+      showToast(`🎉 ${name} 님 가입 및 네이버페이 연결 완료!`);
+    }
+
+    function submitLogin() {
+      const id = document.getElementById('loginId').value.trim();
+      const pw = document.getElementById('loginPw').value.trim();
+      if (id === ADMIN_ID && pw === ADMIN_PW) {
+        state.user = { name: state.card.name, phone: state.card.phone, isAdmin: true };
+        state.npayConnected = true;
+        saveState();
+        renderAll();
+        closeModal('authModal');
+        showToast('👑 관리자 모드로 로그인했습니다!');
+        return;
+      }
+      if (!id || !pw) return showToast('아이디와 비밀번호를 입력하세요.');
+      state.user = { name: '회원', phone: id, isAdmin: false };
+      state.npayConnected = true;
+      saveState();
+      renderAll();
+      closeModal('authModal');
+      showToast('✅ 로그인되었습니다.');
+    }
+
+    function doLogout() {
+      state.user = null;
+      saveState();
+      renderAll();
+      closeModal('authModal');
+      showToast('로그아웃되었습니다.');
+    }
+
+    /* =====================================================================
+       7. 주요 서비스 (출석체크, 명함첩, 명함만들기[관리자], 선물, AI비서, 영상, 광고, 오픈톡)
+       ===================================================================== */
+    function doAttendance() {
+      const today = new Date().toISOString().slice(0, 10);
+      if (state.lastCheckin === today) {
+        return showToast('📅 오늘 이미 출석체크를 완료했습니다! (+100P 적립됨)');
+      }
+      state.lastCheckin = today;
+      state.points += 100;
+      saveState();
+      renderAll();
+      showToast('🎉 출석체크 완료! +100 포인트가 적립되었습니다.');
+    }
+
+    function openCardBook() {
+      const renderList = () => state.cardBook.map((item, idx) => `
+        <div class="post-card" style="display:flex; justify-content:space-between; align-items:center">
+          <div>
+            <strong>${item.name}</strong> <span style="font-size:12px; color:var(--text-muted)">${item.company}</span>
+            <div style="font-size:12.5px; color:var(--text-sub); margin-top:2px">${item.phone}</div>
+          </div>
+          <a class="call-chip" style="text-decoration:none" href="tel:${item.phone.replace(/[^0-9]/g,'')}">통화</a>
+        </div>
+      `).join('');
+
+      openGenericModal('📒 내 명함첩', `
+        <div id="cardBookWrap">${renderList()}</div>
+        <div style="margin-top:12px; border-top:1px solid var(--border); padding-top:12px">
+          <strong style="font-size:13px; display:block; margin-bottom:8px">+ 새 명함 저장</strong>
+          <input class="form-input" id="cbName" placeholder="이름" style="margin-bottom:6px" />
+          <input class="form-input" id="cbComp" placeholder="회사/직책" style="margin-bottom:6px" />
+          <input class="form-input" id="cbPhone" placeholder="전화번호" style="margin-bottom:8px" />
+          <button class="full-btn" onclick="addCardBookItem()">명함첩에 추가</button>
+        </div>
+      `);
+    }
+    function addCardBookItem() {
+      const name = document.getElementById('cbName').value.trim();
+      const company = document.getElementById('cbComp').value.trim();
+      const phone = document.getElementById('cbPhone').value.trim();
+      if (!name || !phone) return showToast('이름과 전화번호를 입력하세요.');
+      state.cardBook.unshift({ name, company, phone });
+      saveState();
+      openCardBook();
+      showToast('📒 명함첩에 저장되었습니다.');
+    }
+
+    function openCreateCard() {
+      const isAdmin = !!(state.user && state.user.isAdmin);
+      document.getElementById('createCardLockMsg').style.display = isAdmin ? 'none' : 'block';
+      document.getElementById('createCardFormWrap').style.display = isAdmin ? 'block' : 'none';
+      document.getElementById('generatedUrlBox').style.display = 'none';
+      openModal('createCardModal');
+    }
+
+    function generateCustomCardUrl() {
+      const name = document.getElementById('mkName').value.trim();
+      const phone = document.getElementById('mkPhone').value.trim();
+      const role = document.getElementById('mkRole').value.trim();
+      const email = document.getElementById('mkEmail').value.trim();
+      if (!name || !phone) return showToast('이름과 전화번호는 필수입니다.');
+
+      const plats = [];
+      document.querySelectorAll('.mk-plat:checked').forEach(chk => {
+        const iconMap = { '홈페이지': '🏠', '네이버 블로그': '📝', '유튜브': '▶️', '인스타그램': '📸' };
+        plats.push({ name: chk.value, icon: iconMap[chk.value] || '🔗', url: 'https://www.naver.com' });
+      });
+
+      const payload = {
+        card: { name, phone, role: role || '대표', company: '터치명함 회원', email: email || state.card.email },
+        platforms: plats
+      };
+      const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+      const url = `${location.origin}${location.pathname}?c=${encoded}`;
+      const box = document.getElementById('generatedUrlBox');
+      box.style.display = 'block';
+      box.innerHTML = `
+        <strong>✅ ${name} 님 전용 명함 링크가 생성되었습니다!</strong><br><br>
+        <a href="${url}" target="_blank" style="color:var(--primary-light)">${url}</a><br><br>
+        <button class="btn-primary" onclick="navigator.clipboard?.writeText('${url}'); showToast('링크가 복사되었습니다!')">링크 복사하기</button>
+      `;
+    }
+
+    function openGiftModal() {
+      openGenericModal('🎁 톡 선물하기', `
+        <p style="font-size:13.5px; color:var(--text-sub); line-height:1.5; margin-bottom:14px">
+          ${state.card.name} 님에게 감사 커피·상품권을 선물하거나, 지인에게 톡 선물을 보낼 수 있습니다.
+        </p>
+        <a class="full-btn" style="display:block; text-align:center; text-decoration:none; background:#fee500; color:#3c1e1e" href="https://gift.kakao.com" target="_blank">카카오톡 선물하기 바로가기</a>
+      `);
+    }
+
+    function openAiModal() { openModal('aiModal'); }
+    function startVoiceCommand() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) return showToast('이 브라우저는 음성 인식을 지원하지 않아 텍스트 입력을 이용해 주세요.');
+      const recog = new SR();
+      recog.lang = 'ko-KR';
+      recog.onresult = e => {
+        document.getElementById('aiCmdInput').value = e.results[0][0].transcript;
+        runAiCommand();
+      };
+      recog.start();
+      showToast('🎙️ 말씀해 주세요...');
+    }
+    function runAiCommand() {
+      const cmd = document.getElementById('aiCmdInput').value.trim();
+      const box = document.getElementById('aiReplyBox');
+      if (!cmd) return;
+      if (cmd.includes('전화')) {
+        box.innerHTML = `📞 ${state.card.name} 님(${state.card.phone})에게 전화 연결을 준비합니다.`;
+        setTimeout(() => { location.href = 'tel:' + state.card.phone.replace(/[^0-9]/g, ''); }, 700);
+      } else if (cmd.includes('문자')) {
+        box.innerHTML = `💬 ${state.card.name} 님에게 문자 창을 엽니다.`;
+        setTimeout(() => { location.href = 'sms:' + state.card.phone.replace(/[^0-9]/g, ''); }, 700);
+      } else if (cmd.includes('일정')) {
+        closeModal('aiModal');
+        openCalendarModal();
+      } else if (cmd.includes('포인트') || cmd.includes('LTE')) {
+        box.innerHTML = `🪙 현재 보유 포인트는 <strong>${state.points.toLocaleString()} P</strong> 입니다.`;
+      } else {
+        box.innerHTML = `🤖 "${cmd}" 명령을 확인했습니다. 상단 AI(제미나이·챗지피티·클로드 등) 버튼을 눌러 상세 질문도 할 수 있어요!`;
+      }
+    }
+
+    function openVideoModal() {
+      openGenericModal('🎬 홍보 영상', `
+        <div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; border-radius:14px; background:#000; margin-bottom:12px">
+          <iframe src="${state.card.promoVideoUrl}" style="position:absolute; top:0; left:0; width:100%; height:100%; border:0" allowfullscreen></iframe>
+        </div>
+        <p style="font-size:13px; color:var(--text-sub)">친환경 스마트 터치명함 홍보 영상입니다.</p>
+      `);
+    }
+
+    function openAdModal() {
+      document.getElementById('adModalPoints').textContent = state.points.toLocaleString() + ' P';
+      document.getElementById('adList').innerHTML = state.ads.map(ad => `
+        <div class="post-card" style="display:flex; justify-content:space-between; align-items:center; gap:10px">
+          <div>
+            <div style="font-size:13.5px; font-weight:700">${ad.title}</div>
+            <div style="font-size:12px; color:var(--primary-light); font-weight:700; margin-top:3px">+${ad.reward} P 적립</div>
+          </div>
+          <button class="btn-primary" onclick="watchAd(${ad.id})">보기</button>
+        </div>
+      `).join('');
+      openModal('adModal');
+    }
+
+    function watchAd(adId) {
+      const ad = state.ads.find(a => a.id === adId);
+      if (!ad) return;
+      window.open(ad.url, '_blank');
+      state.points += ad.reward;
+      saveState();
+      renderAll();
+      document.getElementById('adModalPoints').textContent = state.points.toLocaleString() + ' P';
+      showToast(`🪙 광고 시청 완료! +${ad.reward} P가 적립되었습니다.`);
+    }
+
+    function requestNpayPayout() {
+      if (state.points < 5000) {
+        return showToast(`현재 ${state.points.toLocaleString()} P 입니다. 5,000 P 이상부터 네이버페이 지급 신청이 가능합니다.`);
+      }
+      if (!state.user) {
+        closeModal('adModal');
+        return openAuthModal('signup');
+      }
+      state.points -= 5000;
+      saveState();
+      renderAll();
+      document.getElementById('adModalPoints').textContent = state.points.toLocaleString() + ' P';
+      showToast('✅ 5,000원 네이버페이 지급 신청이 접수되었습니다!');
+    }
+
+    function openOpenTalk() {
+      window.open(state.card.openTalkUrl, '_blank');
+    }
+
+    /* =====================================================================
+       8. 관리자 편집 (주요 알림, 주요 플랫폼)
+       ===================================================================== */
+    function openEditNotices() {
+      openGenericModal('🔔 주요 알림 편집 (관리자)', `
+        <p style="font-size:12px; color:var(--text-muted); margin-bottom:8px">한 줄에 하나의 알림 내용을 입력하세요.</p>
+        <textarea class="form-textarea" id="editNoticeText" style="min-height:150px">${state.notices.join('\n')}</textarea>
+        <button class="full-btn" onclick="saveNotices()">저장하기</button>
+      `);
+    }
+    function saveNotices() {
+      state.notices = document.getElementById('editNoticeText').value.split('\n').map(s => s.trim()).filter(Boolean);
+      saveState();
+      renderAll();
+      closeModal('genericModal');
+      showToast('주요 알림이 수정되었습니다.');
+    }
+
+    function openEditPlatforms() {
+      const rows = state.platforms.map((p, i) => `
+        <div style="display:grid; grid-template-columns:46px 1fr 1fr; gap:6px; margin-bottom:8px">
+          <input class="form-input p-ico" value="${p.icon}" />
+          <input class="form-input p-name" value="${p.name}" placeholder="이름" />
+          <input class="form-input p-url" value="${p.url}" placeholder="URL" />
+        </div>
+      `).join('');
+      openGenericModal('🌐 주요 플랫폼 수정 (관리자)', `
+        <div id="platEditRows">${rows}</div>
+        <button class="btn-outline" style="width:100%; margin-bottom:8px" onclick="addPlatRow()">+ 플랫폼 행 추가</button>
+        <button class="full-btn" onclick="savePlatforms()">저장하기</button>
+      `);
+    }
+    function addPlatRow() {
+      const div = document.createElement('div');
+      div.style.cssText = 'display:grid; grid-template-columns:46px 1fr 1fr; gap:6px; margin-bottom:8px';
+      div.innerHTML = `<input class="form-input p-ico" value="🔗"/><input class="form-input p-name" placeholder="이름"/><input class="form-input p-url" placeholder="https://"/>`;
+      document.getElementById('platEditRows').appendChild(div);
+    }
+    function savePlatforms() {
+      const icons = document.querySelectorAll('.p-ico');
+      const names = document.querySelectorAll('.p-name');
+      const urls = document.querySelectorAll('.p-url');
+      const next = [];
+      names.forEach((n, i) => {
+        if (n.value.trim() && urls[i].value.trim()) {
+          next.push({ icon: icons[i].value || '🔗', name: n.value.trim(), url: urls[i].value.trim() });
+        }
+      });
+      state.platforms = next;
+      saveState();
+      renderAll();
+      closeModal('genericModal');
+      showToast('플랫폼 목록이 저장되었습니다.');
+    }
+
+    /* =====================================================================
+       9. 커뮤니티 게시판 (6-1 요구사항: 10개 단위 페이지네이션, 요약, 임베드, 댓글)
+       ===================================================================== */
+    function openBoardModal(cat) {
+      currentBoardCat = cat;
+      currentBoardPage = 1;
+      renderBoardModal();
+      openModal('boardModal');
+    }
+
+    function renderBoardModal() {
+      document.getElementById('boardModalTitle').textContent = currentBoardCat;
+      const cats = ['꿀팁정보', '꿀템정보', '핫이슈', '사는이야기'];
+      document.getElementById('boardCatTabs').innerHTML = cats.map(c => `
+        <button class="tab-chip ${c===currentBoardCat?'active':''}" onclick="currentBoardCat='${c}'; currentBoardPage=1; renderBoardModal()">${c}</button>
+      `).join('');
+
+      const isAdmin = !!(state.user && state.user.isAdmin);
+      document.getElementById('boardAdminBar').style.display = isAdmin ? 'block' : 'none';
+
+      const filtered = state.posts.filter(p => p.category === currentBoardCat).sort((a, b) => b.date.localeCompare(a.date) || b.id - a.id);
+      const perPage = 10;
+      const totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
+      const slice = filtered.slice((currentBoardPage - 1) * perPage, currentBoardPage * perPage);
+
+      document.getElementById('boardPostList').innerHTML = slice.length ? slice.map(p => {
+        const embedHtml = getEmbedHtml(p.embed);
+        const commentsHtml = (p.comments || []).map(cm => `<div style="font-size:12px; padding:4px 0; border-top:1px dashed var(--border)">💬 ${cm}</div>`).join('');
+        return `
+          <div class="post-card">
+            <div class="post-title" onclick="document.getElementById('sum-${p.id}').classList.toggle('open')">
+              ${p.title} <span style="font-size:11px; color:var(--primary-light)">[요약보기 ▾]</span>
+            </div>
+            <div class="post-meta">
+              <span>${p.date}</span>
+              <span>❤️ ${p.likes} · 💬 ${(p.comments||[]).length}</span>
+            </div>
+            <div class="post-summary" id="sum-${p.id}">
+              <p>${p.summary}</p>
+              ${embedHtml}
+              <div style="margin-top:8px">${commentsHtml}</div>
+              <div style="display:flex; gap:6px; margin-top:8px">
+                <input class="form-input" id="cm-in-${p.id}" placeholder="댓글 남기기..." style="padding:7px 10px; font-size:12px" />
+                <button class="mini-btn" onclick="addPostComment(${p.id})">등록</button>
+              </div>
+            </div>
+            <div class="post-actions">
+              <a class="post-btn" href="${p.url}" target="_blank" rel="noopener">🔗 본문/영상 바로가기</a>
+              <button class="post-btn" onclick="likePost(${p.id})">❤️ 좋아요 (${p.likes})</button>
+              <button class="post-btn" onclick="sharePost('${p.title}', '${p.url}')">📤 공유</button>
+              ${isAdmin ? `<button class="post-btn" style="color:#ef4444" onclick="deletePost(${p.id})">삭제</button>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('') : '<p style="text-align:center; padding:30px 0; color:var(--text-muted)">등록된 글이 없습니다.</p>';
+
+      let pagHtml = '';
+      for (let i = 1; i <= totalPages; i++) {
+        pagHtml += `<button class="page-btn ${i===currentBoardPage?'active':''}" onclick="currentBoardPage=${i}; renderBoardModal()">${i}</button>`;
+      }
+      document.getElementById('boardPagination').innerHTML = pagHtml;
+    }
+
+    function getEmbedHtml(url) {
+      if (!url) return '';
+      if (url.includes('youtube.com') || url.includes('youtu.be')) {
+        let vid = '';
+        if (url.includes('v=')) vid = url.split('v=')[1].split('&')[0];
+        else vid = url.split('/').pop();
+        return `<div style="position:relative; padding-bottom:56.25%; height:0; margin-top:8px; border-radius:10px; overflow:hidden"><iframe src="https://www.youtube.com/embed/${vid}" style="position:absolute; inset:0; width:100%; height:100%; border:0" allowfullscreen></iframe></div>`;
+      }
+      return `<img src="${url}" style="width:100%; border-radius:10px; margin-top:8px; max-height:200px; object-fit:cover" />`;
+    }
+
+    function likePost(id) {
+      const post = state.posts.find(p => p.id === id);
+      if (post) { post.likes += 1; saveState(); renderBoardModal(); }
+    }
+    function sharePost(title, url) {
+      if (navigator.share) navigator.share({ title, url }).catch(() => {});
+      else { navigator.clipboard?.writeText(`${title}\n${url}`); showToast('글 링크가 복사되었습니다!'); }
+    }
+    function addPostComment(id) {
+      const inp = document.getElementById(`cm-in-${id}`);
+      const txt = inp.value.trim();
+      if (!txt) return;
+      const post = state.posts.find(p => p.id === id);
+      if (post) {
+        post.comments = post.comments || [];
+        post.comments.push(txt);
+        saveState();
+        renderBoardModal();
+        document.getElementById(`sum-${id}`)?.classList.add('open');
+      }
+    }
+    function deletePost(id) {
+      state.posts = state.posts.filter(p => p.id !== id);
+      saveState();
+      renderBoardModal();
+      renderAll();
+    }
+
+    function openAddPostModal() {
+      document.getElementById('newPostCat').value = currentBoardCat;
+      openModal('addPostModal');
+    }
+    function saveNewPost() {
+      const category = document.getElementById('newPostCat').value;
+      const title = document.getElementById('newPostTitle').value.trim();
+      const summary = document.getElementById('newPostSummary').value.trim();
+      const url = document.getElementById('newPostUrl').value.trim() || '#';
+      const embed = document.getElementById('newPostEmbed').value.trim();
+      if (!title || !summary) return showToast('제목과 요약 내용을 입력하세요.');
+      state.posts.unshift({
+        id: Date.now(),
+        category,
+        date: new Date().toISOString().slice(0, 10),
+        title, summary, url, embed, likes: 1, comments: []
+      });
+      saveState();
+      renderAll();
+      closeModal('addPostModal');
+      if (document.getElementById('boardModal').classList.contains('open')) {
+        currentBoardCat = category;
+        renderBoardModal();
+      }
+      showToast('✅ 새 글이 등록되었습니다!');
+    }
+
+    /* =====================================================================
+       10. 달력 일정표 팝업 (이미지 2, 3 스타일 + .ics 저장 + 구글캘린더)
+       ===================================================================== */
+    function openCalendarModal() {
+      document.getElementById('calOwnerTitle').textContent = `${state.card.name} 님 일정표`;
+      renderCalendar();
+      openModal('calendarModal');
+    }
+    function openCalendarForDate(dateStr) {
+      const [y, m] = dateStr.split('-').map(Number);
+      calYear = y; calMonth = m - 1; selectedCalDate = dateStr;
+      openCalendarModal();
+    }
+    function changeMonth(delta) {
+      calMonth += delta;
+      if (calMonth < 0) { calMonth = 11; calYear--; }
+      if (calMonth > 11) { calMonth = 0; calYear++; }
+      renderCalendar();
+    }
+    function goCalToday() {
+      const now = new Date();
+      calYear = now.getFullYear(); calMonth = now.getMonth();
+      selectedCalDate = now.toISOString().slice(0, 10);
+      renderCalendar();
+    }
+
+    function renderCalendar() {
+      document.getElementById('calMonthLabel').textContent = `${calYear}년 ${calMonth + 1}월`;
+      const grid = document.getElementById('calGrid');
+      const dows = ['일','월','화','수','목','금','토'];
+      let html = dows.map((d, i) => `<div class="cal-dow ${i===0?'sun':i===6?'sat':''}">${d}</div>`).join('');
+
+      const firstDay = new Date(calYear, calMonth, 1).getDay();
+      const lastDate = new Date(calYear, calMonth + 1, 0).getDate();
+      const prevLast = new Date(calYear, calMonth, 0).getDate();
+
+      for (let i = firstDay - 1; i >= 0; i--) {
+        html += `<div class="cal-day other"><span class="num">${prevLast - i}</span></div>`;
+      }
+      for (let d = 1; d <= lastDate; d++) {
+        const ds = `${calYear}-${String(calMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+        const dayEvs = state.events.filter(e => e.date === ds);
+        const sel = ds === selectedCalDate ? 'selected' : '';
+        const has = dayEvs.length ? 'has-ev' : '';
+        html += `
+          <div class="cal-day ${sel} ${has}" onclick="selectedCalDate='${ds}'; renderCalendar()">
+            <span class="num">${d}</span>
+            ${dayEvs[0] ? `<span class="cal-mini-tag">${dayEvs[0].title}</span>` : ''}
+          </div>
+        `;
+      }
+      grid.innerHTML = html;
+      renderSelectedDateDetail();
+    }
+
+    function renderSelectedDateDetail() {
+      const box = document.getElementById('calDetailBox');
+      const evs = state.events.filter(e => e.date === selectedCalDate);
+      const [y, m, d] = selectedCalDate.split('-').map(Number);
+      const dayNames = ['일','월','화','수','목','금','토'];
+      const dow = dayNames[new Date(y, m - 1, d).getDay()];
+
+      let content = `<div style="display:flex; justify-content:space-between; margin-bottom:10px">
+        <strong>${m}월 ${d}일 (${dow})</strong>
+        <span style="font-size:12px; color:var(--text-muted)">${evs.length}건</span>
+      </div>`;
+
+      if (evs.length) {
+        content += evs.map(ev => {
+          const gDate = ev.date.replace(/-/g, '');
+          const gUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(ev.title)}&dates=${gDate}T090000/${gDate}T100000&location=${encodeURIComponent(ev.place)}`;
+          return `
+            <div style="margin-bottom:10px">
+              <div style="font-weight:800; font-size:14.5px">${ev.title} ${ev.sample ? '<span class="tag-sample">견본</span>' : ''}</div>
+              <div style="font-size:12.5px; color:var(--text-muted); margin-top:2px">${ev.time} · ${ev.place}</div>
+              <div class="cal-action-links">
+                <button onclick="downloadICS('${ev.date}', '${ev.time}', '${ev.title}', '${ev.place}')">📅 휴대전화 달력에 저장</button>
+                <a href="${gUrl}" target="_blank">+ 구글 캘린더</a>
+              </div>
+            </div>
+          `;
+        }).join('');
+      } else {
+        content += `<p style="font-size:13px; color:var(--text-muted)">등록된 일정이 없습니다.</p>`;
+      }
+      box.innerHTML = content;
+    }
+
+    function downloadICS(date, time, title, place) {
+      const cleanDate = date.replace(/-/g, '');
+      const cleanTime = time.replace(':', '') + '00';
+      const ics = [
+        'BEGIN:VCALENDAR', 'VERSION:2.0', 'BEGIN:VEVENT',
+        `DTSTART:${cleanDate}T${cleanTime}`,
+        `SUMMARY:${title}`,
+        `LOCATION:${place}`,
+        'END:VEVENT', 'END:VCALENDAR'
+      ].join('\n');
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `${title}.ics`;
+      a.click();
+      showToast('📅 달력 파일(.ics)이 저장되었습니다!');
+    }
+
+    /* =====================================================================
+       11. 개인정보처리방침 & 공통 모달/토스트 유틸
+       ===================================================================== */
+    function openPrivacyModal() {
+      openGenericModal('개인정보 처리방침', `
+        <div style="font-size:13px; color:var(--text-sub); line-height:1.65">
+          1. 수집 항목: 이름, 휴대전화 번호 (간편 가입 및 명함 생성 시)<br>
+          2. 이용 목적: 전자명함 제공, 네이버페이 연동 확인, 포인트 적립 관리<br>
+          3. 보유 기간: 브라우저 내 로컬 저장되며 회원 탈퇴(로그아웃/초기화) 시 즉시 파기됩니다.<br>
+          4. 문의처: ${state.card.email} / ${state.card.phone}
+        </div>
+      `);
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    function openGenericModal(title, bodyHtml) {
+      document.getElementById('genericModalTitle').textContent = title;
+      document.getElementById('genericModalBody').innerHTML = bodyHtml;
+      openModal('genericModal');
+    }
+    document.querySelectorAll('.modal-backdrop').forEach(m => {
+      m.addEventListener('click', e => { if (e.target === m) m.classList.remove('open'); });
+    });
+
+    let toastTimer;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    // 초기 실행
+    renderAll();
+  </script>
+</body>
+</html>
