@@ -53,7 +53,6 @@
       --primary: #7e22ce; --primary-light: #9333ea; --primary-soft: #f3e8ff;
       --navy: #4c1d95; --shadow: 0 10px 28px rgba(88,28,135,0.12); --dock-bg: rgba(255,255,255,0.95);
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     body {
       font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -62,7 +61,6 @@
       user-select: none; -webkit-user-select: none; transition: background 0.35s, color 0.3s;
     }
     input, textarea, select { user-select: text; -webkit-user-select: text; }
-
     .pc-backdrop-decor { display: none; }
     @media (min-width: 768px) {
       .pc-backdrop-decor { display: block; position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
@@ -77,7 +75,6 @@
       .pc-side-info strong { color: var(--text-main); display: block; margin-bottom: 4px; font-size: 14px; }
     }
     @media (max-width: 1080px) { .pc-side-info { display: none; } }
-
     .app-shell {
       position: relative; z-index: 2; width: 100%; max-width: 440px; min-height: 100vh;
       background: var(--bg-app); box-shadow: 0 0 50px rgba(0,0,0,0.22); padding-bottom: 105px;
@@ -85,7 +82,6 @@
     @media (min-width: 520px) {
       .app-shell { margin: 20px 0; border-radius: 28px; overflow: hidden; border: 1px solid var(--border); }
     }
-
     /* 로그인 전용 바 */
     .owner-bar {
       display: none; background: linear-gradient(90deg, var(--navy), var(--primary)); color: #fff;
@@ -97,8 +93,7 @@
       background: rgba(255,255,255,0.2); color: #fff; border: 1px solid rgba(255,255,255,0.3);
       border-radius: 8px; padding: 4px 8px; font-size: 11px; font-weight: 700; cursor: pointer;
     }
-
-    /* 5번: 상단 헤더 (좌측 소개/회사명, 우측 로고 + 톤/언어) */
+    /* 상단 헤더 */
     .top-banner { padding: 12px 16px; background: var(--bg-card); border-bottom: 1px solid var(--border); }
     .top-head-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
     .header-intro-box { min-width: 0; flex: 1; }
@@ -115,7 +110,6 @@
       width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--border); background: var(--bg-soft);
       color: var(--text-main); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; font-size: 14px;
     }
-
     /* 공통 카드 */
     .section-card {
       background: var(--bg-card); margin: 12px 14px; border-radius: 20px; padding: 18px 16px;
@@ -125,7 +119,6 @@
     .section-title { display: flex; align-items: center; gap: 8px; font-size: 15.5px; font-weight: 800; color: var(--text-main); }
     .section-badge { width: 28px; height: 28px; border-radius: 9px; background: var(--bg-pill); display: inline-flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
     .mini-btn { padding: 5px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg-soft); color: var(--text-sub); font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap; }
-
     /* 히어로 카드 + 스와이프 슬라이더 */
     .hero-card { background: var(--bg-card); margin: 12px 14px; border-radius: 22px; overflow: hidden; box-shadow: var(--shadow); border: 1px solid var(--border); }
     .slider-wrap { position: relative; width: 100%; aspect-ratio: 4 / 3.5; background: #0f172a; overflow: hidden; touch-action: pan-y; }
@@ -133,7 +126,6 @@
     .slide-item { min-width: 100%; height: 100%; position: relative; display: flex; align-items: center; justify-content: center; background: #000; }
     .slide-item img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
     .slide-item iframe { width: 100%; height: 100%; border: 0; }
-    /* 영상 위에서도 손가락 스와이프 가능하도록 상단/하단 투명 스와이프 영역 */
     .video-swipe-bar {
       position: absolute; top: 0; left: 0; right: 0; height: 48px; z-index: 4;
       background: linear-gradient(to bottom, rgba(0,0,0,0.45), transparent);
@@ -156,14 +148,12 @@
     }
     .slide-arrow.prev { left: 10px; }
     .slide-arrow.next { right: 10px; }
-
     .slogan-bar { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px 6px; gap: 10px; }
     .slogan-text { font-size: 14px; font-weight: 700; color: var(--navy); }
     body[data-tone="dark"] .slogan-text { color: #60a5fa; }
     .slide-dots { display: flex; gap: 5px; }
     .slide-dot { width: 7px; height: 7px; border-radius: 99px; background: var(--border); cursor: pointer; transition: all 0.2s; }
     .slide-dot.active { width: 18px; background: var(--navy); }
-
     .profile-head { padding: 6px 16px 14px; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
     .profile-org { font-size: 13px; font-weight: 700; color: var(--text-sub); }
     .profile-role { font-size: 12.5px; color: var(--text-muted); margin-top: 2px; }
@@ -177,7 +167,6 @@
       background: var(--bg-soft); color: var(--text-main); border: 1px solid var(--border); border-radius: 12px;
       padding: 8px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
     }
-
     .contact-list { padding: 0 16px 12px; display: flex; flex-direction: column; gap: 9px; }
     .contact-row {
       display: flex; align-items: center; justify-content: space-between; background: var(--bg-soft);
@@ -188,8 +177,7 @@
     .contact-label { font-size: 11px; color: var(--text-muted); }
     .contact-val { font-size: 14px; font-weight: 700; word-break: keep-all; }
     .call-chip { background: var(--navy); color: #fff; font-size: 11.5px; font-weight: 700; padding: 7px 11px; border-radius: 999px; white-space: nowrap; }
-
-    /* 4번: 종이명함 디자인 미리보기 (접기/펴기) */
+    /* 종이명함 디자인 미리보기 */
     .paper-card-toggle-bar { padding: 0 16px 14px; }
     .paper-toggle-btn {
       width: 100%; padding: 10px 14px; border-radius: 13px; border: 1px dashed var(--border);
@@ -209,7 +197,6 @@
     .paper-tpl-gradient { background: linear-gradient(135deg, #312e81 0%, #7e22ce 55%, #be185d 100%); color: #ffffff; }
     .paper-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
     .paper-bottom { font-size: 11.5px; line-height: 1.55; margin-top: 12px; opacity: 0.92; }
-
     /* 약력 / 포트폴리오 / 알림 */
     .notice-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
     .notice-item { display: flex; align-items: flex-start; gap: 8px; font-size: 13.5px; color: var(--text-sub); line-height: 1.45; padding: 8px 10px; background: var(--bg-soft); border-radius: 11px; }
@@ -223,7 +210,6 @@
     .portfolio-info { padding: 9px 10px; }
     .portfolio-title { font-size: 12.5px; font-weight: 800; line-height: 1.3; }
     .portfolio-desc { font-size: 11px; color: var(--text-muted); margin-top: 3px; }
-
     /* 네이버페이 */
     .npay-bar {
       margin: 12px 14px; background: var(--naver); color: #fff; border-radius: 16px; padding: 13px 15px;
@@ -233,23 +219,19 @@
     .npay-logo { background: #fff; color: #03c75a; font-weight: 900; padding: 2px 7px; border-radius: 6px; font-size: 13px; }
     .npay-actions { display: flex; align-items: center; gap: 8px; }
     .npay-actions button { background: rgba(255,255,255,0.18); border: none; color: #fff; padding: 5px 9px; border-radius: 8px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
-
     /* 주요 서비스 & 플랫폼 & 매거진 & 일정 */
     .service-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px 8px; }
     .service-item { display: flex; flex-direction: column; align-items: center; gap: 6px; background: none; border: none; color: var(--text-main); cursor: pointer; }
     .service-ico { width: 52px; height: 52px; border-radius: 16px; background: var(--bg-soft); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 24px; }
     .service-label { font-size: 11.5px; font-weight: 600; color: var(--text-sub); text-align: center; }
-
     .platform-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
     .platform-btn { display: flex; align-items: center; gap: 10px; padding: 11px 12px; background: var(--bg-soft); border: 1px solid var(--border); border-radius: 14px; text-decoration: none; color: var(--text-main); font-size: 13px; font-weight: 700; }
-
     .board-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
     .board-cat-card { background: var(--bg-soft); border: 1px solid var(--border); border-radius: 15px; padding: 14px 12px; cursor: pointer; text-align: left; }
     .board-cat-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-size: 20px; }
     .board-cat-count { font-size: 11px; font-weight: 700; color: var(--primary-light); background: var(--primary-soft); padding: 2px 7px; border-radius: 99px; }
     .board-cat-name { font-size: 14px; font-weight: 800; color: var(--text-main); }
     .board-cat-desc { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; }
-
     .event-list { display: flex; flex-direction: column; gap: 10px; }
     .event-row { display: flex; align-items: center; gap: 12px; padding: 10px 12px; background: var(--bg-soft); border: 1px solid var(--border); border-radius: 14px; cursor: pointer; }
     .date-badge { width: 44px; height: 46px; border-radius: 12px; background: var(--bg-card); border: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0; }
@@ -258,19 +240,16 @@
     .event-info { flex: 1; min-width: 0; }
     .event-title { font-size: 13.5px; font-weight: 700; color: var(--text-main); }
     .event-meta { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
-
     .promo-footer-banner { margin: 14px; border-radius: 20px; padding: 20px 18px; background: linear-gradient(135deg, #064e3b 0%, #0f766e 55%, #1e3a8a 100%); color: #fff; }
     .promo-footer-banner h3 { font-size: 17px; font-weight: 800; margin-bottom: 4px; }
     .promo-footer-banner p { font-size: 12.5px; opacity: 0.9; margin-bottom: 14px; line-height: 1.45; }
     .promo-footer-btn { width: 100%; padding: 12px; border-radius: 13px; border: none; background: #fff; color: #064e3b; font-weight: 800; font-size: 14px; cursor: pointer; }
-
     /* 푸터 & 회사정보 */
     .app-footer { text-align: center; padding: 12px 16px 24px; color: var(--text-muted); font-size: 12px; line-height: 1.7; }
     .company-detail { display: none; margin: 8px auto; max-width: 360px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 11px; font-size: 11.5px; text-align: left; line-height: 1.6; }
     .company-detail.open { display: block; }
     .footer-links { display: flex; justify-content: center; gap: 14px; margin-top: 8px; flex-wrap: wrap; }
     .footer-links button { background: none; border: none; color: var(--text-sub); text-decoration: underline; font-size: 12px; cursor: pointer; }
-
     /* 하단 독 */
     .bottom-dock {
       position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 440px;
@@ -283,7 +262,6 @@
     .dock-share-center { margin-top: -22px; display: flex; flex-direction: column; align-items: center; gap: 3px; background: none; border: none; color: var(--navy); font-size: 11px; font-weight: 800; cursor: pointer; }
     body[data-tone="dark"] .dock-share-center { color: #60a5fa; }
     .dock-share-circle { width: 50px; height: 50px; border-radius: 50%; background: var(--navy); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 20px; box-shadow: 0 6px 18px rgba(23,37,84,0.35); border: 3px solid var(--bg-card); }
-
     /* 모달 */
     .modal-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.62); backdrop-filter: blur(4px); z-index: 100; display: none; align-items: flex-end; justify-content: center; }
     .modal-backdrop.open { display: flex; }
@@ -293,7 +271,6 @@
     .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
     .modal-title { font-size: 18px; font-weight: 800; }
     .close-x { width: 34px; height: 34px; border-radius: 50%; border: none; background: var(--bg-pill); color: var(--text-main); font-size: 18px; cursor: pointer; }
-
     .form-group { margin-bottom: 11px; }
     .form-label { display: block; font-size: 12px; font-weight: 700; color: var(--text-sub); margin-bottom: 4px; }
     .form-input, .form-textarea, .form-select {
@@ -302,7 +279,6 @@
     }
     .form-textarea { min-height: 75px; resize: vertical; }
     .full-btn { width: 100%; padding: 12px; border-radius: 14px; border: none; background: var(--primary); color: #fff; font-size: 14.5px; font-weight: 800; cursor: pointer; margin-top: 6px; }
-
     .tab-row { display: flex; gap: 6px; margin-bottom: 14px; overflow-x: auto; padding-bottom: 2px; }
     .tab-chip { padding: 7px 11px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg-soft); color: var(--text-sub); font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
     .tab-chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
@@ -316,8 +292,7 @@
     .pagination { display: flex; justify-content: center; gap: 6px; margin-top: 12px; }
     .page-btn { width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-soft); color: var(--text-main); font-weight: 700; cursor: pointer; }
     .page-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-
-    /* 저장 방식 선택 카드 (4번 요구사항) */
+    /* 저장 방식 선택 카드 */
     .save-option-card {
       background: var(--bg-soft); border: 1px solid var(--border); border-radius: 15px; padding: 14px;
       margin-bottom: 10px; cursor: pointer; text-align: left; width: 100%; color: var(--text-main);
@@ -326,12 +301,10 @@
     .save-option-ico { width: 42px; height: 42px; border-radius: 12px; background: var(--primary-soft); display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
     .save-option-title { font-size: 14.5px; font-weight: 800; }
     .save-option-desc { font-size: 12px; color: var(--text-muted); margin-top: 3px; line-height: 1.4; }
-
-    /* 홍보영상 상하 스크롤 (8번 요구사항) */
+    /* 홍보영상 상하 스크롤 */
     .video-feed-scroll { max-height: 62vh; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; padding-right: 2px; }
     .video-feed-card { background: var(--bg-soft); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
-
-    /* AI 채팅창 (9번 요구사항) */
+    /* AI 채팅창 */
     .ai-chat-log {
       background: var(--bg-soft); border: 1px solid var(--border); border-radius: 14px; padding: 12px;
       height: 210px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin: 10px 0;
@@ -341,7 +314,6 @@
     .ai-msg.user { background: var(--navy); color: #fff; align-self: flex-end; }
     .ai-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 8px; }
     .ai-btn { padding: 8px 4px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-soft); color: var(--text-main); font-size: 11px; font-weight: 700; cursor: pointer; text-align: center; text-decoration: none; }
-
     /* 기타 모달 스타일 */
     .tone-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
     .tone-chip { padding: 12px; border-radius: 14px; border: 2px solid var(--border); cursor: pointer; display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; background: var(--bg-soft); color: var(--text-main); }
@@ -371,10 +343,10 @@
     .cal-day.selected { border-color: var(--primary); background: var(--primary-soft); }
     .cal-day .num { width: 24px; height: 24px; border-radius: 7px; display: flex; align-items: center; justify-content: center; }
     .cal-day.has-ev .num { background: var(--primary); color: #fff; }
+    .cal-day.checked-day { background: rgba(22,163,74,0.12); }
     .cal-mini-tag { font-size: 9px; background: #fef3c7; color: #92400e; border-radius: 4px; padding: 1px 3px; max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
     .cal-detail-box { margin-top: 14px; background: var(--bg-soft); border: 1px solid var(--border); border-radius: 16px; padding: 14px; }
     .toggle-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; background: var(--bg-soft); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 8px; font-size: 13px; font-weight: 700; }
-
     .toast { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); background: rgba(15,23,42,0.92); color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 700; z-index: 200; display: none; white-space: nowrap; max-width: 92vw; overflow: hidden; text-overflow: ellipsis; }
     .toast.show { display: block; }
   </style>
@@ -386,9 +358,8 @@
     <span data-i18n="pcSideDesc">PC에서도 뒷배경과 함께 명함을 확인하고 QR코드로 즉시 전달할 수 있습니다.</span>
   </div>
   <div class="toast" id="toast"></div>
-
   <main class="app-shell">
-    <!-- 로그인 전용 바 (관리자 / 고객 / 일반회원 모두 자기 영역 및 비번변경 접근) -->
+    <!-- 로그인 전용 바 -->
     <div class="owner-bar" id="ownerBar">
       <span id="ownerBarLabel">⚙️ 내 명함</span>
       <div class="owner-bar-btns">
@@ -398,8 +369,7 @@
         <button onclick="doLogout()">로그아웃</button>
       </div>
     </div>
-
-    <!-- 5번: 상단 헤더 (좌측 본인 소개/회사명, 우측 로고 + 톤/언어) -->
+    <!-- 상단 헤더 -->
     <header class="top-banner">
       <div class="top-head-row">
         <div class="header-intro-box">
@@ -413,8 +383,7 @@
         </div>
       </div>
     </header>
-
-    <!-- 1. 히어로 카드 + 6. 손가락 스와이프 배너 + 4. 종이명함 접기/펴기 -->
+    <!-- 1. 히어로 카드 -->
     <section class="hero-card">
       <div class="slider-wrap" id="sliderWrap">
         <button class="floating-stat like" id="likeBtn" onclick="toggleLike()"><span>❤️</span> <span id="likeCount">148</span></button>
@@ -423,12 +392,10 @@
         <button class="slide-arrow prev" onclick="moveSlide(-1)">‹</button>
         <button class="slide-arrow next" onclick="moveSlide(1)">›</button>
       </div>
-
       <div class="slogan-bar">
         <div class="slogan-text" id="cardSlogan"></div>
         <div class="slide-dots" id="slideDots"></div>
       </div>
-
       <div class="profile-head">
         <div>
           <div class="profile-org" id="cardCompany"></div>
@@ -440,7 +407,6 @@
           <button class="btn-outline" onclick="openSaveChoiceModal()" data-i18n="saveCard">🔖 명함 저장</button>
         </div>
       </div>
-
       <div class="contact-list">
         <a class="contact-row" id="phoneLink" href="#">
           <div class="contact-left"><div class="contact-ico">📞</div><div><div class="contact-label" data-i18n="phoneLabel">전화번호</div><div class="contact-val" id="cardPhone"></div></div></div>
@@ -450,14 +416,12 @@
           <div class="contact-left"><div class="contact-ico">✉️</div><div><div class="contact-label" data-i18n="emailLabel">이메일</div><div class="contact-val" id="cardEmail"></div></div></div>
           <span style="color:var(--text-muted)">›</span>
         </a>
-        <!-- 18번: 구글 지도로 연결 -->
         <a class="contact-row" id="addressLink" target="_blank" rel="noopener">
           <div class="contact-left"><div class="contact-ico">📍</div><div><div class="contact-label" data-i18n="addrLabel">주소 (구글 지도 연결)</div><div class="contact-val" id="cardAddress"></div></div></div>
           <span style="color:var(--text-muted)">›</span>
         </a>
       </div>
-
-      <!-- 4번: 주소 밑 종이명함 디자인 미리보기 (접기/펴기) -->
+      <!-- 종이명함 미리보기 -->
       <div class="paper-card-toggle-bar">
         <button class="paper-toggle-btn" onclick="togglePaperCard()">
           <span data-i18n="paperToggleTitle">🪪 종이명함 디자인 보기 / 템플릿</span>
@@ -472,8 +436,7 @@
         </div>
       </div>
     </section>
-
-    <!-- 11번: 주요 약력 (주요 알림 위) -->
+    <!-- 주요 약력 -->
     <section class="section-card" id="sec-career">
       <div class="section-head">
         <div class="section-title"><span class="section-badge">👤</span><span data-i18n="careerTitle">주요 약력</span></div>
@@ -481,8 +444,7 @@
       </div>
       <ul class="notice-list" id="careerList"></ul>
     </section>
-
-    <!-- 11번: 포트폴리오 (주요 알림 위) -->
+    <!-- 포트폴리오 -->
     <section class="section-card" id="sec-portfolio">
       <div class="section-head">
         <div class="section-title"><span class="section-badge">💼</span><span data-i18n="portfolioTitle">포트폴리오</span></div>
@@ -490,8 +452,7 @@
       </div>
       <div class="portfolio-grid" id="portfolioGrid"></div>
     </section>
-
-    <!-- 3. 주요 알림 -->
+    <!-- 주요 알림 -->
     <section class="section-card" id="sec-notice">
       <div class="section-head">
         <div class="section-title"><span class="section-badge">🔔</span><span data-i18n="noticeTitle">주요 알림</span></div>
@@ -499,10 +460,9 @@
       </div>
       <ul class="notice-list" id="noticeList"></ul>
     </section>
-
-    <!-- 2번 & 4번: 네이버페이 연결 (송금, 내역, 결제 유지 / 지급받기 제거) -->
+    <!-- 네이버페이 연결 (계좌복사 + QR팝업 + 개인 송금/결제 링크) -->
     <div class="npay-bar" id="sec-npay">
-      <div class="npay-left" onclick="openNaverPayAction('connect')">
+      <div class="npay-left" onclick="openNaverPayAction('송금')">
         <span class="npay-logo">N pay</span>
         <span id="npayStatusText" data-i18n="npayConnect">연결하기</span>
       </div>
@@ -512,8 +472,7 @@
         <button onclick="openNaverPayAction('결제')" data-i18n="npayPay">결제</button>
       </div>
     </div>
-
-    <!-- 13번: 주요 서비스 (개별 아이콘 추가/빼기 가능) -->
+    <!-- 주요 서비스 -->
     <section class="section-card" id="sec-service">
       <div class="section-head">
         <div class="section-title"><span class="section-badge">🎛️</span><span data-i18n="serviceTitle">주요 서비스</span></div>
@@ -524,8 +483,7 @@
       </div>
       <div class="service-grid" id="serviceGrid"></div>
     </section>
-
-    <!-- 7번: {고객이름} 님의 플랫폼 바로가기 -->
+    <!-- 플랫폼 바로가기 -->
     <section class="section-card" id="sec-platform">
       <div class="section-head">
         <div class="section-title"><span class="section-badge">🌐</span><span id="platformSectionTitle">플랫폼 바로가기</span></div>
@@ -533,8 +491,7 @@
       </div>
       <div class="platform-grid" id="platformGrid"></div>
     </section>
-
-    <!-- 10번: {고객이름}의 정보매거진 -->
+    <!-- 정보매거진 -->
     <section class="section-card" id="sec-magazine">
       <div class="section-head">
         <div class="section-title"><span class="section-badge">📰</span><span id="magazineSectionTitle">정보매거진</span></div>
@@ -542,7 +499,6 @@
       </div>
       <div class="board-grid" id="boardCategoryGrid"></div>
     </section>
-
     <!-- 다가오는 일정 -->
     <section class="section-card" id="sec-schedule">
       <div class="section-head">
@@ -554,15 +510,13 @@
       </div>
       <div class="event-list" id="mainEventList"></div>
     </section>
-
-    <!-- 하단 배너 (명함 제작 신청서 열기) -->
+    <!-- 하단 배너 -->
     <section class="promo-footer-banner" id="sec-footerBanner">
       <h3 data-i18n="bannerTitle">종이 대신, 나도 이런 명함</h3>
       <p data-i18n="bannerDesc">모바일로 바로 전달하고 광고·정보·일정까지 한 번에 홍보하는 나만의 스마트 전자명함을 신청해 보세요.</p>
       <button class="promo-footer-btn" onclick="openCardRequestOrCreate()" data-i18n="bannerBtn">스마트 명함 제작 신청하기</button>
     </section>
-
-    <!-- 12번: 하단 회사정보 (내용 입력/수정 가능) + 개인정보 + 로그인 -->
+    <!-- 하단 회사정보 + 로그인/로그아웃 자동전환 -->
     <footer class="app-footer">
       <div data-i18n="footerEco">종이명함은 만들 때 자연훼손! 종이명함은 나눌 때 환경오염!</div>
       <strong id="footerBrandTitle">친환경 전자명함 플랫폼 / 터치명함 스튜디오</strong><br>
@@ -573,11 +527,10 @@
       <div class="company-detail" id="companyDetail"></div>
       <div class="footer-links">
         <button onclick="openPrivacyModal()" data-i18n="privacyPolicy">개인정보 처리방침</button>
-        <button onclick="openAuthModal('login')" data-i18n="loginMenu">로그인 / 회원가입</button>
+        <button id="footerAuthBtn" onclick="handleFooterAuthClick()" data-i18n="loginMenu">로그인 / 회원가입</button>
       </div>
     </footer>
   </main>
-
   <!-- 하단 고정 메뉴 -->
   <nav class="bottom-dock">
     <button class="dock-item" onclick="window.scrollTo({top:0, behavior:'smooth'})"><span class="ico">🪪</span><span data-i18n="dockHome">명함홈</span></button>
@@ -586,10 +539,8 @@
     <button class="dock-item" onclick="openCardBook()"><span class="ico">📒</span><span data-i18n="dockBook">내 명함첩</span></button>
     <button class="dock-item" onclick="openBoardModal('꿀팁정보')"><span class="ico">📰</span><span data-i18n="dockBoard">정보마당</span></button>
   </nav>
-
   <!-- ================= 모달 영역 ================= -->
-
-  <!-- 4번: 명함 저장 방식 선택 모달 -->
+  <!-- 명함 저장 방식 선택 모달 -->
   <div class="modal-backdrop" id="saveChoiceModal">
     <div class="modal-sheet">
       <div class="modal-head">
@@ -619,8 +570,7 @@
       </button>
     </div>
   </div>
-
-  <!-- 3번: 명함 만들기 신청서 (일반 고객용, 요청 사항란 포함) -->
+  <!-- 스마트 명함 제작 신청서 -->
   <div class="modal-backdrop" id="requestCardModal">
     <div class="modal-sheet">
       <div class="modal-head">
@@ -635,7 +585,6 @@
       <button class="full-btn" onclick="submitCardRequest()">제작 신청서 제출하기</button>
     </div>
   </div>
-
   <!-- 배경톤 / 언어 / 공유 -->
   <div class="modal-backdrop" id="toneModal"><div class="modal-sheet"><div class="modal-head"><div class="modal-title" data-i18n="toneTitle">🎨 배경 톤 선택</div><button class="close-x" onclick="closeModal('toneModal')">✕</button></div><div class="tone-grid" id="toneGrid"></div></div></div>
   <div class="modal-backdrop" id="langModal">
@@ -650,7 +599,6 @@
       </div>
     </div>
   </div>
-
   <div class="modal-backdrop" id="shareModal">
     <div class="modal-sheet">
       <div class="modal-head"><div><div class="modal-title" id="shareModalTitle">명함 보내기</div><div style="font-size:12.5px;color:var(--text-muted)" data-i18n="shareSub">이 명함을 다른 분에게 전해 주세요.</div></div><button class="close-x" onclick="closeModal('shareModal')">✕</button></div>
@@ -664,8 +612,7 @@
       <div class="qr-box"><div id="qrcode"></div><div><strong style="font-size:14px" data-i18n="qrTitle">만나서 바로 전할 때</strong><p style="font-size:12px;color:var(--text-muted);margin-top:4px;line-height:1.45" data-i18n="qrDesc">상대방 휴대전화 카메라로 비추면 명함이 바로 열립니다.</p></div></div>
     </div>
   </div>
-
-  <!-- 14·15번: 로그인 / 회원가입 (아이디 적는란 추가!) -->
+  <!-- 로그인 / 회원가입 -->
   <div class="modal-backdrop" id="authModal">
     <div class="modal-sheet">
       <div class="modal-head"><div class="modal-title" id="authModalTitle">로그인 / 회원가입</div><button class="close-x" onclick="closeModal('authModal')">✕</button></div>
@@ -675,7 +622,7 @@
       </div>
       <div id="loginPane">
         <div class="form-group"><label class="form-label">아이디 또는 휴대전화 번호</label><input class="form-input" id="loginId" placeholder="아이디 또는 010-0000-0000" /></div>
-        <div class="form-group"><label class="form-label">비밀번호</label><input class="form-input" id="loginPw" type="password" placeholder="비밀번호 입력" /></div>
+        <div class="form-group"><label class="form-label">비밀번호</label><input class="form-input" id="loginPw" type="password" placeholder="비밀번호 입력" onkeydown="if(event.key==='Enter')submitLogin()" /></div>
         <button class="full-btn" onclick="submitLogin()">로그인</button>
       </div>
       <div id="signupPane" style="display:none">
@@ -691,49 +638,47 @@
       </div>
     </div>
   </div>
-
   <!-- 본인 명함 전용 스튜디오 모달 -->
   <div class="modal-backdrop" id="myStudioModal">
     <div class="modal-sheet">
       <div class="modal-head"><div class="modal-title" id="studioTitle">⚙️ 내 명함 관리</div><button class="close-x" onclick="closeModal('myStudioModal')">✕</button></div>
       <div class="tab-row" id="studioTabs">
-        <button class="tab-chip active" onclick="renderStudioTab('profile', this)">기본/상단로고</button>
-        <button class="tab-chip" onclick="renderStudioTab('banner', this)">배너/홍보영상</button>
-        <button class="tab-chip" onclick="renderStudioTab('career', this)">약력</button>
-        <button class="tab-chip" onclick="renderStudioTab('portfolio', this)">포트폴리오</button>
-        <button class="tab-chip" onclick="renderStudioTab('paper', this)">종이명함양식</button>
-        <button class="tab-chip" onclick="renderStudioTab('platform', this)">플랫폼</button>
-        <button class="tab-chip" onclick="renderStudioTab('services', this)">서비스</button>
-        <button class="tab-chip" onclick="renderStudioTab('sections', this)">분류숨김</button>
-        <button class="tab-chip" onclick="renderStudioTab('schedule', this)">일정</button>
-        <button class="tab-chip" onclick="renderStudioTab('company', this)">회사정보</button>
-        <button class="tab-chip" onclick="renderStudioTab('security', this)">비번변경</button>
+        <button class="tab-chip active" data-tab="profile" onclick="renderStudioTab('profile', this)">기본/상단로고</button>
+        <button class="tab-chip" data-tab="banner" onclick="renderStudioTab('banner', this)">배너/홍보영상</button>
+        <button class="tab-chip" data-tab="career" onclick="renderStudioTab('career', this)">약력</button>
+        <button class="tab-chip" data-tab="portfolio" onclick="renderStudioTab('portfolio', this)">포트폴리오</button>
+        <button class="tab-chip" data-tab="paper" onclick="renderStudioTab('paper', this)">종이명함양식</button>
+        <button class="tab-chip" data-tab="platform" onclick="renderStudioTab('platform', this)">플랫폼</button>
+        <button class="tab-chip" data-tab="services" onclick="renderStudioTab('services', this)">서비스</button>
+        <button class="tab-chip" data-tab="ads" onclick="renderStudioTab('ads', this)">광고·오픈톡</button>
+        <button class="tab-chip" data-tab="pay" onclick="renderStudioTab('pay', this)">송금·결제(Npay)</button>
+        <button class="tab-chip" data-tab="sections" onclick="renderStudioTab('sections', this)">분류숨김</button>
+        <button class="tab-chip" data-tab="schedule" onclick="renderStudioTab('schedule', this)">일정</button>
+        <button class="tab-chip" data-tab="company" onclick="renderStudioTab('company', this)">회사정보</button>
+        <button class="tab-chip" data-tab="security" onclick="renderStudioTab('security', this)">비번변경</button>
       </div>
       <div id="studioBody"></div>
     </div>
   </div>
-
   <!-- 관리자 총괄 센터 모달 -->
   <div class="modal-backdrop" id="adminCenterModal">
     <div class="modal-sheet">
       <div class="modal-head"><div class="modal-title">👑 관리자 총괄 센터</div><button class="close-x" onclick="closeModal('adminCenterModal')">✕</button></div>
       <div class="tab-row" id="adminTabs">
-        <button class="tab-chip active" onclick="renderAdminTab('create', this)">명함 만들기</button>
-        <button class="tab-chip" onclick="renderAdminTab('requests', this)">제작신청서</button>
-        <button class="tab-chip" onclick="renderAdminTab('cards', this)">고객명함</button>
-        <button class="tab-chip" onclick="renderAdminTab('members', this)">가입회원</button>
-        <button class="tab-chip" onclick="renderAdminTab('cloud', this)">실시간DB/비번</button>
+        <button class="tab-chip active" data-tab="create" onclick="renderAdminTab('create', this)">명함 만들기</button>
+        <button class="tab-chip" data-tab="requests" onclick="renderAdminTab('requests', this)">제작신청서</button>
+        <button class="tab-chip" data-tab="cards" onclick="renderAdminTab('cards', this)">고객명함</button>
+        <button class="tab-chip" data-tab="members" onclick="renderAdminTab('members', this)">가입회원</button>
+        <button class="tab-chip" data-tab="cloud" onclick="renderAdminTab('cloud', this)">실시간DB/비번</button>
       </div>
       <div id="adminBody"></div>
     </div>
   </div>
-
   <!-- 달력 / 게시판 / 글쓰기 -->
   <div class="modal-backdrop" id="calendarModal"><div class="modal-sheet"><div class="modal-head"><div class="modal-title" id="calOwnerTitle">일정표</div><button class="close-x" onclick="closeModal('calendarModal')">✕</button></div><div class="cal-header"><div class="cal-nav"><button onclick="changeMonth(-1)">‹</button><span id="calMonthLabel"></span><button onclick="changeMonth(1)">›</button></div><button class="cal-today-btn" onclick="goCalToday()" data-i18n="calToday">오늘</button></div><div class="cal-grid" id="calGrid"></div><div class="cal-detail-box" id="calDetailBox"></div></div></div>
   <div class="modal-backdrop" id="boardModal"><div class="modal-sheet"><div class="modal-head"><div class="modal-title" id="boardModalTitle">정보매거진</div><button class="close-x" onclick="closeModal('boardModal')">✕</button></div><div class="tab-row" id="boardCatTabs"></div><div id="boardOwnerBar" style="margin-bottom:10px;display:none"><button class="btn-primary" style="width:100%" onclick="openAddPostModal()">+ 내 명함에 새 글 등록</button></div><div id="boardPostList"></div><div class="pagination" id="boardPagination"></div></div></div>
   <div class="modal-backdrop" id="addPostModal"><div class="modal-sheet"><div class="modal-head"><div class="modal-title">새 글 등록</div><button class="close-x" onclick="closeModal('addPostModal')">✕</button></div><div class="form-group"><label class="form-label">카테고리</label><select class="form-select" id="newPostCat"><option value="꿀팁정보">꿀팁정보</option><option value="꿀템정보">꿀템정보</option><option value="핫이슈">핫이슈</option><option value="사는이야기">사는이야기</option></select></div><div class="form-group"><label class="form-label">제목</label><input class="form-input" id="newPostTitle"/></div><div class="form-group"><label class="form-label">요약 내용</label><textarea class="form-textarea" id="newPostSummary"></textarea></div><div class="form-group"><label class="form-label">원문 URL</label><input class="form-input" id="newPostUrl" placeholder="https://..."/></div><div class="form-group"><label class="form-label">이미지 또는 유튜브 주소</label><input class="form-input" id="newPostEmbed" placeholder="https://..."/></div><button class="full-btn" onclick="saveNewPost()">등록하기</button></div></div>
-
-  <!-- 9번: AI 비서 팝업 내 직접 묻고 답하기 -->
+  <!-- AI 비서 -->
   <div class="modal-backdrop" id="aiModal">
     <div class="modal-sheet">
       <div class="modal-head"><div class="modal-title" data-i18n="aiModalTitle">🤖 스마트 명함 AI 비서</div><button class="close-x" onclick="closeModal('aiModal')">✕</button></div>
@@ -754,7 +699,6 @@
       </div>
     </div>
   </div>
-
   <!-- 범용 모달 -->
   <div class="modal-backdrop" id="genericModal"><div class="modal-sheet"><div class="modal-head"><div class="modal-title" id="genericModalTitle"></div><button class="close-x" onclick="closeModal('genericModal')">✕</button></div><div id="genericModalBody"></div></div></div>
 
@@ -762,9 +706,9 @@
     /* =====================================================================
        1. 클라우드 DB(Firebase) & 보안 설정
        ===================================================================== */
-    // ★ Firebase Realtime Database URL을 여기에 넣으면 모든 기기에서 실시간 동기화됩니다!
-    // 예: 'https://내프로젝트-default-rtdb.firebaseio.com'
-    const DEFAULT_CLOUD_DB_URL = 'https://myungham-f2e53-default-rtdb.asia-southeast1.firebasedatabase.app/';
+    // ★ 본인 Firebase Realtime Database 주소를 아래에 꼭 넣으세요!
+    // 예: 'https://myungham-xxxxx-default-rtdb.asia-southeast1.firebasedatabase.app'
+    const DEFAULT_CLOUD_DB_URL = '';
 
     document.addEventListener('contextmenu', e => {
       if (!['INPUT', 'TEXTAREA'].includes(e.target.tagName)) { e.preventDefault(); showToast('🔒 우클릭이 제한되어 있습니다.'); }
@@ -775,7 +719,6 @@
         e.preventDefault(); showToast('🔒 소스 보기가 제한되었습니다.');
       }
     });
-
     async function hashPw(str) {
       const s = String(str || '');
       if (window.crypto?.subtle) {
@@ -787,9 +730,12 @@
       return 'fb_' + (h >>> 0).toString(16);
     }
     const DEFAULT_ADMIN_HASH = 'ac9689e2272427085e35b9d3e3e8bed88cb3434828b43b86fc0596cad4c6e270'; // 초기비번 admin1234 해시
+    function esc(s) {
+      return String(s ?? '').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    }
 
     /* =====================================================================
-       2. 프리셋 및 기본 데이터
+       2. 프리셋 및 기본 데이터 + Firebase 빈 배열 유실 방지 정규화
        ===================================================================== */
     const PLATFORM_PRESETS = [
       { name: '홈페이지', icon: '🏠', url: 'https://www.naver.com' },
@@ -803,7 +749,6 @@
       { name: '유튜브', icon: '▶️', url: 'https://www.youtube.com' },
       { name: '오픈채팅', icon: '💬', url: 'https://open.kakao.com' }
     ];
-
     const SERVICE_DEFINITIONS = [
       { key: 'checkin', icon: '📅', labelKey: 'srvCheckin', label: '출석체크' },
       { key: 'cardbook', icon: '📒', labelKey: 'srvCardbook', label: '내 명함첩' },
@@ -814,7 +759,6 @@
       { key: 'ad', icon: '📺', labelKey: 'srvAd', label: '광고보기' },
       { key: 'talk', icon: '💬', labelKey: 'srvTalk', label: '오픈톡가기' }
     ];
-
     const PAPER_TEMPLATES = [
       { id: 'classic', name: '클래식 화이트', cls: 'paper-tpl-classic', bg: '#ffffff', fg: '#111827', accent: '#14532d' },
       { id: 'blackgold', name: '럭셔리 블랙골드', cls: 'paper-tpl-blackgold', bg: '#111827', fg: '#fde68a', accent: '#f59e0b' },
@@ -822,7 +766,6 @@
       { id: 'ecogreen', name: '에코 그린', cls: 'paper-tpl-ecogreen', bg: '#d1fae5', fg: '#064e3b', accent: '#059669' },
       { id: 'gradient', name: '퍼플 그라데이션', cls: 'paper-tpl-gradient', bg: '#6b21a8', fg: '#ffffff', accent: '#fbcfe8' }
     ];
-
     const TONES = [
       { id: 'light', name: '깔끔한 라이트', color: '#f3f6f9' },
       { id: 'dark', name: '어두운 다크', color: '#0b1120' },
@@ -851,6 +794,15 @@
           { title: '스마트 터치명함 소개 영상', url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ' },
           { title: '디지털 명함 활용 가이드', url: 'https://www.youtube.com/watch?v=jNQXAC9IVRw' }
         ],
+        ads: [
+          { id: 1, title: '[블로그] 친환경 전자명함 활용 사례 보기', reward: 10, url: 'https://blog.naver.com' },
+          { id: 2, title: '[영상] 스마트 비즈니스 홍보 전략', reward: 20, url: 'https://www.youtube.com' }
+        ],
+        cardBook: [],
+        payInfo: {
+          bankName: '', accountNo: '', accountHolder: '',
+          payQrImg: '', sendUrl: '', payUrl: ''
+        },
         careers: [
           '주간시사경제 대표이사 / 발행인',
           'Weekly아시아경제 발행인 / 대기자',
@@ -895,19 +847,71 @@
       };
     }
 
-    const DB_KEY = 'touch_platform_db_v3';
-    const CLOUD_URL_KEY = 'touch_cloud_url_v3';
-    let db = loadLocalDB();
-    let activeCardId = new URLSearchParams(location.search).get('id') || 'owner';
-    let slideIndex = 0, currentLang = 'ko';
-    let calYear = 2026, calMonth = 11, selectedCalDate = '2026-12-31';
-    let currentBoardCat = '꿀팁정보', currentBoardPage = 1;
-    const transCache = {}; // 번역 캐시
-
-    function getCloudUrl() {
-      return (localStorage.getItem(CLOUD_URL_KEY) || DEFAULT_CLOUD_DB_URL || '').replace(/\/+$/, '');
+    // ★ Firebase가 빈 배열([])을 자동 삭제해도 오류가 나지 않고, 삭제된 항목이 되살아나지 않도록 정규화
+    function normalizeCard(raw, id) {
+      const c = { ...(raw || {}), id: raw?.id || id };
+      if (!Array.isArray(c.slides)) c.slides = [];
+      if (!Array.isArray(c.promoVideos)) c.promoVideos = [];
+      if (!Array.isArray(c.ads)) c.ads = [];
+      if (!Array.isArray(c.cardBook)) c.cardBook = [];
+      if (!Array.isArray(c.careers)) c.careers = [];
+      if (!Array.isArray(c.portfolios)) c.portfolios = [];
+      if (!Array.isArray(c.notices)) c.notices = [];
+      if (!Array.isArray(c.platforms)) c.platforms = [];
+      if (!Array.isArray(c.enabledServices)) c.enabledServices = SERVICE_DEFINITIONS.map(s => s.key);
+      if (!Array.isArray(c.events)) c.events = [];
+      if (!Array.isArray(c.posts)) c.posts = [];
+      c.posts = c.posts.map(p => ({ ...p, comments: Array.isArray(p.comments) ? p.comments : [] }));
+      if (!c.sections || typeof c.sections !== 'object') {
+        c.sections = { career: true, portfolio: true, notice: true, npay: true, service: true, platform: true, magazine: true, schedule: true, footerBanner: true };
+      }
+      if (!c.companyInfo || typeof c.companyInfo !== 'object') {
+        c.companyInfo = { brand: '친환경 전자명함 플랫폼 / 터치명함 스튜디오', details: '' };
+      }
+      if (!c.payInfo || typeof c.payInfo !== 'object') {
+        c.payInfo = { bankName: '', accountNo: '', accountHolder: '', payQrImg: '', sendUrl: '', payUrl: '' };
+      }
+      return c;
     }
 
+    function normalizeDB(raw) {
+      const base = raw && typeof raw === 'object' ? raw : {};
+      const cardsIn = base.cards && typeof base.cards === 'object' ? base.cards : { owner: makeDefaultCard('owner') };
+      const cardsOut = {};
+      Object.keys(cardsIn).forEach(k => { cardsOut[k] = normalizeCard(cardsIn[k], k); });
+      if (!cardsOut.owner) cardsOut.owner = makeDefaultCard('owner');
+      return {
+        adminHash: base.adminHash || DEFAULT_ADMIN_HASH,
+        cards: cardsOut,
+        members: Array.isArray(base.members) ? base.members.map(m => ({ ...m, cardBook: Array.isArray(m.cardBook) ? m.cardBook : [] })) : [],
+        requests: Array.isArray(base.requests) ? base.requests : [],
+        ads: Array.isArray(base.ads) ? base.ads : [],
+        points: typeof base.points === 'number' ? base.points : 125,
+        lastCheckin: base.lastCheckin || '',
+        attendanceDates: Array.isArray(base.attendanceDates) ? base.attendanceDates : [],
+        cardBook: Array.isArray(base.cardBook) ? base.cardBook : [],
+        session: base.session || null
+      };
+    }
+
+    const DB_KEY = 'touch_platform_db_v3';
+    const CLOUD_URL_KEY = 'touch_cloud_url_v3';
+    const GUEST_BOOK_KEY = 'touch_guest_cardbook_v3';
+    const GUEST_ATTEND_KEY = 'touch_guest_attend_v3';
+    let db = normalizeDB(loadLocalDB());
+    let activeCardId = new URLSearchParams(location.search).get('id') || 'owner';
+    let slideIndex = 0, currentLang = 'ko';
+    const nowInit = new Date();
+    let calYear = nowInit.getFullYear(), calMonth = nowInit.getMonth(), selectedCalDate = nowInit.toISOString().slice(0,10);
+    let currentBoardCat = '꿀팁정보', currentBoardPage = 1;
+    let lastLocalSaveAt = 0;
+    const transCache = {};
+
+    function getCloudUrl() {
+      const u = (localStorage.getItem(CLOUD_URL_KEY) || DEFAULT_CLOUD_DB_URL || '').trim().replace(/\/+$/, '');
+      if (u.includes('...')) return '';
+      return u;
+    }
     function loadLocalDB() {
       try {
         const raw = localStorage.getItem(DB_KEY);
@@ -916,53 +920,66 @@
       return {
         adminHash: DEFAULT_ADMIN_HASH,
         cards: { owner: makeDefaultCard('owner') },
-        members: [],    // { id, phone, name, pwHash, joinedAt }
-        requests: [],   // { id, name, phone, role, wishId, note, createdAt }
-        ads: [
-          { id: 1, title: '[블로그] 친환경 전자명함 활용 사례 보기', reward: 10, url: 'https://blog.naver.com' },
-          { id: 2, title: '[영상] 스마트 비즈니스 홍보 전략', reward: 20, url: 'https://www.youtube.com' }
-        ],
-        points: 125, lastCheckin: '',
-        cardBook: [{ name: '김민수 대표', phone: '010-2233-4455', company: '그린테크' }],
+        members: [],
+        requests: [],
+        ads: [],
+        points: 125,
+        lastCheckin: '',
+        attendanceDates: [],
+        cardBook: [],
         session: null
       };
     }
-
     async function syncFromCloud() {
       const url = getCloudUrl();
       if (!url) return;
+      const startTime = Date.now();
       try {
-        const res = await fetch(`${url}/touchcard_db.json`);
+        const res = await fetch(`${url}/touchcard_db.json?t=${Date.now()}`);
         if (res.ok) {
           const remote = await res.json();
-          if (remote && remote.cards) {
+          if (remote && remote.cards && lastLocalSaveAt <= startTime) {
             const mySession = db.session;
-            db = { ...loadLocalDB(), ...remote, session: mySession };
+            db = normalizeDB({ ...remote, session: mySession });
             localStorage.setItem(DB_KEY, JSON.stringify(db));
             renderAll();
           }
         }
       } catch (e) {}
     }
-
     function saveDB() {
-      localStorage.setItem(DB_KEY, JSON.stringify(db));
+      lastLocalSaveAt = Date.now();
+      db = normalizeDB(db);
+      try {
+        localStorage.setItem(DB_KEY, JSON.stringify(db));
+      } catch (e) {
+        showToast('⚠️ 저장 용량이 큽니다. 큰 이미지는 줄여서 올려주세요.');
+      }
       const url = getCloudUrl();
       if (url) {
-        const toSave = { ...db, session: null }; // 세션은 기기별 유지, 데이터만 클라우드 저장
-        fetch(`${url}/touchcard_db.json`, { method: 'PUT', body: JSON.stringify(toSave) }).catch(() => {});
+        const toSave = { ...db, session: null };
+        fetch(`${url}/touchcard_db.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(toSave)
+        }).then(res => {
+          if (!res.ok) showToast('⚠️ 클라우드 DB 저장 권한을 확인하세요.');
+        }).catch(() => {});
       }
     }
-
-    function getCard() { return db.cards[activeCardId] || db.cards.owner; }
+    function getCard() {
+      if (!db.cards[activeCardId]) activeCardId = 'owner';
+      db.cards[activeCardId] = normalizeCard(db.cards[activeCardId], activeCardId);
+      return db.cards[activeCardId];
+    }
     function canEditActiveCard() {
       if (!db.session) return false;
       if (db.session.role === 'admin') return true;
-      return db.session.role === 'customer' && db.session.cardId === activeCardId;
+      return db.session.role === 'customer' && String(db.session.cardId) === String(activeCardId);
     }
 
     /* =====================================================================
-       3. 전체 다국어 번역 (UI + 동적 사용자 콘텐츠 모두 번역)
+       3. 전체 다국어 번역
        ===================================================================== */
     const I18N = {
       ko: {
@@ -983,7 +1000,7 @@
         scheduleTitle: '다가오는 일정', viewCalendar: '일정표 보기', calToday: '오늘',
         bannerTitle: '종이 대신, 나도 이런 명함', bannerDesc: '모바일로 바로 전달하고 광고·정보·일정까지 한 번에 홍보하는 나만의 스마트 전자명함을 신청해 보세요.',
         bannerBtn: '스마트 명함 제작 신청하기', footerEco: '종이명함은 만들 때 자연훼손! 종이명함은 나눌 때 환경오염!',
-        companyInfoBtn: '회사 정보 ▾', privacyPolicy: '개인정보 처리방침', loginMenu: '로그인 / 회원가입',
+        companyInfoBtn: '회사 정보 ▾', privacyPolicy: '개인정보 처리방침', loginMenu: '로그인 / 회원가입', logoutMenu: '로그아웃',
         dockHome: '명함홈', dockAi: 'AI비서', dockShare: '공유', dockBook: '내 명함첩', dockBoard: '정보마당',
         toneTitle: '🎨 배경 톤 선택', langTitle: '언어 고르기',
         shareSub: '이 명함을 다른 분에게 전해 주세요.', shKakao: '카카오톡', shSms: '문자', shCopy: '링크 복사', shMore: '더 보기',
@@ -1011,7 +1028,7 @@
         scheduleTitle: 'Upcoming Schedule', viewCalendar: 'Calendar', calToday: 'Today',
         bannerTitle: 'Go Paperless with Your Own Card', bannerDesc: 'Apply for your smart digital card to share links, news, and schedule in one place.',
         bannerBtn: 'Apply for Smart Card', footerEco: 'Save trees! Use eco-friendly digital business cards!',
-        companyInfoBtn: 'Company Info ▾', privacyPolicy: 'Privacy Policy', loginMenu: 'Login / Sign Up',
+        companyInfoBtn: 'Company Info ▾', privacyPolicy: 'Privacy Policy', loginMenu: 'Login / Sign Up', logoutMenu: 'Logout',
         dockHome: 'Home', dockAi: 'AI', dockShare: 'Share', dockBook: 'Wallet', dockBoard: 'Magazine',
         toneTitle: '🎨 Background Tone', langTitle: 'Choose Language',
         shareSub: 'Share this business card with others.', shKakao: 'KakaoTalk', shSms: 'SMS', shCopy: 'Copy Link', shMore: 'More',
@@ -1039,7 +1056,7 @@
         scheduleTitle: '今後の予定', viewCalendar: 'カレンダー', calToday: '今日',
         bannerTitle: '紙の代わりに、あなただけの名刺を', bannerDesc: 'スマホですぐ共有できるスマート名刺をお申し込みください。',
         bannerBtn: 'スマート名刺を申し込む', footerEco: '紙の名刺を減らして地球環境を守りましょう！',
-        companyInfoBtn: '会社情報 ▾', privacyPolicy: 'プライバシーポリシー', loginMenu: 'ログイン / 会員登録',
+        companyInfoBtn: '会社情報 ▾', privacyPolicy: 'プライバシーポリシー', loginMenu: 'ログイン / 会員登録', logoutMenu: 'ログアウト',
         dockHome: 'ホーム', dockAi: 'AI秘書', dockShare: '共有', dockBook: '名刺帳', dockBoard: '情報誌',
         toneTitle: '🎨 背景トーン選択', langTitle: '言語を選択',
         shareSub: 'この名刺を他の人に共有しましょう。', shKakao: 'カカオ', shSms: 'SMS', shCopy: 'リンクコピー', shMore: 'その他',
@@ -1067,7 +1084,7 @@
         scheduleTitle: '近期日程', viewCalendar: '查看日历', calToday: '今天',
         bannerTitle: '告别纸质名片，拥有专属智能名片', bannerDesc: '申请您的专属电子名片，集链接、资讯与日程于一体。',
         bannerBtn: '申请制作智能名片', footerEco: '减少纸质名片，共同守护绿色地球！',
-        companyInfoBtn: '公司信息 ▾', privacyPolicy: '隐私政策', loginMenu: '登录 / 注册',
+        companyInfoBtn: '公司信息 ▾', privacyPolicy: '隐私政策', loginMenu: '登录 / 注册', logoutMenu: '退出登录',
         dockHome: '首页', dockAi: 'AI助手', dockShare: '分享', dockBook: '名片夹', dockBoard: '资讯',
         toneTitle: '🎨 选择背景色调', langTitle: '选择语言',
         shareSub: '将这张名片分享给他人。', shKakao: 'Kakao', shSms: '短信', shCopy: '复制链接', shMore: '更多',
@@ -1095,7 +1112,7 @@
         scheduleTitle: 'Próximos Eventos', viewCalendar: 'Calendario', calToday: 'Hoy',
         bannerTitle: 'Tu propia tarjeta inteligente sin papel', bannerDesc: 'Solicita tu tarjeta digital para promocionar enlaces y agenda.',
         bannerBtn: 'Solicitar Tarjeta', footerEco: '¡Cuidemos el planeta usando tarjetas digitales!',
-        companyInfoBtn: 'Empresa ▾', privacyPolicy: 'Privacidad', loginMenu: 'Acceso / Registro',
+        companyInfoBtn: 'Empresa ▾', privacyPolicy: 'Privacidad', loginMenu: 'Acceso / Registro', logoutMenu: 'Cerrar sesión',
         dockHome: 'Inicio', dockAi: 'AI', dockShare: 'Compartir', dockBook: 'Cartera', dockBoard: 'Revista',
         toneTitle: '🎨 Elegir Tono', langTitle: 'Elegir Idioma',
         shareSub: 'Comparte esta tarjeta con otros.', shKakao: 'Kakao', shSms: 'SMS', shCopy: 'Copiar', shMore: 'Más',
@@ -1106,14 +1123,12 @@
         saveVcfTitle: 'Guardar en contactos', saveVcfDesc: 'Guarda foto, nombre, teléfono, correo y dirección.'
       }
     };
-
     const PLAT_NAME_TRANS = {
       en: { '홈페이지':'Homepage','블로그':'Blog','카페':'Cafe','인스타그램':'Instagram','스레드':'Threads','틱톡':'TikTok','페이스북':'Facebook','밴드':'Band','유튜브':'YouTube','오픈채팅':'Open Chat' },
       ja: { '홈페이지':'ホームページ','블로그':'ブログ','카페':'カフェ','인스타그램':'Instagram','스레드':'Threads','틱톡':'TikTok','페이스북':'Facebook','밴드':'BAND','유튜브':'YouTube','오픈채팅':'オープンチャット' },
       zh: { '홈페이지':'官方网站','블로그':'博客','카페':'社群','인스타그램':'Instagram','스레드':'Threads','틱톡':'TikTok','페이스북':'Facebook','밴드':'Band','유튜브':'YouTube','오픈채팅':'交流群' },
       es: { '홈페이지':'Sitio web','블로그':'Blog','카페':'Foro','인스타그램':'Instagram','스레드':'Threads','틱톡':'TikTok','페이스북':'Facebook','밴드':'Band','유튜브':'YouTube','오픈채팅':'Chat' }
     };
-
     async function tr(text) {
       if (!text || currentLang === 'ko') return text;
       const preset = PLAT_NAME_TRANS[currentLang]?.[text];
@@ -1128,7 +1143,6 @@
         return out;
       } catch (e) { return text; }
     }
-
     async function translateDynamicDom() {
       if (currentLang === 'ko') return;
       const targets = [
@@ -1144,7 +1158,6 @@
         const el = document.getElementById(id);
         if (el) el.textContent = await tr(orig);
       }
-      // 동적 리스트 항목 번역
       document.querySelectorAll('.tr-dyn').forEach(async el => {
         const orig = el.getAttribute('data-orig');
         if (orig) el.textContent = await tr(orig);
@@ -1159,7 +1172,7 @@
       const dict = I18N[currentLang] || I18N.ko;
       document.body.setAttribute('data-tone', card.tone || 'light');
 
-      // 상단 오너 바 (자기 영역만 노출 + 비번변경)
+      // 상단 오너 바
       const isAdmin = db.session?.role === 'admin';
       const isOwner = canEditActiveCard();
       document.getElementById('ownerBar').classList.toggle('show', !!db.session);
@@ -1169,26 +1182,25 @@
       document.getElementById('ownerBarLabel').textContent = isAdmin ? `👑 관리자 (${card.name})` : isOwner ? `⚙️ ${card.name} 님 명함` : `👤 ${db.session?.name || ''}`;
       document.querySelectorAll('.owner-only').forEach(el => { el.style.display = isOwner ? 'inline-block' : 'none'; });
 
-      // 5번: 상단 헤더 (소개글 + 로고)
+      // 상단 헤더
       document.getElementById('headerCompany').textContent = card.headerCompany || card.company;
       document.getElementById('headerIntro').textContent = card.headerIntro || card.slogan;
       const logoBox = document.getElementById('headerLogoBox');
       logoBox.innerHTML = card.logoType === 'image' && card.logoValue
-        ? `<img src="${card.logoValue}" alt="로고"/>`
-        : `<span>${card.logoValue || card.company}</span>`;
+        ? `<img src="${esc(card.logoValue)}" alt="로고"/>`
+        : `<span>${esc(card.logoValue || card.company)}</span>`;
 
-      // 기본 프로필 & 18번 구글지도
+      // 기본 프로필 & 구글지도
       document.getElementById('cardSlogan').textContent = card.slogan;
       document.getElementById('cardCompany').textContent = card.company;
       document.getElementById('cardRole').textContent = card.role;
       document.getElementById('cardName').textContent = card.name;
       document.getElementById('cardPhone').textContent = card.phone;
-      document.getElementById('phoneLink').href = 'tel:' + card.phone.replace(/[^0-9+]/g, '');
+      document.getElementById('phoneLink').href = 'tel:' + String(card.phone||'').replace(/[^0-9+]/g, '');
       document.getElementById('cardEmail').textContent = card.email;
       document.getElementById('emailLink').href = 'mailto:' + card.email;
       document.getElementById('cardAddress').textContent = card.address;
-      document.getElementById('addressLink').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(card.address);
-
+      document.getElementById('addressLink').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(card.address || '');
       document.getElementById('likeCount').textContent = (card.likeCount || 0).toLocaleString();
       document.getElementById('likeBtn').classList.toggle('liked', !!card.liked);
       document.getElementById('shareCount').textContent = (card.shareCount || 0).toLocaleString();
@@ -1201,52 +1213,58 @@
         if (el) el.style.display = secs[k] === false ? 'none' : '';
       });
 
-      // 배너 슬라이드 (영상 상단 스와이프 바 포함)
+      // 배너 슬라이드
       const slides = card.slides?.length ? card.slides : [{ type: 'image', url: 'https://via.placeholder.com/600x500/14532d/ffffff?text=Card', caption: card.name }];
       if (slideIndex >= slides.length) slideIndex = 0;
       document.getElementById('slidesTrack').innerHTML = slides.map(s => s.type === 'video'
-        ? `<div class="slide-item"><div class="video-swipe-bar"></div><iframe src="${toEmbedUrl(s.url)}" allowfullscreen></iframe>${s.caption ? `<div class="slide-caption-overlay tr-dyn" data-orig="${s.caption}">${s.caption}</div>` : ''}</div>`
-        : `<div class="slide-item"><img src="${s.url}" alt="배너"/><div class="slide-caption-overlay tr-dyn" data-orig="${s.caption||''}">${s.caption||''}</div></div>`
+        ? `<div class="slide-item"><div class="video-swipe-bar"></div><iframe src="${esc(toEmbedUrl(s.url))}" allowfullscreen></iframe>${s.caption ? `<div class="slide-caption-overlay tr-dyn" data-orig="${esc(s.caption)}">${esc(s.caption)}</div>` : ''}</div>`
+        : `<div class="slide-item"><img src="${esc(s.url)}" alt="배너"/><div class="slide-caption-overlay tr-dyn" data-orig="${esc(s.caption||'')}">${esc(s.caption||'')}</div></div>`
       ).join('');
       document.getElementById('slideDots').innerHTML = slides.map((_, i) => `<span class="slide-dot ${i===slideIndex?'active':''}" onclick="goSlide(${i})"></span>`).join('');
       updateSlidePosition();
 
-      // 4번: 종이명함 미리보기
+      // 종이명함 미리보기
       const tpl = PAPER_TEMPLATES.find(t => t.id === card.paperTemplate) || PAPER_TEMPLATES[0];
       document.getElementById('paperCardVisual').innerHTML = `
         <div class="paper-card-visual ${tpl.cls}">
           <div class="paper-top">
             <div>
-              <div style="font-size:11.5px; opacity:0.8" class="tr-dyn" data-orig="${card.company}">${card.company}</div>
-              <div style="font-size:21px; font-weight:800; margin-top:2px" class="tr-dyn" data-orig="${card.name}">${card.name}</div>
-              <div style="font-size:12px; opacity:0.85" class="tr-dyn" data-orig="${card.role}">${card.role}</div>
+              <div style="font-size:11.5px; opacity:0.8" class="tr-dyn" data-orig="${esc(card.company)}">${esc(card.company)}</div>
+              <div style="font-size:21px; font-weight:800; margin-top:2px" class="tr-dyn" data-orig="${esc(card.name)}">${esc(card.name)}</div>
+              <div style="font-size:12px; opacity:0.85" class="tr-dyn" data-orig="${esc(card.role)}">${esc(card.role)}</div>
             </div>
-            <div style="font-size:11px; font-weight:800; padding:4px 8px; border-radius:8px; border:1px solid currentColor">${card.logoType==='text'?card.logoValue:'CARD'}</div>
+            <div style="font-size:11px; font-weight:800; padding:4px 8px; border-radius:8px; border:1px solid currentColor">${card.logoType==='text'?esc(card.logoValue):'CARD'}</div>
           </div>
           <div class="paper-bottom">
-            <div>📞 ${card.phone}</div>
-            <div>✉️ ${card.email}</div>
-            <div class="tr-dyn" data-orig="${card.address}">📍 ${card.address}</div>
+            <div>📞 ${esc(card.phone)}</div>
+            <div>✉️ ${esc(card.email)}</div>
+            <div class="tr-dyn" data-orig="${esc(card.address)}">📍 ${esc(card.address)}</div>
           </div>
         </div>
       `;
 
-      // 11번: 주요 약력 & 포트폴리오
-      document.getElementById('careerList').innerHTML = (card.careers || []).map(c => `<li class="notice-item"><span class="notice-dot">•</span><span class="tr-dyn" data-orig="${c}">${c}</span></li>`).join('');
-      document.getElementById('portfolioGrid').innerHTML = (card.portfolios || []).map(pf => `
-        <a class="portfolio-item" href="${pf.url||'#'}" target="_blank" rel="noopener">
-          <img src="${pf.img||'https://via.placeholder.com/400x250'}" alt="포트폴리오"/>
-          <div class="portfolio-info">
-            <div class="portfolio-title tr-dyn" data-orig="${pf.title}">${pf.title}</div>
-            <div class="portfolio-desc tr-dyn" data-orig="${pf.desc}">${pf.desc}</div>
-          </div>
-        </a>
-      `).join('');
+      // 약력 & 포트폴리오 & 알림
+      document.getElementById('careerList').innerHTML = (card.careers || []).length
+        ? card.careers.map(c => `<li class="notice-item"><span class="notice-dot">•</span><span class="tr-dyn" data-orig="${esc(c)}">${esc(c)}</span></li>`).join('')
+        : `<li class="notice-item" style="color:var(--text-muted)">등록된 약력이 없습니다.</li>`;
 
-      // 주요 알림
-      document.getElementById('noticeList').innerHTML = (card.notices || []).map(n => `<li class="notice-item"><span class="notice-dot">•</span><span class="tr-dyn" data-orig="${n}">${n}</span></li>`).join('');
+      document.getElementById('portfolioGrid').innerHTML = (card.portfolios || []).length
+        ? card.portfolios.map(pf => `
+          <a class="portfolio-item" href="${esc(pf.url||'#')}" target="_blank" rel="noopener">
+            <img src="${esc(pf.img||'https://via.placeholder.com/400x250/cbd5e1/475569?text=Portfolio')}" alt="포트폴리오"/>
+            <div class="portfolio-info">
+              <div class="portfolio-title tr-dyn" data-orig="${esc(pf.title)}">${esc(pf.title)}</div>
+              <div class="portfolio-desc tr-dyn" data-orig="${esc(pf.desc)}">${esc(pf.desc)}</div>
+            </div>
+          </a>
+        `).join('')
+        : `<p style="font-size:13px; color:var(--text-muted); grid-column:span 2">등록된 포트폴리오가 없습니다.</p>`;
 
-      // 13번: 주요 서비스 (선택된 항목만 표시)
+      document.getElementById('noticeList').innerHTML = (card.notices || []).length
+        ? card.notices.map(n => `<li class="notice-item"><span class="notice-dot">•</span><span class="tr-dyn" data-orig="${esc(n)}">${esc(n)}</span></li>`).join('')
+        : `<li class="notice-item" style="color:var(--text-muted)">등록된 알림이 없습니다.</li>`;
+
+      // 주요 서비스
       const enabledSrv = card.enabledServices || SERVICE_DEFINITIONS.map(s => s.key);
       document.getElementById('serviceGrid').innerHTML = SERVICE_DEFINITIONS.filter(s => enabledSrv.includes(s.key)).map(s => `
         <button class="service-item" onclick="handleServiceClick('${s.key}')">
@@ -1255,17 +1273,17 @@
         </button>
       `).join('');
 
-      // 7번: {고객이름} 님의 플랫폼 바로가기
+      // 플랫폼 바로가기
       const platSuffix = currentLang === 'ko' ? `${card.name} 님의 플랫폼 바로가기` : `${card.name}'s Platforms`;
       document.getElementById('platformSectionTitle').textContent = platSuffix;
       document.getElementById('platformGrid').innerHTML = (card.platforms || []).map(p => `
-        <a class="platform-btn" href="${p.url}" target="_blank" rel="noopener">
-          <span style="font-size:18px">${p.icon || '🔗'}</span>
-          <span class="tr-dyn" data-orig="${p.name}">${p.name}</span>
+        <a class="platform-btn" href="${esc(p.url)}" target="_blank" rel="noopener">
+          <span style="font-size:18px">${esc(p.icon || '🔗')}</span>
+          <span class="tr-dyn" data-orig="${esc(p.name)}">${esc(p.name)}</span>
         </a>
       `).join('');
 
-      // 10번: {고객이름}의 정보매거진
+      // 정보매거진
       document.getElementById('magazineSectionTitle').textContent = currentLang === 'ko' ? `${card.name}의 정보매거진` : `${card.name}'s Magazine`;
       const cats = [
         { key: '꿀팁정보', title: dict.catTips, desc: dict.catTipsDesc, icon: '💡' },
@@ -1278,21 +1296,29 @@
         return `<button class="board-cat-card" onclick="openBoardModal('${cat.key}')"><div class="board-cat-top"><span>${cat.icon}</span><span class="board-cat-count">${cnt}</span></div><div class="board-cat-name">${cat.title}</div><div class="board-cat-desc">${cat.desc}</div></button>`;
       }).join('');
 
-      // 일정
+      // 다가오는 일정
       const evs = [...(card.events || [])].sort((a,b) => a.date.localeCompare(b.date)).slice(0, 3);
       document.getElementById('mainEventList').innerHTML = evs.length ? evs.map(ev => {
-        const p = ev.date.split('-');
-        return `<div class="event-row" onclick="openCalendarForDate('${ev.date}')"><div class="date-badge"><span class="m">${parseInt(p[1],10)}월</span><span class="d">${parseInt(p[2],10)}</span></div><div class="event-info"><div class="event-title tr-dyn" data-orig="${ev.title}">${ev.title}</div><div class="event-meta tr-dyn" data-orig="${ev.time} · ${ev.place}">${ev.time} · ${ev.place}</div></div><span style="color:var(--text-muted)">›</span></div>`;
+        const p = (ev.date || '2026-01-01').split('-');
+        return `<div class="event-row" onclick="openCalendarForDate('${esc(ev.date)}')"><div class="date-badge"><span class="m">${parseInt(p[1]||'1',10)}월</span><span class="d">${parseInt(p[2]||'1',10)}</span></div><div class="event-info"><div class="event-title tr-dyn" data-orig="${esc(ev.title)}">${esc(ev.title)}</div><div class="event-meta tr-dyn" data-orig="${esc(ev.time)} · ${esc(ev.place)}">${esc(ev.time)} · ${esc(ev.place)}</div></div><span style="color:var(--text-muted)">›</span></div>`;
       }).join('') : `<p style="font-size:13px; color:var(--text-muted)">등록된 일정이 없습니다.</p>`;
 
-      // 12번: 회사정보
+      // 회사정보
       const ci = card.companyInfo || { brand: '친환경 전자명함 플랫폼', details: '' };
       document.getElementById('footerBrandTitle').textContent = ci.brand;
-      document.getElementById('companyDetail').innerHTML = (ci.details || '').replace(/\n/g, '<br>');
+      document.getElementById('companyDetail').innerHTML = esc(ci.details || '').replace(/\n/g, '<br>');
 
-      // 정적 다국어 + 동적 번역 실행
+      // 정적 다국어
       document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.getAttribute('data-i18n'); if (dict[k]) el.textContent = dict[k]; });
-      document.getElementById('npayStatusText').textContent = db.session ? dict.npayConnected : dict.npayConnect;
+      const hasPaySetup = !!(card.payInfo?.accountNo || card.payInfo?.payQrImg || card.payInfo?.sendUrl);
+      document.getElementById('npayStatusText').textContent = (db.session || hasPaySetup) ? dict.npayConnected : dict.npayConnect;
+
+      // ★ 7번: 하단 로그인 / 로그아웃 자동 전환
+      const authBtn = document.getElementById('footerAuthBtn');
+      if (authBtn) {
+        authBtn.textContent = db.session ? `${dict.logoutMenu} (${db.session.name})` : dict.loginMenu;
+      }
+
       translateDynamicDom();
     }
 
@@ -1301,11 +1327,12 @@
       if (url.includes('youtube.com/embed/')) return url;
       if (url.includes('watch?v=')) return 'https://www.youtube.com/embed/' + url.split('watch?v=')[1].split('&')[0];
       if (url.includes('youtu.be/')) return 'https://www.youtube.com/embed/' + url.split('youtu.be/')[1].split('?')[0];
+      if (url.includes('youtube.com/shorts/')) return 'https://www.youtube.com/embed/' + url.split('youtube.com/shorts/')[1].split('?')[0];
       return url;
     }
 
     /* =====================================================================
-       5. 6번: 배너 스와이프 (손가락 터치 + 마우스 드래그)
+       5. 배너 스와이프
        ===================================================================== */
     function moveSlide(dir) {
       const len = Math.max(1, (getCard().slides || []).length);
@@ -1325,29 +1352,69 @@
     window.addEventListener('mouseup', e => { if (!isDragging) return; isDragging = false; const d = sx - e.clientX; if (Math.abs(d) > 45) moveSlide(d > 0 ? 1 : -1); });
 
     /* =====================================================================
-       6. 4번: 종이명함 접기/펴기 & 명함 저장 방식 (PNG 이미지 / 명함첩 / vCard)
+       6. 종이명함 접기/펴기 & 명함 저장
        ===================================================================== */
     function togglePaperCard() {
       const box = document.getElementById('paperCardCollapse');
       const open = box.classList.toggle('open');
       document.getElementById('paperToggleArrow').textContent = open ? '접기 ▴' : '펼치기 ▾';
     }
-
     function openSaveChoiceModal() {
       document.getElementById('saveModalOwnerTitle').textContent = `${getCard().name} 님의 명함`;
       openModal('saveChoiceModal');
     }
 
-    function saveToMyCardBook() {
-      const c = getCard();
-      if (!db.cardBook.some(x => x.phone === c.phone)) {
-        db.cardBook.unshift({ name: c.name, phone: c.phone, company: c.company });
-        saveDB();
+    // ★ 4번: 본인/고객/회원별 내 명함첩 분리 저장소
+    function getMyCardBookContext() {
+      if (db.session?.role === 'customer' && db.cards[db.session.cardId]) {
+        const ownerCard = normalizeCard(db.cards[db.session.cardId], db.session.cardId);
+        db.cards[db.session.cardId] = ownerCard;
+        return {
+          label: `${ownerCard.name} 님의 명함첩`,
+          list: ownerCard.cardBook,
+          save: (next) => { ownerCard.cardBook = next; saveDB(); }
+        };
       }
-      closeModal('saveChoiceModal');
-      showToast(`📒 ${c.name} 님 명함이 내 명함첩에 저장되었습니다!`);
+      if (db.session?.role === 'admin') {
+        const curCard = getCard();
+        return {
+          label: `${curCard.name} 명함의 명함첩`,
+          list: curCard.cardBook,
+          save: (next) => { curCard.cardBook = next; saveDB(); }
+        };
+      }
+      if (db.session?.role === 'member') {
+        const mem = db.members.find(m => m.id === db.session.id);
+        if (mem) {
+          if (!Array.isArray(mem.cardBook)) mem.cardBook = [];
+          return {
+            label: `${mem.name} 님의 명함첩`,
+            list: mem.cardBook,
+            save: (next) => { mem.cardBook = next; saveDB(); }
+          };
+        }
+      }
+      // 비로그인 방문자용 개인 기기 명함첩
+      let guestList = [];
+      try { guestList = JSON.parse(localStorage.getItem(GUEST_BOOK_KEY) || '[]'); } catch (e) {}
+      if (!Array.isArray(guestList)) guestList = [];
+      return {
+        label: '내 기기 명함첩',
+        list: guestList,
+        save: (next) => { localStorage.setItem(GUEST_BOOK_KEY, JSON.stringify(next)); }
+      };
     }
 
+    function saveToMyCardBook() {
+      const c = getCard();
+      const ctx = getMyCardBookContext();
+      if (!ctx.list.some(x => x.phone === c.phone && x.name === c.name)) {
+        ctx.list.unshift({ name: c.name, phone: c.phone, company: c.company });
+        ctx.save(ctx.list);
+      }
+      closeModal('saveChoiceModal');
+      showToast(`📒 ${c.name} 님 명함이 [${ctx.label}]에 저장되었습니다!`);
+    }
     function downloadVCard() {
       const c = getCard();
       const vcf = `BEGIN:VCARD\nVERSION:3.0\nFN:${c.name}\nORG:${c.company}\nTITLE:${c.role}\nTEL;TYPE=CELL:${c.phone}\nEMAIL:${c.email}\nADR;TYPE=WORK:;;${c.address}\nURL:${location.href}\nEND:VCARD`;
@@ -1358,15 +1425,12 @@
       closeModal('saveChoiceModal');
       showToast('📇 휴대전화 연락처 파일이 저장되었습니다.');
     }
-
     function downloadPaperCardImage() {
       const c = getCard();
       const tpl = PAPER_TEMPLATES.find(t => t.id === c.paperTemplate) || PAPER_TEMPLATES[0];
       const canvas = document.createElement('canvas');
       canvas.width = 1000; canvas.height = 580;
       const ctx = canvas.getContext('2d');
-
-      // 배경 그리기
       if (tpl.id === 'gradient') {
         const g = ctx.createLinearGradient(0, 0, 1000, 580);
         g.addColorStop(0, '#312e81'); g.addColorStop(0.55, '#7e22ce'); g.addColorStop(1, '#be185d');
@@ -1376,26 +1440,19 @@
       }
       ctx.fillRect(0, 0, 1000, 580);
       ctx.strokeStyle = tpl.accent; ctx.lineWidth = 6; ctx.strokeRect(18, 18, 964, 544);
-
-      // 텍스트 그리기
       ctx.fillStyle = tpl.fg;
       ctx.font = 'bold 28px Pretendard, sans-serif'; ctx.fillText(c.company, 60, 90);
       ctx.font = 'bold 62px Pretendard, sans-serif'; ctx.fillText(c.name, 60, 175);
       ctx.font = '26px Pretendard, sans-serif'; ctx.fillText(c.role, 60, 222);
-
       ctx.fillStyle = tpl.accent; ctx.fillRect(60, 258, 580, 3);
-
       ctx.fillStyle = tpl.fg;
       ctx.font = '25px Pretendard, sans-serif';
       ctx.fillText(`📞  ${c.phone}`, 60, 330);
       ctx.fillText(`✉️  ${c.email}`, 60, 380);
       ctx.fillText(`📍  ${c.address.slice(0, 32)}`, 60, 430);
       if (c.address.length > 32) ctx.fillText(`     ${c.address.slice(32)}`, 60, 466);
-
       ctx.font = '20px Pretendard, sans-serif';
       ctx.fillText(`🔗 ${location.href}`, 60, 526);
-
-      // QR 코드 생성 후 캔버스 우측 삽입
       const tmp = document.createElement('div');
       tmp.style.display = 'none';
       document.body.appendChild(tmp);
@@ -1457,8 +1514,12 @@
     }
 
     /* =====================================================================
-       8. 로그인 · 회원가입(아이디 추가) · 비번변경 (14, 15, 16번 해결)
+       8. 로그인 · 회원가입 · 비번변경 · 하단 로그아웃
        ===================================================================== */
+    function handleFooterAuthClick() {
+      if (db.session) doLogout();
+      else openAuthModal('login');
+    }
     function openAuthModal(tab = 'login') { switchAuthTab(tab); openModal('authModal'); }
     function switchAuthTab(tab) {
       document.getElementById('loginPane').style.display = tab === 'login' ? 'block' : 'none';
@@ -1466,23 +1527,21 @@
       document.getElementById('tabLoginBtn').classList.toggle('active', tab === 'login');
       document.getElementById('tabSignupBtn').classList.toggle('active', tab === 'signup');
     }
-
     async function submitLogin() {
       const rawId = document.getElementById('loginId').value.trim();
       const pw = document.getElementById('loginPw').value.trim();
       if (!rawId || !pw) return showToast('아이디와 비밀번호를 입력하세요.');
       const pwH = await hashPw(pw);
       const cleanPhone = rawId.replace(/[^0-9]/g, '');
-
       // 1) 관리자
       if (rawId === 'admin' && pwH === (db.adminHash || DEFAULT_ADMIN_HASH)) {
         db.session = { role: 'admin', name: '관리자' };
         saveDB(); renderAll(); closeModal('authModal');
         return showToast('👑 관리자 모드로 로그인했습니다.');
       }
-      // 2) 고객 명함 주인 (ID 또는 전화번호로 매칭)
+      // 2) 고객 명함 주인
       const cardMatch = Object.values(db.cards).find(c =>
-        c.pwHash && c.pwHash === pwH && (c.id === rawId || (cleanPhone && c.phone.replace(/[^0-9]/g,'') === cleanPhone))
+        c.pwHash && c.pwHash === pwH && (c.id === rawId || (cleanPhone && String(c.phone||'').replace(/[^0-9]/g,'') === cleanPhone))
       );
       if (cardMatch) {
         db.session = { role: 'customer', cardId: cardMatch.id, name: cardMatch.name, phone: cardMatch.phone };
@@ -1491,9 +1550,9 @@
         saveDB(); renderAll(); closeModal('authModal');
         return showToast(`⚙️ ${cardMatch.name} 님 명함으로 로그인했습니다.`);
       }
-      // 3) 일반 가입 회원 (아이디 또는 전화번호로 매칭)
+      // 3) 일반 가입 회원
       const mem = db.members.find(m =>
-        m.pwHash === pwH && (m.id === rawId || (cleanPhone && m.phone.replace(/[^0-9]/g,'') === cleanPhone))
+        m.pwHash === pwH && (m.id === rawId || (cleanPhone && String(m.phone||'').replace(/[^0-9]/g,'') === cleanPhone))
       );
       if (mem) {
         db.session = { role: 'member', id: mem.id, name: mem.name, phone: mem.phone };
@@ -1502,7 +1561,6 @@
       }
       showToast('❌ 아이디 또는 비밀번호가 맞지 않습니다.');
     }
-
     async function submitSignup() {
       const id = document.getElementById('regId').value.trim().replace(/[^a-zA-Z0-9_-]/g, '');
       const phone = document.getElementById('regPhone').value.trim();
@@ -1511,14 +1569,12 @@
       if (!id || !phone || !name || pw.length < 4) return showToast('아이디, 전화번호, 이름, 비번(4자 이상)을 모두 입력하세요.');
       if (!document.getElementById('regAgree').checked) return showToast('개인정보 수집에 동의해 주세요.');
       if (db.members.some(m => m.id === id)) return showToast('이미 사용 중인 아이디입니다.');
-
       const pwH = await hashPw(pw);
-      db.members.unshift({ id, phone, name, pwHash: pwH, joinedAt: new Date().toISOString().slice(0,10) });
+      db.members.unshift({ id, phone, name, pwHash: pwH, cardBook: [], joinedAt: new Date().toISOString().slice(0,10) });
       db.session = { role: 'member', id, name, phone };
       saveDB(); renderAll(); closeModal('authModal');
       showToast(`🎉 ${name} 님 가입 완료! 관리자 회원목록에도 등록되었습니다.`);
     }
-
     function openMemberPwModal() {
       openGenericModal('🔐 비밀번호 변경', `
         <div class="form-group"><label class="form-label">새 비밀번호 (4자 이상)</label><input class="form-input" type="password" id="memNewPw" /></div>
@@ -1534,7 +1590,7 @@
     function doLogout() { db.session = null; saveDB(); renderAll(); showToast('로그아웃되었습니다.'); }
 
     /* =====================================================================
-       9. 본인 명함 스튜디오 (모든 영역 편집 + 추가/빼기)
+       9. 본인 명함 스튜디오 (저장 버튼 강화 · 고객/관리자 모두 정상 저장)
        ===================================================================== */
     function openMyStudio(tab = 'profile') {
       if (!canEditActiveCard()) return openAuthModal('login');
@@ -1542,95 +1598,251 @@
       openModal('myStudioModal');
       renderStudioTab(tab);
     }
-
     function renderStudioTab(tab, btnEl) {
       const tabs = document.querySelectorAll('#studioTabs .tab-chip');
       tabs.forEach(b => b.classList.remove('active'));
       if (btnEl) btnEl.classList.add('active');
       else {
-        const idxMap = { profile:0, banner:1, career:2, portfolio:3, paper:4, platform:5, services:6, sections:7, schedule:8, company:9, security:10 };
-        tabs[idxMap[tab] || 0]?.classList.add('active');
+        document.querySelector(`#studioTabs .tab-chip[data-tab="${tab}"]`)?.classList.add('active');
       }
       const c = getCard();
       const body = document.getElementById('studioBody');
 
       if (tab === 'profile') {
         body.innerHTML = `
-          <div class="form-group"><label class="form-label">상단 좌측 회사명/소제목</label><input class="form-input" id="edHComp" value="${c.headerCompany||''}"/></div>
-          <div class="form-group"><label class="form-label">상단 좌측 소개글</label><input class="form-input" id="edHIntro" value="${c.headerIntro||''}"/></div>
+          <div class="form-group"><label class="form-label">상단 좌측 회사명/소제목</label><input class="form-input" id="edHComp" value="${esc(c.headerCompany||'')}"/></div>
+          <div class="form-group"><label class="form-label">상단 좌측 소개글</label><input class="form-input" id="edHIntro" value="${esc(c.headerIntro||'')}"/></div>
           <div class="form-group"><label class="form-label">상단 우측 로고 방식</label>
             <select class="form-select" id="edLogoType"><option value="text" ${c.logoType==='text'?'selected':''}>텍스트 로고</option><option value="image" ${c.logoType==='image'?'selected':''}>로고 이미지 URL/파일</option></select>
           </div>
-          <div class="form-group"><label class="form-label">로고 글자 또는 이미지 URL</label><input class="form-input" id="edLogoVal" value="${c.logoValue||''}"/><input type="file" accept="image/*" style="margin-top:4px" onchange="readImgToInput(this,'edLogoVal','edLogoType')"/></div>
+          <div class="form-group"><label class="form-label">로고 글자 또는 이미지 URL</label><input class="form-input" id="edLogoVal" value="${esc(c.logoValue||'')}"/><input type="file" accept="image/*" style="margin-top:4px" onchange="readImgToInput(this,'edLogoVal','edLogoType')"/></div>
           <hr style="margin:10px 0;border:none;border-top:1px solid var(--border)">
-          <div class="form-group"><label class="form-label">이름</label><input class="form-input" id="edName" value="${c.name}"/></div>
-          <div class="form-group"><label class="form-label">소속</label><input class="form-input" id="edComp" value="${c.company}"/></div>
-          <div class="form-group"><label class="form-label">직책</label><input class="form-input" id="edRole" value="${c.role}"/></div>
-          <div class="form-group"><label class="form-label">슬로건</label><input class="form-input" id="edSlogan" value="${c.slogan}"/></div>
-          <div class="form-group"><label class="form-label">전화번호</label><input class="form-input" id="edPhone" value="${c.phone}"/></div>
-          <div class="form-group"><label class="form-label">이메일</label><input class="form-input" id="edEmail" value="${c.email}"/></div>
-          <div class="form-group"><label class="form-label">주소</label><input class="form-input" id="edAddr" value="${c.address}"/></div>
-          <div class="form-group"><label class="form-label">오픈채팅 URL</label><input class="form-input" id="edTalk" value="${c.openTalkUrl}"/></div>
-          <div class="form-group"><label class="form-label">주요 알림 (줄바꿈 구분)</label><textarea class="form-textarea" id="edNotices">${(c.notices||[]).join('\n')}</textarea></div>
-          <button class="full-btn" onclick="saveStudioProfile()">저장하기</button>
+          <div class="form-group"><label class="form-label">이름</label><input class="form-input" id="edName" value="${esc(c.name)}"/></div>
+          <div class="form-group"><label class="form-label">소속</label><input class="form-input" id="edComp" value="${esc(c.company)}"/></div>
+          <div class="form-group"><label class="form-label">직책</label><input class="form-input" id="edRole" value="${esc(c.role)}"/></div>
+          <div class="form-group"><label class="form-label">슬로건</label><input class="form-input" id="edSlogan" value="${esc(c.slogan)}"/></div>
+          <div class="form-group"><label class="form-label">전화번호</label><input class="form-input" id="edPhone" value="${esc(c.phone)}"/></div>
+          <div class="form-group"><label class="form-label">이메일</label><input class="form-input" id="edEmail" value="${esc(c.email)}"/></div>
+          <div class="form-group"><label class="form-label">주소</label><input class="form-input" id="edAddr" value="${esc(c.address)}"/></div>
+          <div class="form-group"><label class="form-label">오픈채팅 URL</label><input class="form-input" id="edTalk" value="${esc(c.openTalkUrl)}"/></div>
+          <div class="form-group"><label class="form-label">주요 알림 (줄바꿈 구분)</label><textarea class="form-textarea" id="edNotices">${esc((c.notices||[]).join('\n'))}</textarea></div>
+          <button class="full-btn" onclick="saveStudioProfile()">💾 기본 정보 저장하기</button>
         `;
       } else if (tab === 'banner') {
-        const sList = (c.slides||[]).map((s,i)=>`<div class="post-card" style="display:flex;justify-content:space-between;align-items:center"><span>${s.type==='video'?'🎬':'🖼️'} ${s.caption||s.url.slice(0,25)}</span><button class="post-btn" style="color:#ef4444" onclick="getCard().slides.splice(${i},1);saveDB();renderAll();renderStudioTab('banner')">삭제</button></div>`).join('');
-        const vList = (c.promoVideos||[]).map((v,i)=>`<div class="post-card" style="display:flex;justify-content:space-between;align-items:center"><span>🎬 ${v.title}</span><button class="post-btn" style="color:#ef4444" onclick="getCard().promoVideos.splice(${i},1);saveDB();renderStudioTab('banner')">삭제</button></div>`).join('');
+        const sList = (c.slides||[]).map((s,i)=>`
+          <div class="post-card">
+            <div style="font-size:11.5px;font-weight:700;margin-bottom:5px">${s.type==='video'?'🎬 유튜브 영상':'🖼️ 이미지'} #${i+1}</div>
+            <input class="form-input st-sl-url" value="${esc(s.url)}" placeholder="이미지 또는 유튜브 URL" style="margin-bottom:5px;padding:7px;font-size:12px"/>
+            <input class="form-input st-sl-cap" value="${esc(s.caption||'')}" placeholder="설명 문구" style="margin-bottom:6px;padding:7px;font-size:12px"/>
+            <div style="display:flex;gap:6px;justify-content:flex-end">
+              <button class="post-btn" style="color:var(--primary)" onclick="saveExistingSlide(${i})">💾 수정 저장</button>
+              <button class="post-btn" style="color:#ef4444" onclick="deleteSlideItem(${i})">삭제</button>
+            </div>
+          </div>
+        `).join('');
+        const vList = (c.promoVideos||[]).map((v,i)=>`
+          <div class="post-card">
+            <div style="font-size:11.5px;font-weight:700;margin-bottom:5px">🎬 홍보영상 #${i+1}</div>
+            <input class="form-input st-vd-title" value="${esc(v.title)}" placeholder="영상 제목" style="margin-bottom:5px;padding:7px;font-size:12px"/>
+            <input class="form-input st-vd-url" value="${esc(v.url)}" placeholder="유튜브 URL" style="margin-bottom:6px;padding:7px;font-size:12px"/>
+            <div style="display:flex;gap:6px;justify-content:flex-end">
+              <button class="post-btn" style="color:var(--primary)" onclick="saveExistingPromoVideo(${i})">💾 수정 저장</button>
+              <button class="post-btn" style="color:#ef4444" onclick="deletePromoVideo(${i})">삭제</button>
+            </div>
+          </div>
+        `).join('');
         body.innerHTML = `
-          <strong style="font-size:13px">메인 배너 슬라이드 (사진/영상)</strong>${sList}
-          <select class="form-select" id="newSlideType" style="margin:6px 0"><option value="image">🖼️ 이미지</option><option value="video">🎬 유튜브 영상</option></select>
-          <input class="form-input" id="newSlideUrl" placeholder="URL 입력" style="margin-bottom:6px"/>
-          <input type="file" accept="image/*" style="margin-bottom:6px" onchange="readImgToInput(this,'newSlideUrl')"/>
-          <input class="form-input" id="newSlideCap" placeholder="설명 문구" style="margin-bottom:6px"/>
-          <button class="full-btn" onclick="addSlideItem()">메인 배너 추가</button>
-          <hr style="margin:14px 0;border:none;border-top:1px solid var(--border)">
-          <strong style="font-size:13px">홍보영상 피드 (여러 개 올려서 상하 스크롤 시청)</strong>${vList}
-          <input class="form-input" id="newVidTitle" placeholder="영상 제목" style="margin:6px 0"/>
-          <input class="form-input" id="newVidUrl" placeholder="유튜브 URL" style="margin-bottom:6px"/>
-          <button class="full-btn" onclick="addPromoVideo()">홍보영상 추가</button>
+          <strong style="font-size:13.5px;display:block;margin-bottom:8px">🖼️ 메인 배너 슬라이드 (사진/영상)</strong>
+          ${sList || '<p style="font-size:12px;color:var(--text-muted);margin-bottom:8px">등록된 배너가 없습니다.</p>'}
+          <div style="background:var(--bg-soft);border:1px dashed var(--border);border-radius:12px;padding:10px;margin-top:6px">
+            <div style="font-size:12px;font-weight:700;margin-bottom:6px">+ 새 배너 추가</div>
+            <select class="form-select" id="newSlideType" style="margin-bottom:6px"><option value="image">🖼️ 이미지</option><option value="video">🎬 유튜브 영상</option></select>
+            <input class="form-input" id="newSlideUrl" placeholder="이미지 또는 유튜브 URL 입력" style="margin-bottom:6px"/>
+            <input type="file" accept="image/*" style="margin-bottom:6px;font-size:12px" onchange="readImgToInput(this,'newSlideUrl')"/>
+            <input class="form-input" id="newSlideCap" placeholder="설명 문구" style="margin-bottom:6px"/>
+            <button class="full-btn" onclick="addSlideItem()">💾 배너 추가 및 저장</button>
+          </div>
+          <hr style="margin:16px 0;border:none;border-top:1px solid var(--border)">
+          <strong style="font-size:13.5px;display:block;margin-bottom:8px">🎬 내 홍보영상 피드 (상하 스크롤 시청)</strong>
+          ${vList || '<p style="font-size:12px;color:var(--text-muted);margin-bottom:8px">등록된 홍보영상이 없습니다.</p>'}
+          <div style="background:var(--bg-soft);border:1px dashed var(--border);border-radius:12px;padding:10px;margin-top:6px">
+            <div style="font-size:12px;font-weight:700;margin-bottom:6px">+ 새 홍보영상 추가</div>
+            <input class="form-input" id="newVidTitle" placeholder="영상 제목" style="margin-bottom:6px"/>
+            <input class="form-input" id="newVidUrl" placeholder="유튜브 URL (예: https://youtu.be/...)" style="margin-bottom:6px"/>
+            <button class="full-btn" onclick="addPromoVideo()">💾 홍보영상 추가 및 저장</button>
+          </div>
         `;
       } else if (tab === 'career') {
-        body.innerHTML = `<p style="font-size:12px;color:var(--text-muted);margin-bottom:8px">한 줄에 하나씩 주요 약력을 입력하세요.</p><textarea class="form-textarea" id="edCareers" style="min-height:150px">${(c.careers||[]).join('\n')}</textarea><button class="full-btn" onclick="getCard().careers=document.getElementById('edCareers').value.split('\\n').map(s=>s.trim()).filter(Boolean);saveDB();renderAll();showToast('✅ 약력이 저장되었습니다.')">약력 저장</button>`;
+        body.innerHTML = `<p style="font-size:12px;color:var(--text-muted);margin-bottom:8px">한 줄에 하나씩 주요 약력을 입력하세요.</p><textarea class="form-textarea" id="edCareers" style="min-height:150px">${esc((c.careers||[]).join('\n'))}</textarea><button class="full-btn" onclick="saveStudioCareers()">💾 약력 저장하기</button>`;
       } else if (tab === 'portfolio') {
-        const pfList = (c.portfolios||[]).map((pf,i)=>`<div class="post-card" style="display:flex;justify-content:space-between;align-items:center"><span>💼 ${pf.title}</span><button class="post-btn" style="color:#ef4444" onclick="getCard().portfolios.splice(${i},1);saveDB();renderAll();renderStudioTab('portfolio')">삭제</button></div>`).join('');
-        body.innerHTML = `${pfList}<input class="form-input" id="pfTitle" placeholder="포트폴리오 제목" style="margin-bottom:6px"/><input class="form-input" id="pfDesc" placeholder="간단 설명" style="margin-bottom:6px"/><input class="form-input" id="pfImg" placeholder="이미지 URL" style="margin-bottom:6px"/><input type="file" accept="image/*" style="margin-bottom:6px" onchange="readImgToInput(this,'pfImg')"/><input class="form-input" id="pfUrl" placeholder="연결 링크(URL)" style="margin-bottom:6px"/><button class="full-btn" onclick="addPortfolioItem()">포트폴리오 추가</button>`;
+        const pfList = (c.portfolios||[]).map((pf,i)=>`
+          <div class="post-card">
+            <div style="font-size:11.5px;font-weight:700;margin-bottom:5px">💼 포트폴리오 #${i+1}</div>
+            <input class="form-input st-pf-title" value="${esc(pf.title)}" placeholder="제목" style="margin-bottom:5px;padding:7px;font-size:12px"/>
+            <input class="form-input st-pf-desc" value="${esc(pf.desc)}" placeholder="설명" style="margin-bottom:5px;padding:7px;font-size:12px"/>
+            <input class="form-input st-pf-img" value="${esc(pf.img||'')}" placeholder="이미지 URL" style="margin-bottom:5px;padding:7px;font-size:12px"/>
+            <input class="form-input st-pf-url" value="${esc(pf.url||'')}" placeholder="연결 링크(URL)" style="margin-bottom:6px;padding:7px;font-size:12px"/>
+            <div style="display:flex;gap:6px;justify-content:flex-end">
+              <button class="post-btn" style="color:var(--primary)" onclick="saveExistingPortfolio(${i})">💾 수정 저장</button>
+              <button class="post-btn" style="color:#ef4444" onclick="deletePortfolioItem(${i})">삭제</button>
+            </div>
+          </div>
+        `).join('');
+        body.innerHTML = `
+          ${pfList || '<p style="font-size:12px;color:var(--text-muted);margin-bottom:8px">등록된 포트폴리오가 없습니다.</p>'}
+          <div style="background:var(--bg-soft);border:1px dashed var(--border);border-radius:12px;padding:10px;margin-top:6px">
+            <div style="font-size:12px;font-weight:700;margin-bottom:6px">+ 새 포트폴리오 등록</div>
+            <input class="form-input" id="pfTitle" placeholder="포트폴리오 제목 *" style="margin-bottom:6px"/>
+            <input class="form-input" id="pfDesc" placeholder="간단 설명" style="margin-bottom:6px"/>
+            <input class="form-input" id="pfImg" placeholder="이미지 URL" style="margin-bottom:6px"/>
+            <input type="file" accept="image/*" style="margin-bottom:6px;font-size:12px" onchange="readImgToInput(this,'pfImg')"/>
+            <input class="form-input" id="pfUrl" placeholder="연결 링크(URL)" style="margin-bottom:6px"/>
+            <button class="full-btn" onclick="addPortfolioItem()">💾 포트폴리오 추가 및 저장</button>
+          </div>
+        `;
       } else if (tab === 'paper') {
         body.innerHTML = `<p style="font-size:12.5px;color:var(--text-muted);margin-bottom:10px">종이명함 디자인 템플릿을 선택하세요. 이미지 저장 시에도 이 디자인이 적용됩니다.</p>` +
-          PAPER_TEMPLATES.map(t => `<label class="toggle-row"><span>${t.name}</span><input type="radio" name="paperTpl" value="${t.id}" ${c.paperTemplate===t.id?'checked':''} onchange="getCard().paperTemplate='${t.id}';saveDB();renderAll();showToast('템플릿 변경됨')"/></label>`).join('');
+          PAPER_TEMPLATES.map(t => `<label class="toggle-row"><span>${t.name}</span><input type="radio" name="paperTpl" value="${t.id}" ${c.paperTemplate===t.id?'checked':''} onchange="getCard().paperTemplate='${t.id}';saveDB();renderAll();showToast('✅ 템플릿이 저장되었습니다.')"/></label>`).join('');
       } else if (tab === 'platform') {
-        const rows = (c.platforms||[]).map((p,i)=>`<div style="display:grid;grid-template-columns:40px 90px 1fr 44px;gap:5px;margin-bottom:7px"><input class="form-input st-p-ico" value="${p.icon}" style="padding:7px;text-align:center"/><input class="form-input st-p-name" value="${p.name}" style="padding:7px"/><input class="form-input st-p-url" value="${p.url}" style="padding:7px"/><button class="post-btn" style="color:#ef4444" onclick="getCard().platforms.splice(${i},1);saveDB();renderAll();renderStudioTab('platform')">삭제</button></div>`).join('');
+        const rows = (c.platforms||[]).map((p,i)=>`
+          <div style="display:grid;grid-template-columns:42px 92px 1fr 48px;gap:5px;margin-bottom:7px">
+            <input class="form-input st-p-ico" value="${esc(p.icon)}" style="padding:7px;text-align:center"/>
+            <input class="form-input st-p-name" value="${esc(p.name)}" style="padding:7px"/>
+            <input class="form-input st-p-url" value="${esc(p.url)}" style="padding:7px"/>
+            <button class="post-btn" style="color:#ef4444" onclick="getCard().platforms.splice(${i},1);saveDB();renderAll();renderStudioTab('platform')">삭제</button>
+          </div>
+        `).join('');
         const presets = PLATFORM_PRESETS.map(pr => `<button class="tab-chip" onclick="getCard().platforms.push({name:'${pr.name}',icon:'${pr.icon}',url:'${pr.url}'});saveDB();renderAll();renderStudioTab('platform')">+ ${pr.icon} ${pr.name}</button>`).join(' ');
-        body.innerHTML = `<div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px">${presets}</div>${rows}<button class="full-btn" onclick="saveStudioPlatforms()">플랫폼 링크 저장</button>`;
+        body.innerHTML = `
+          <div style="font-size:12px;font-weight:700;margin-bottom:6px">빠른 추가 (프리셋)</div>
+          <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px">${presets}</div>
+          <div style="background:var(--bg-soft);border:1px dashed var(--border);border-radius:12px;padding:10px;margin-bottom:12px">
+            <div style="font-size:12px;font-weight:700;margin-bottom:6px">✨ 임의 플랫폼 / URL 직접 추가</div>
+            <div style="display:grid;grid-template-columns:56px 1fr;gap:6px;margin-bottom:6px">
+              <input class="form-input" id="customPlatIcon" value="🔗" placeholder="아이콘" style="text-align:center"/>
+              <input class="form-input" id="customPlatName" placeholder="버튼 이름 (예: 스마트스토어, 회사소개)"/>
+            </div>
+            <input class="form-input" id="customPlatUrl" placeholder="연결할 URL (https://...)" style="margin-bottom:6px"/>
+            <button class="btn-primary" style="width:100%" onclick="addCustomPlatformUrl()">+ 임의 URL 추가 및 저장</button>
+          </div>
+          <div style="font-size:12px;font-weight:700;margin-bottom:6px">등록된 플랫폼 목록 (수정 후 아래 저장 버튼 클릭)</div>
+          ${rows || '<p style="font-size:12px;color:var(--text-muted);margin-bottom:8px">등록된 플랫폼이 없습니다.</p>'}
+          <button class="full-btn" onclick="saveStudioPlatforms()">💾 플랫폼 링크 전체 저장</button>
+        `;
       } else if (tab === 'services') {
         const en = c.enabledServices || SERVICE_DEFINITIONS.map(s=>s.key);
-        body.innerHTML = `<p style="font-size:12px;color:var(--text-muted);margin-bottom:10px">표시할 주요 서비스 아이콘을 선택하세요.</p>` +
+        body.innerHTML = `<p style="font-size:12px;color:var(--text-muted);margin-bottom:10px">표시할 주요 서비스 아이콘을 선택하세요. (홍보영상/광고/오픈톡 내용은 상단 [배너/홍보영상] · [광고·오픈톡] 탭에서 내 것으로 등록할 수 있습니다.)</p>` +
           SERVICE_DEFINITIONS.map(s => `<label class="toggle-row"><span>${s.icon} ${s.label}</span><input type="checkbox" ${en.includes(s.key)?'checked':''} onchange="toggleServiceItem('${s.key}', this.checked)"/></label>`).join('');
+      } else if (tab === 'ads') {
+        const adRows = (c.ads||[]).map((ad, i) => `
+          <div class="post-card">
+            <div style="font-size:11.5px;font-weight:700;margin-bottom:5px">📺 내 광고 #${i+1}</div>
+            <input class="form-input st-ad-title" value="${esc(ad.title)}" placeholder="광고/홍보 제목" style="margin-bottom:5px;padding:7px;font-size:12px"/>
+            <input class="form-input st-ad-url" value="${esc(ad.url)}" placeholder="연결 URL (https://...)" style="margin-bottom:5px;padding:7px;font-size:12px"/>
+            <input class="form-input st-ad-rew" type="number" min="1" max="20" value="${Number(ad.reward)||10}" placeholder="포인트(1~20)" style="margin-bottom:6px;padding:7px;font-size:12px"/>
+            <div style="display:flex;gap:6px;justify-content:flex-end">
+              <button class="post-btn" style="color:var(--primary)" onclick="saveExistingAd(${i})">💾 수정 저장</button>
+              <button class="post-btn" style="color:#ef4444" onclick="deleteCardAd(${i})">삭제</button>
+            </div>
+          </div>
+        `).join('');
+        body.innerHTML = `
+          <div style="background:var(--bg-soft);border:1px solid var(--border);border-radius:12px;padding:10px;margin-bottom:12px">
+            <div style="font-size:13px;font-weight:800;margin-bottom:6px">💬 내 오픈톡 주소 설정</div>
+            <input class="form-input" id="edTalkQuick" value="${esc(c.openTalkUrl||'')}" placeholder="https://open.kakao.com/..." style="margin-bottom:6px"/>
+            <button class="btn-primary" style="width:100%" onclick="saveQuickOpenTalk()">💾 오픈톡 주소 저장</button>
+          </div>
+          <strong style="font-size:13.5px;display:block;margin-bottom:8px">📺 내 광고보기 목록 (${c.name} 님 전용)</strong>
+          ${adRows || '<p style="font-size:12px;color:var(--text-muted);margin-bottom:8px">등록된 내 광고가 없습니다. 아래에서 직접 등록해 주세요.</p>'}
+          <div style="background:var(--bg-soft);border:1px dashed var(--border);border-radius:12px;padding:10px">
+            <div style="font-size:12px;font-weight:700;margin-bottom:6px">+ 새 광고 등록</div>
+            <input class="form-input" id="newAdTitle" placeholder="광고 제목 (예: [이벤트] 내 스토어 둘러보기)" style="margin-bottom:6px"/>
+            <input class="form-input" id="newAdUrl" placeholder="이동할 URL (https://...)" style="margin-bottom:6px"/>
+            <input class="form-input" id="newAdReward" type="number" min="1" max="20" value="10" placeholder="적립 포인트 (1~20)" style="margin-bottom:6px"/>
+            <button class="full-btn" onclick="addCardAd()">💾 내 광고 추가 및 저장</button>
+          </div>
+        `;
+      } else if (tab === 'pay') {
+        const pi = c.payInfo || {};
+        body.innerHTML = `
+          <p style="font-size:12px;color:var(--text-muted);margin-bottom:10px">명함의 [송금] · [결제] 버튼을 눌렀을 때 바로 뜨는 본인 계좌복사 + QR + 송금 링크를 설정하세요.</p>
+          <div class="form-group"><label class="form-label">은행명</label><input class="form-input" id="payBank" value="${esc(pi.bankName||'')}" placeholder="예: 국민은행, 농협, 카카오뱅크"/></div>
+          <div class="form-group"><label class="form-label">계좌번호</label><input class="form-input" id="payAcc" value="${esc(pi.accountNo||'')}" placeholder="예: 123456-01-123456"/></div>
+          <div class="form-group"><label class="form-label">예금주</label><input class="form-input" id="payHolder" value="${esc(pi.accountHolder||c.name)}" placeholder="예금주 성함"/></div>
+          <div class="form-group"><label class="form-label">송금/결제 QR 이미지 (네이버페이/카카오페이/토스 QR 사진)</label>
+            <input class="form-input" id="payQrImg" value="${esc(pi.payQrImg||'')}" placeholder="QR 이미지 URL 또는 아래 파일 선택"/>
+            <input type="file" accept="image/*" style="margin-top:4px;font-size:12px" onchange="readImgToInput(this,'payQrImg')"/>
+          </div>
+          <div class="form-group"><label class="form-label">개인 송금 링크 (선택)</label><input class="form-input" id="paySendUrl" value="${esc(pi.sendUrl||'')}" placeholder="예: 토스/카카오페이/네이버페이 송금 URL"/></div>
+          <div class="form-group"><label class="form-label">개인 결제/상품 링크 (선택)</label><input class="form-input" id="payPayUrl" value="${esc(pi.payUrl||'')}" placeholder="예: 스마트스토어/결제 링크 URL"/></div>
+          <button class="full-btn" onclick="saveStudioPayInfo()">💾 송금·결제 정보 저장하기</button>
+        `;
       } else if (tab === 'sections') {
         const labels = { career:'👤 주요 약력', portfolio:'💼 포트폴리오', notice:'🔔 주요 알림', npay:'💚 네이버페이', service:'🎛️ 주요 서비스', platform:'🌐 플랫폼 바로가기', magazine:'📰 정보매거진', schedule:'📆 다가오는 일정', footerBanner:'🌿 하단 배너' };
         const secs = c.sections || {};
-        body.innerHTML = Object.keys(labels).map(k => `<label class="toggle-row"><span>${labels[k]}</span><input type="checkbox" ${secs[k]!==false?'checked':''} onchange="getCard().sections['${k}']=this.checked;saveDB();renderAll()"/></label>`).join('');
+        body.innerHTML = Object.keys(labels).map(k => `<label class="toggle-row"><span>${labels[k]}</span><input type="checkbox" ${secs[k]!==false?'checked':''} onchange="getCard().sections['${k}']=this.checked;saveDB();renderAll();showToast('✅ 표시 설정이 저장되었습니다.')"/></label>`).join('');
       } else if (tab === 'schedule') {
-        const evH = (c.events||[]).map((ev,i)=>`<div class="post-card" style="display:flex;justify-content:space-between;align-items:center"><div><strong>${ev.title}</strong><div style="font-size:11.5px">${ev.date} ${ev.time}</div></div><button class="post-btn" style="color:#ef4444" onclick="getCard().events.splice(${i},1);saveDB();renderAll();renderStudioTab('schedule')">삭제</button></div>`).join('');
-        body.innerHTML = `${evH}<input class="form-input" type="date" id="evDate" value="2026-12-31" style="margin-bottom:6px"/><input class="form-input" id="evTime" value="14:00" style="margin-bottom:6px"/><input class="form-input" id="evTitle" placeholder="일정 제목" style="margin-bottom:6px"/><input class="form-input" id="evPlace" placeholder="장소" style="margin-bottom:6px"/><button class="full-btn" onclick="addEventItem()">일정 추가</button>`;
+        const evH = (c.events||[]).map((ev,i)=>`
+          <div class="post-card">
+            <div style="font-size:11.5px;font-weight:700;margin-bottom:5px">📆 일정 #${i+1}</div>
+            <div style="display:grid;grid-template-columns:1fr 90px;gap:5px;margin-bottom:5px">
+              <input class="form-input st-ev-date" type="date" value="${esc(ev.date)}" style="padding:7px;font-size:12px"/>
+              <input class="form-input st-ev-time" value="${esc(ev.time)}" placeholder="14:00" style="padding:7px;font-size:12px"/>
+            </div>
+            <input class="form-input st-ev-title" value="${esc(ev.title)}" placeholder="일정 제목" style="margin-bottom:5px;padding:7px;font-size:12px"/>
+            <input class="form-input st-ev-place" value="${esc(ev.place)}" placeholder="장소" style="margin-bottom:6px;padding:7px;font-size:12px"/>
+            <div style="display:flex;gap:6px;justify-content:flex-end">
+              <button class="post-btn" style="color:var(--primary)" onclick="saveExistingEvent(${i})">💾 수정 저장</button>
+              <button class="post-btn" style="color:#ef4444" onclick="deleteEventItem(${i})">삭제</button>
+            </div>
+          </div>
+        `).join('');
+        body.innerHTML = `
+          ${evH || '<p style="font-size:12px;color:var(--text-muted);margin-bottom:8px">등록된 일정이 없습니다.</p>'}
+          <div style="background:var(--bg-soft);border:1px dashed var(--border);border-radius:12px;padding:10px;margin-top:6px">
+            <div style="font-size:12px;font-weight:700;margin-bottom:6px">+ 새 일정 등록</div>
+            <input class="form-input" type="date" id="evDate" value="${new Date().toISOString().slice(0,10)}" style="margin-bottom:6px"/>
+            <input class="form-input" id="evTime" value="14:00" placeholder="시간 (예: 14:00)" style="margin-bottom:6px"/>
+            <input class="form-input" id="evTitle" placeholder="일정 제목 *" style="margin-bottom:6px"/>
+            <input class="form-input" id="evPlace" placeholder="장소" style="margin-bottom:6px"/>
+            <button class="full-btn" onclick="addEventItem()">💾 일정 추가 및 저장</button>
+          </div>
+        `;
       } else if (tab === 'company') {
         const ci = c.companyInfo || { brand:'', details:'' };
-        body.innerHTML = `<div class="form-group"><label class="form-label">하단 대표 브랜드명</label><input class="form-input" id="edCiBrand" value="${ci.brand}"/></div><div class="form-group"><label class="form-label">회사 정보 상세 (상호/사업자/주소 등)</label><textarea class="form-textarea" id="edCiDetails" style="min-height:110px">${ci.details}</textarea></div><button class="full-btn" onclick="getCard().companyInfo={brand:document.getElementById('edCiBrand').value,details:document.getElementById('edCiDetails').value};saveDB();renderAll();showToast('✅ 회사정보 저장됨')">저장</button>`;
+        body.innerHTML = `<div class="form-group"><label class="form-label">하단 대표 브랜드명</label><input class="form-input" id="edCiBrand" value="${esc(ci.brand)}"/></div><div class="form-group"><label class="form-label">회사 정보 상세 (상호/사업자/주소 등)</label><textarea class="form-textarea" id="edCiDetails" style="min-height:110px">${esc(ci.details)}</textarea></div><button class="full-btn" onclick="saveStudioCompany()">💾 회사정보 저장하기</button>`;
       } else if (tab === 'security') {
-        body.innerHTML = `<div class="form-group"><label class="form-label">이 명함 새 비밀번호 (당사자 직접 변경)</label><input class="form-input" type="password" id="myNewPw" placeholder="4자 이상 입력"/></div><button class="full-btn" onclick="changeMyCardPassword()">비밀번호 변경하기</button>`;
+        body.innerHTML = `<div class="form-group"><label class="form-label">이 명함 새 비밀번호 (당사자 직접 변경)</label><input class="form-input" type="password" id="myNewPw" placeholder="4자 이상 입력"/></div><button class="full-btn" onclick="changeMyCardPassword()">🔐 비밀번호 변경하기</button>`;
       }
     }
 
+    // 사진 업로드 시 자동 리사이즈 압축 (localStorage 및 Firebase 용량 초과 방지)
     function readImgToInput(fileInput, targetInputId, typeSelectId) {
       const f = fileInput.files[0]; if (!f) return;
       const r = new FileReader();
       r.onload = e => {
-        document.getElementById(targetInputId).value = e.target.result;
-        if (typeSelectId) document.getElementById(typeSelectId).value = 'image';
-        showToast('📷 사진이 불러와졌습니다. 저장/추가를 누르세요.');
+        const img = new Image();
+        img.onload = () => {
+          const maxW = 860;
+          const scale = img.width > maxW ? maxW / img.width : 1;
+          const cvs = document.createElement('canvas');
+          cvs.width = Math.round(img.width * scale);
+          cvs.height = Math.round(img.height * scale);
+          cvs.getContext('2d').drawImage(img, 0, 0, cvs.width, cvs.height);
+          const dataUrl = cvs.toDataURL('image/jpeg', 0.82);
+          document.getElementById(targetInputId).value = dataUrl;
+          if (typeSelectId) document.getElementById(typeSelectId).value = 'image';
+          showToast('📷 사진이 최적화되어 입력되었습니다. [저장]을 눌러주세요.');
+        };
+        img.onerror = () => {
+          document.getElementById(targetInputId).value = e.target.result;
+          if (typeSelectId) document.getElementById(typeSelectId).value = 'image';
+        };
+        img.src = e.target.result;
       };
       r.readAsDataURL(f);
     }
+
     function saveStudioProfile() {
       const c = getCard();
       c.headerCompany = document.getElementById('edHComp').value.trim();
@@ -1646,48 +1858,170 @@
       c.address = document.getElementById('edAddr').value.trim();
       c.openTalkUrl = document.getElementById('edTalk').value.trim();
       c.notices = document.getElementById('edNotices').value.split('\n').map(s=>s.trim()).filter(Boolean);
-      saveDB(); renderAll(); showToast('✅ 저장되었습니다.');
+      saveDB(); renderAll(); showToast('✅ 기본 정보가 저장되었습니다.');
     }
+    function saveStudioCareers() {
+      getCard().careers = document.getElementById('edCareers').value.split('\n').map(s=>s.trim()).filter(Boolean);
+      saveDB(); renderAll(); showToast('✅ 약력이 저장되었습니다.');
+    }
+    function saveStudioCompany() {
+      getCard().companyInfo = {
+        brand: document.getElementById('edCiBrand').value.trim(),
+        details: document.getElementById('edCiDetails').value
+      };
+      saveDB(); renderAll(); showToast('✅ 회사정보가 저장되었습니다.');
+    }
+    function saveStudioPayInfo() {
+      getCard().payInfo = {
+        bankName: document.getElementById('payBank').value.trim(),
+        accountNo: document.getElementById('payAcc').value.trim(),
+        accountHolder: document.getElementById('payHolder').value.trim(),
+        payQrImg: document.getElementById('payQrImg').value.trim(),
+        sendUrl: document.getElementById('paySendUrl').value.trim(),
+        payUrl: document.getElementById('payPayUrl').value.trim()
+      };
+      saveDB(); renderAll(); showToast('✅ 송금·결제 정보가 저장되었습니다.');
+    }
+
+    // 배너 / 홍보영상
     function addSlideItem() {
       const url = document.getElementById('newSlideUrl').value.trim();
-      if (!url) return showToast('주소를 입력하세요.');
-      getCard().slides.push({ type: document.getElementById('newSlideType').value, url, caption: document.getElementById('newSlideCap').value.trim() });
-      saveDB(); renderAll(); renderStudioTab('banner');
+      if (!url) return showToast('이미지 또는 영상 URL을 입력하세요.');
+      const c = getCard();
+      c.slides = Array.isArray(c.slides) ? c.slides : [];
+      c.slides.push({ type: document.getElementById('newSlideType').value, url, caption: document.getElementById('newSlideCap').value.trim() });
+      saveDB(); renderAll(); renderStudioTab('banner'); showToast('✅ 배너가 추가 및 저장되었습니다.');
+    }
+    function saveExistingSlide(i) {
+      const urls = document.querySelectorAll('.st-sl-url'), caps = document.querySelectorAll('.st-sl-cap');
+      const c = getCard();
+      if (c.slides[i]) {
+        c.slides[i].url = urls[i].value.trim();
+        c.slides[i].caption = caps[i].value.trim();
+        saveDB(); renderAll(); showToast('✅ 배너 수정 내용이 저장되었습니다.');
+      }
+    }
+    function deleteSlideItem(i) {
+      getCard().slides.splice(i, 1); saveDB(); renderAll(); renderStudioTab('banner'); showToast('🗑️ 배너가 삭제되었습니다.');
     }
     function addPromoVideo() {
       const title = document.getElementById('newVidTitle').value.trim();
       const url = document.getElementById('newVidUrl').value.trim();
       if (!title || !url) return showToast('제목과 유튜브 URL을 입력하세요.');
-      getCard().promoVideos = getCard().promoVideos || [];
-      getCard().promoVideos.push({ title, url });
-      saveDB(); renderStudioTab('banner'); showToast('🎬 홍보영상이 추가되었습니다.');
+      const c = getCard();
+      c.promoVideos = Array.isArray(c.promoVideos) ? c.promoVideos : [];
+      c.promoVideos.push({ title, url });
+      saveDB(); renderAll(); renderStudioTab('banner'); showToast('🎬 홍보영상이 추가 및 저장되었습니다.');
     }
+    function saveExistingPromoVideo(i) {
+      const titles = document.querySelectorAll('.st-vd-title'), urls = document.querySelectorAll('.st-vd-url');
+      const c = getCard();
+      if (c.promoVideos[i]) {
+        c.promoVideos[i].title = titles[i].value.trim();
+        c.promoVideos[i].url = urls[i].value.trim();
+        saveDB(); renderAll(); showToast('✅ 홍보영상 수정 내용이 저장되었습니다.');
+      }
+    }
+    function deletePromoVideo(i) {
+      getCard().promoVideos.splice(i, 1); saveDB(); renderAll(); renderStudioTab('banner'); showToast('🗑️ 홍보영상이 삭제되었습니다.');
+    }
+
+    // 포트폴리오
     function addPortfolioItem() {
       const title = document.getElementById('pfTitle').value.trim();
-      if (!title) return showToast('제목을 입력하세요.');
-      getCard().portfolios = getCard().portfolios || [];
-      getCard().portfolios.push({ title, desc: document.getElementById('pfDesc').value.trim(), img: document.getElementById('pfImg').value.trim(), url: document.getElementById('pfUrl').value.trim() });
-      saveDB(); renderAll(); renderStudioTab('portfolio');
+      if (!title) return showToast('포트폴리오 제목을 입력하세요.');
+      const c = getCard();
+      c.portfolios = Array.isArray(c.portfolios) ? c.portfolios : [];
+      c.portfolios.push({ title, desc: document.getElementById('pfDesc').value.trim(), img: document.getElementById('pfImg').value.trim(), url: document.getElementById('pfUrl').value.trim() });
+      saveDB(); renderAll(); renderStudioTab('portfolio'); showToast('💼 포트폴리오가 추가 및 저장되었습니다.');
+    }
+    function saveExistingPortfolio(i) {
+      const ts = document.querySelectorAll('.st-pf-title'), ds = document.querySelectorAll('.st-pf-desc'), imgs = document.querySelectorAll('.st-pf-img'), urls = document.querySelectorAll('.st-pf-url');
+      const c = getCard();
+      if (c.portfolios[i]) {
+        c.portfolios[i] = { title: ts[i].value.trim(), desc: ds[i].value.trim(), img: imgs[i].value.trim(), url: urls[i].value.trim() };
+        saveDB(); renderAll(); showToast('✅ 포트폴리오가 저장되었습니다.');
+      }
+    }
+    function deletePortfolioItem(i) {
+      getCard().portfolios.splice(i, 1); saveDB(); renderAll(); renderStudioTab('portfolio'); showToast('🗑️ 포트폴리오가 삭제되었습니다.');
+    }
+
+    // 플랫폼 + 임의 URL 추가
+    function addCustomPlatformUrl() {
+      const icon = document.getElementById('customPlatIcon').value.trim() || '🔗';
+      const name = document.getElementById('customPlatName').value.trim();
+      const url = document.getElementById('customPlatUrl').value.trim();
+      if (!name || !url) return showToast('버튼 이름과 URL을 모두 입력하세요.');
+      const c = getCard();
+      c.platforms = Array.isArray(c.platforms) ? c.platforms : [];
+      c.platforms.push({ icon, name, url });
+      saveDB(); renderAll(); renderStudioTab('platform'); showToast('✅ 임의 플랫폼 URL이 추가 및 저장되었습니다.');
     }
     function saveStudioPlatforms() {
       const icons = document.querySelectorAll('.st-p-ico'), names = document.querySelectorAll('.st-p-name'), urls = document.querySelectorAll('.st-p-url');
       const next = [];
-      names.forEach((n,i) => { if (n.value.trim()) next.push({ icon: icons[i].value || '🔗', name: n.value.trim(), url: urls[i].value.trim() || '#' }); });
+      names.forEach((n,i) => { if (n.value.trim()) next.push({ icon: icons[i].value.trim() || '🔗', name: n.value.trim(), url: urls[i].value.trim() || '#' }); });
       getCard().platforms = next; saveDB(); renderAll(); showToast('✅ 플랫폼 링크가 저장되었습니다.');
     }
+
+    // 서비스 / 광고 / 오픈톡
     function toggleServiceItem(key, checked) {
       const c = getCard();
       let arr = c.enabledServices || SERVICE_DEFINITIONS.map(s=>s.key);
       if (checked && !arr.includes(key)) arr.push(key);
       if (!checked) arr = arr.filter(k => k !== key);
-      c.enabledServices = arr; saveDB(); renderAll();
+      c.enabledServices = arr; saveDB(); renderAll(); showToast('✅ 서비스 설정이 저장되었습니다.');
     }
+    function saveQuickOpenTalk() {
+      getCard().openTalkUrl = document.getElementById('edTalkQuick').value.trim();
+      saveDB(); renderAll(); showToast('💬 오픈톡 주소가 저장되었습니다.');
+    }
+    function addCardAd() {
+      const title = document.getElementById('newAdTitle').value.trim();
+      const url = document.getElementById('newAdUrl').value.trim();
+      const reward = Math.min(20, Math.max(1, parseInt(document.getElementById('newAdReward').value, 10) || 10));
+      if (!title || !url) return showToast('광고 제목과 연결 URL을 입력하세요.');
+      const c = getCard();
+      c.ads = Array.isArray(c.ads) ? c.ads : [];
+      c.ads.push({ id: Date.now(), title, url, reward });
+      saveDB(); renderStudioTab('ads'); showToast('📺 내 광고가 추가 및 저장되었습니다.');
+    }
+    function saveExistingAd(i) {
+      const ts = document.querySelectorAll('.st-ad-title'), urls = document.querySelectorAll('.st-ad-url'), rews = document.querySelectorAll('.st-ad-rew');
+      const c = getCard();
+      if (c.ads[i]) {
+        c.ads[i].title = ts[i].value.trim();
+        c.ads[i].url = urls[i].value.trim();
+        c.ads[i].reward = Math.min(20, Math.max(1, parseInt(rews[i].value, 10) || 10));
+        saveDB(); showToast('✅ 광고 수정 내용이 저장되었습니다.');
+      }
+    }
+    function deleteCardAd(i) {
+      getCard().ads.splice(i, 1); saveDB(); renderStudioTab('ads'); showToast('🗑️ 광고가 삭제되었습니다.');
+    }
+
+    // 일정
     function addEventItem() {
       const date = document.getElementById('evDate').value, title = document.getElementById('evTitle').value.trim();
-      if (!date || !title) return showToast('날짜와 제목을 입력하세요.');
-      getCard().events.push({ date, time: document.getElementById('evTime').value.trim(), title, place: document.getElementById('evPlace').value.trim() });
-      saveDB(); renderAll(); renderStudioTab('schedule');
+      if (!date || !title) return showToast('날짜와 일정 제목을 입력하세요.');
+      const c = getCard();
+      c.events = Array.isArray(c.events) ? c.events : [];
+      c.events.push({ date, time: document.getElementById('evTime').value.trim() || '14:00', title, place: document.getElementById('evPlace').value.trim() || '미정' });
+      saveDB(); renderAll(); renderStudioTab('schedule'); showToast('📆 일정이 추가 및 저장되었습니다.');
     }
+    function saveExistingEvent(i) {
+      const ds = document.querySelectorAll('.st-ev-date'), ts = document.querySelectorAll('.st-ev-time'), tis = document.querySelectorAll('.st-ev-title'), pls = document.querySelectorAll('.st-ev-place');
+      const c = getCard();
+      if (c.events[i]) {
+        c.events[i] = { date: ds[i].value, time: ts[i].value.trim(), title: tis[i].value.trim(), place: pls[i].value.trim() };
+        saveDB(); renderAll(); showToast('✅ 일정이 저장되었습니다.');
+      }
+    }
+    function deleteEventItem(i) {
+      getCard().events.splice(i, 1); saveDB(); renderAll(); renderStudioTab('schedule'); showToast('🗑️ 일정이 삭제되었습니다.');
+    }
+
     async function changeMyCardPassword() {
       const np = document.getElementById('myNewPw').value.trim();
       if (np.length < 4) return showToast('4자 이상 입력하세요.');
@@ -1695,13 +2029,12 @@
     }
 
     /* =====================================================================
-       10. 관리자 총괄 센터 + 3번: 제작 신청서(요청 사항 포함)
+       10. 관리자 총괄 센터 + 제작 신청서
        ===================================================================== */
     function openCardRequestOrCreate() {
       if (db.session?.role === 'admin') openAdminCenter('create');
       else openModal('requestCardModal');
     }
-
     function submitCardRequest() {
       const name = document.getElementById('reqName').value.trim();
       const phone = document.getElementById('reqPhone').value.trim();
@@ -1717,18 +2050,16 @@
       saveDB(); closeModal('requestCardModal');
       showToast('✅ 명함 제작 신청서가 접수되었습니다!');
     }
-
     function openAdminCenter(tab = 'create') {
       if (db.session?.role !== 'admin') return openAuthModal('login');
       openModal('adminCenterModal');
       renderAdminTab(tab);
     }
-
     function renderAdminTab(tab, btnEl) {
       const tabs = document.querySelectorAll('#adminTabs .tab-chip');
       tabs.forEach(b => b.classList.remove('active'));
       if (btnEl) btnEl.classList.add('active');
-      else { const m = {create:0,requests:1,cards:2,members:3,cloud:4}; tabs[m[tab]||0]?.classList.add('active'); }
+      else document.querySelector(`#adminTabs .tab-chip[data-tab="${tab}"]`)?.classList.add('active');
       const body = document.getElementById('adminBody');
 
       if (tab === 'create') {
@@ -1749,9 +2080,9 @@
         const reqs = db.requests || [];
         body.innerHTML = reqs.length ? reqs.map((r,i) => `
           <div class="post-card">
-            <strong>${r.name}</strong> (${r.phone}) · <span style="font-size:11px;color:var(--text-muted)">${r.createdAt}</span>
-            <div style="font-size:12px;margin-top:3px">소속: ${r.role||'-'} | 희망ID: ${r.wishId||'-'}</div>
-            <div style="font-size:12px;color:var(--primary-light);margin-top:4px">요청사항: ${r.note||'없음'}</div>
+            <strong>${esc(r.name)}</strong> (${esc(r.phone)}) · <span style="font-size:11px;color:var(--text-muted)">${esc(r.createdAt)}</span>
+            <div style="font-size:12px;margin-top:3px">소속: ${esc(r.role||'-')} | 희망ID: ${esc(r.wishId||'-')}</div>
+            <div style="font-size:12px;color:var(--primary-light);margin-top:4px">요청사항: ${esc(r.note||'없음')}</div>
             <div style="display:flex;gap:6px;margin-top:8px">
               <button class="post-btn" onclick="prefillFromRequest(${i})">이 정보로 명함만들기</button>
               <button class="post-btn" style="color:#ef4444" onclick="db.requests.splice(${i},1);saveDB();renderAdminTab('requests')">삭제</button>
@@ -1762,11 +2093,11 @@
         body.innerHTML = Object.values(db.cards).map(c => `
           <div class="post-card">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
-              <div><strong>${c.name}</strong> <span style="font-size:11px;color:var(--text-muted)">(ID: ${c.id})</span><div style="font-size:12px">${c.company} · ${c.phone}</div></div>
+              <div><strong>${esc(c.name)}</strong> <span style="font-size:11px;color:var(--text-muted)">(ID: ${esc(c.id)})</span><div style="font-size:12px">${esc(c.company)} · ${esc(c.phone)}</div></div>
               <div style="display:flex;gap:4px;flex-wrap:wrap">
-                <button class="post-btn" onclick="switchToCard('${c.id}')">열기</button>
-                <button class="post-btn" onclick="adminResetCardPw('${c.id}')">비번재설정</button>
-                ${c.id!=='owner'?`<button class="post-btn" style="color:#ef4444" onclick="delete db.cards['${c.id}'];saveDB();renderAdminTab('cards')">삭제</button>`:''}
+                <button class="post-btn" onclick="switchToCard('${esc(c.id)}')">열기</button>
+                <button class="post-btn" onclick="adminResetCardPw('${esc(c.id)}')">비번재설정</button>
+                ${c.id!=='owner'?`<button class="post-btn" style="color:#ef4444" onclick="delete db.cards['${esc(c.id)}'];saveDB();renderAdminTab('cards')">삭제</button>`:''}
               </div>
             </div>
           </div>
@@ -1774,21 +2105,20 @@
       } else if (tab === 'members') {
         body.innerHTML = db.members.length ? db.members.map((m,i) => `
           <div class="post-card" style="display:flex;justify-content:space-between;align-items:center">
-            <div><strong>${m.name}</strong> <span style="font-size:11.5px;color:var(--text-muted)">(ID: ${m.id})</span><div style="font-size:12px">${m.phone} · 가입:${m.joinedAt}</div></div>
+            <div><strong>${esc(m.name)}</strong> <span style="font-size:11.5px;color:var(--text-muted)">(ID: ${esc(m.id)})</span><div style="font-size:12px">${esc(m.phone)} · 가입:${esc(m.joinedAt)}</div></div>
             <button class="post-btn" style="color:#ef4444" onclick="db.members.splice(${i},1);saveDB();renderAdminTab('members');showToast('탈퇴 처리됨')">강제탈퇴</button>
           </div>
         `).join('') : '<p style="text-align:center;color:var(--text-muted);padding:20px">가입한 일반 회원이 없습니다.</p>';
       } else if (tab === 'cloud') {
         body.innerHTML = `
-          <div class="form-group"><label class="form-label">☁️ Firebase Realtime DB URL (실시간 동기화)</label><input class="form-input" id="admCloudUrl" value="${getCloudUrl()}" placeholder="https://xxx-default-rtdb.firebaseio.com"/></div>
-          <button class="full-btn" onclick="saveCloudUrlSetting()">클라우드 DB 연결 & 동기화</button>
+          <div class="form-group"><label class="form-label">☁️ Firebase Realtime DB URL (실시간 동기화)</label><input class="form-input" id="admCloudUrl" value="${esc(getCloudUrl())}" placeholder="https://xxx-default-rtdb.firebaseio.com"/></div>
+          <button class="full-btn" onclick="saveCloudUrlSetting()">클라우드 DB 연결 & 업로드</button>
           <hr style="margin:14px 0;border:none;border-top:1px solid var(--border)">
           <div class="form-group"><label class="form-label">👑 관리자 새 비밀번호</label><input class="form-input" type="password" id="admNewPw"/></div>
           <button class="full-btn" onclick="changeAdminPassword()">관리자 비번 변경</button>
         `;
       }
     }
-
     function prefillFromRequest(i) {
       const r = db.requests[i];
       renderAdminTab('create');
@@ -1798,7 +2128,6 @@
       document.getElementById('mkRole').value = r.role;
       document.getElementById('mkNote').value = r.note;
     }
-
     async function adminCreateCustomerCard() {
       const id = document.getElementById('mkId').value.trim().replace(/[^a-zA-Z0-9_-]/g, '');
       const pw = document.getElementById('mkPw').value.trim();
@@ -1808,28 +2137,26 @@
       const email = document.getElementById('mkEmail').value.trim();
       const note = document.getElementById('mkNote').value.trim();
       if (!id || !pw || !name || !phone) return showToast('고유 ID, 초기 비번, 이름, 전화번호는 필수입니다.');
-
       const plats = [];
       document.querySelectorAll('.adm-plat:checked').forEach(chk => {
         const pr = PLATFORM_PRESETS.find(x => x.name === chk.value);
         if (pr) plats.push({ ...pr });
       });
-
       db.cards[id] = makeDefaultCard(id, {
         pwHash: await hashPw(pw), name, company: role.split('/')[0]?.trim() || '터치명함', role: role || '대표',
         headerCompany: role.split('/')[0]?.trim() || name, headerIntro: `${name} 님의 스마트 전자명함입니다`, logoValue: name,
-        phone, email: email || 'contact@example.com', platforms: plats, posts: [], events: [],
+        phone, email: email || 'contact@example.com', platforms: plats,
+        promoVideos: [], ads: [], cardBook: [], posts: [], events: [], portfolios: [], careers: [`${role || '대표'} · ${name}`],
+        payInfo: { bankName: '', accountNo: '', accountHolder: name, payQrImg: '', sendUrl: '', payUrl: '' },
         notices: note ? [`[안내] ${note}`] : [`[안내] ${name} 님의 공식 전자명함입니다.`], likeCount: 120, shareCount: 15
       });
       saveDB();
-
       const targetUrl = `${location.origin}${location.pathname}?id=${encodeURIComponent(id)}`;
       const resBox = document.getElementById('adminCreatedResult');
       resBox.style.display = 'block';
-      resBox.innerHTML = `<strong>✅ ${name} 님 전용 명함 생성 완료!</strong><div id="adminCreatedQr" style="margin:10px auto"></div><div style="font-size:11px;word-break:break-all;margin-bottom:8px">${targetUrl}</div><button class="btn-primary" onclick="navigator.clipboard?.writeText('${targetUrl}');showToast('링크 복사됨')">링크 복사</button> <button class="btn-outline" onclick="switchToCard('${id}')">열기/수정</button>`;
+      resBox.innerHTML = `<strong>✅ ${esc(name)} 님 전용 명함 생성 완료!</strong><div id="adminCreatedQr" style="margin:10px auto"></div><div style="font-size:11px;word-break:break-all;margin-bottom:8px">${esc(targetUrl)}</div><button class="btn-primary" onclick="navigator.clipboard?.writeText('${esc(targetUrl)}');showToast('링크 복사됨')">링크 복사</button> <button class="btn-outline" onclick="switchToCard('${esc(id)}')">열기/수정</button>`;
       if (window.QRCode) new QRCode(document.getElementById('adminCreatedQr'), { text: targetUrl, width: 105, height: 105 });
     }
-
     async function adminResetCardPw(id) {
       const np = prompt(`${db.cards[id].name} 님의 새 비밀번호를 입력하세요 (4자 이상):`);
       if (!np || np.length < 4) return;
@@ -1844,7 +2171,7 @@
     function saveCloudUrlSetting() {
       const u = document.getElementById('admCloudUrl').value.trim().replace(/\/+$/, '');
       localStorage.setItem(CLOUD_URL_KEY, u);
-      saveDB(); syncFromCloud(); showToast('☁️ 실시간 DB 연결 설정이 저장되었습니다.');
+      saveDB(); showToast('☁️ 실시간 DB 연결 및 업로드가 완료되었습니다.');
     }
     async function changeAdminPassword() {
       const np = document.getElementById('admNewPw').value.trim();
@@ -1853,68 +2180,241 @@
     }
 
     /* =====================================================================
-       11. 주요 서비스, 8번(홍보영상 상하스크롤), 9번(AI직접대화), 게시판, 달력
+       11. 주요 서비스 · 6번 출석체크 달력 · 4번 명함첩/홍보/광고 · 5번 페이
        ===================================================================== */
     function handleServiceClick(key) {
-      if (key === 'checkin') doAttendance();
+      if (key === 'checkin') openAttendanceModal();
       else if (key === 'cardbook') openCardBook();
       else if (key === 'create') openCardRequestOrCreate();
       else if (key === 'gift') openGenericModal('🎁 톡선물하기', `<a class="full-btn" style="display:block;text-align:center;text-decoration:none;background:#fee500;color:#3c1e1e" href="https://gift.kakao.com" target="_blank">카카오톡 선물하기 이동</a>`);
       else if (key === 'ai') openAiModal();
       else if (key === 'video') openVideoFeedModal();
       else if (key === 'ad') openAdModal();
-      else if (key === 'talk') window.open(getCard().openTalkUrl, '_blank');
+      else if (key === 'talk') window.open(getCard().openTalkUrl || 'https://open.kakao.com', '_blank');
     }
 
-    function doAttendance() {
+    // ★ 6번: 출석체크 달력 팝업 & 도장 체크
+    let attYear = new Date().getFullYear(), attMonth = new Date().getMonth();
+    function getAttendanceDates() {
+      if (db.session) {
+        if (!Array.isArray(db.attendanceDates)) db.attendanceDates = [];
+        return db.attendanceDates;
+      }
+      try {
+        const arr = JSON.parse(localStorage.getItem(GUEST_ATTEND_KEY) || '[]');
+        return Array.isArray(arr) ? arr : [];
+      } catch (e) { return []; }
+    }
+    function saveAttendanceDate(ds) {
+      if (db.session) {
+        if (!Array.isArray(db.attendanceDates)) db.attendanceDates = [];
+        if (!db.attendanceDates.includes(ds)) db.attendanceDates.push(ds);
+        db.lastCheckin = ds;
+        db.points += 5;
+        saveDB();
+      } else {
+        const arr = getAttendanceDates();
+        if (!arr.includes(ds)) arr.push(ds);
+        localStorage.setItem(GUEST_ATTEND_KEY, JSON.stringify(arr));
+        db.lastCheckin = ds;
+        db.points += 5;
+        saveDB();
+      }
+    }
+    function openAttendanceModal() {
+      const n = new Date();
+      attYear = n.getFullYear();
+      attMonth = n.getMonth();
+      renderAttendanceModal();
+    }
+    function changeAttMonth(d) {
+      attMonth += d;
+      if (attMonth < 0) { attMonth = 11; attYear--; }
+      if (attMonth > 11) { attMonth = 0; attYear++; }
+      renderAttendanceModal();
+    }
+    function stampTodayAttendance() {
       const today = new Date().toISOString().slice(0,10);
-      if (db.lastCheckin === today) return showToast('📅 오늘 이미 출석체크를 완료했습니다!');
-      db.lastCheckin = today; db.points += 5; saveDB(); renderAll(); showToast('🎉 출석체크 완료! (+5 P)');
+      const dates = getAttendanceDates();
+      if (dates.includes(today)) return showToast('📅 오늘 이미 출석 도장을 찍었습니다!');
+      saveAttendanceDate(today);
+      renderAll();
+      renderAttendanceModal();
+      showToast('🎉 오늘 출석체크 완료! (+5 P)');
+    }
+    function renderAttendanceModal() {
+      const today = new Date().toISOString().slice(0,10);
+      const dates = getAttendanceDates();
+      const prefix = `${attYear}-${String(attMonth+1).padStart(2,'0')}`;
+      const monthCount = dates.filter(d => d.startsWith(prefix)).length;
+      const firstDow = new Date(attYear, attMonth, 1).getDay();
+      const lastDate = new Date(attYear, attMonth + 1, 0).getDate();
+      let grid = ['일','월','화','수','목','금','토'].map((d,i)=>`<div class="cal-dow ${i===0?'sun':i===6?'sat':''}">${d}</div>`).join('');
+      for (let i = 0; i < firstDow; i++) grid += `<div class="cal-day other"></div>`;
+      for (let d = 1; d <= lastDate; d++) {
+        const ds = `${attYear}-${String(attMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+        const checked = dates.includes(ds);
+        const isToday = ds === today;
+        grid += `
+          <div class="cal-day ${isToday?'selected':''} ${checked?'checked-day':''}" onclick="${isToday?'stampTodayAttendance()':''}">
+            <span class="num">${d}</span>
+            <span style="font-size:13px;line-height:1">${checked ? '✅' : (isToday ? '👆' : '')}</span>
+          </div>
+        `;
+      }
+      const alreadyToday = dates.includes(today);
+      openGenericModal('📅 출석체크 달력', `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;background:var(--bg-soft);padding:10px 12px;border-radius:12px">
+          <span style="font-size:13px">이번 달 출석: <strong>${monthCount}일</strong></span>
+          <span style="font-size:13px;color:var(--primary-light)">내 포인트: <strong>🪙 ${db.points} P</strong></span>
+        </div>
+        <div class="cal-header">
+          <div class="cal-nav"><button onclick="changeAttMonth(-1)">‹</button><span>${attYear}년 ${attMonth+1}월</span><button onclick="changeAttMonth(1)">›</button></div>
+          <span style="font-size:11.5px;color:var(--text-muted)">오늘: ${today}</span>
+        </div>
+        <div class="cal-grid">${grid}</div>
+        <button class="full-btn" style="margin-top:14px;${alreadyToday?'opacity:0.65':''}" onclick="stampTodayAttendance()">
+          ${alreadyToday ? '✅ 오늘 출석 도장 완료!' : '📅 오늘 출석 도장 찍기 (+5 P)'}
+        </button>
+      `);
     }
 
+    // ★ 4번: 내 명함첩 (고객/관리자/회원별 직접 추가·수정·삭제 지원)
     function openCardBook() {
-      const listHtml = db.cardBook.map(c => `
-        <div class="post-card" style="display:flex;justify-content:space-between;align-items:center">
-          <div><strong>${c.name}</strong> <span style="font-size:12px;color:var(--text-muted)">${c.company}</span><div style="font-size:12px">${c.phone}</div></div>
-          <a class="call-chip" style="text-decoration:none" href="tel:${c.phone.replace(/[^0-9]/g,'')}">통화</a>
+      const ctx = getMyCardBookContext();
+      const cur = getCard();
+      const listHtml = ctx.list.length ? ctx.list.map((c, i) => `
+        <div class="post-card" style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+          <div style="min-width:0;flex:1">
+            <strong>${esc(c.name)}</strong> <span style="font-size:12px;color:var(--text-muted)">${esc(c.company||'')}</span>
+            <div style="font-size:12px">${esc(c.phone)}</div>
+          </div>
+          <div style="display:flex;gap:5px;flex-shrink:0">
+            <a class="call-chip" style="text-decoration:none" href="tel:${esc(String(c.phone||'').replace(/[^0-9+]/g,''))}">통화</a>
+            <button class="post-btn" style="color:#ef4444" onclick="deleteCardBookItem(${i})">삭제</button>
+          </div>
         </div>
-      `).join('');
-      const allPhones = db.cardBook.map(c => c.phone.replace(/[^0-9]/g,'')).filter(Boolean).join(',');
-      openGenericModal('📒 내 명함첩', `
-        <div style="margin-bottom:10px"><a class="btn-primary" style="width:100%;text-decoration:none" href="sms:${allPhones}">💬 명함첩 전체 단체 문자 보내기</a></div>
+      `).join('') : '<p style="text-align:center;color:var(--text-muted);padding:16px">보관된 명함이 없습니다. 아래에서 추가하거나 명함 저장을 눌러보세요.</p>';
+
+      const allPhones = ctx.list.map(c => String(c.phone||'').replace(/[^0-9+]/g,'')).filter(Boolean).join(',');
+      openGenericModal(`📒 ${ctx.label}`, `
+        <div style="display:flex;gap:6px;margin-bottom:10px">
+          <a class="btn-primary" style="flex:1;text-decoration:none" href="sms:${allPhones}">💬 전체 단체 문자</a>
+          <button class="btn-outline" style="flex:1" onclick="saveToMyCardBook();openCardBook()">+ 현재 명함(${esc(cur.name)}) 담기</button>
+        </div>
+        <div style="background:var(--bg-soft);border:1px dashed var(--border);border-radius:12px;padding:10px;margin-bottom:12px">
+          <div style="font-size:12px;font-weight:700;margin-bottom:6px">+ 명함 직접 추가</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:5px">
+            <input class="form-input" id="cbAddName" placeholder="이름 *" style="padding:7px;font-size:12px"/>
+            <input class="form-input" id="cbAddComp" placeholder="회사/직책" style="padding:7px;font-size:12px"/>
+          </div>
+          <div style="display:flex;gap:5px">
+            <input class="form-input" id="cbAddPhone" placeholder="전화번호 *" style="padding:7px;font-size:12px"/>
+            <button class="btn-primary" style="white-space:nowrap" onclick="addCardBookItem()">추가</button>
+          </div>
+        </div>
         ${listHtml}
       `);
     }
-
-    // 8번: 홍보영상 상하 스크롤 피드
-    function openVideoFeedModal() {
-      const vids = getCard().promoVideos || [];
-      openGenericModal('🎬 홍보 영상 피드 (상하 스크롤)', vids.length ? `
-        <div class="video-feed-scroll">
-          ${vids.map(v => `
-            <div class="video-feed-card">
-              <div style="position:relative;padding-bottom:56.25%;height:0"><iframe src="${toEmbedUrl(v.url)}" style="position:absolute;inset:0;width:100%;height:100%;border:0" allowfullscreen></iframe></div>
-              <div style="padding:10px 12px;font-size:13px;font-weight:700">${v.title}</div>
-            </div>
-          `).join('')}
-        </div>
-      ` : '<p style="text-align:center;color:var(--text-muted);padding:20px">등록된 홍보영상이 없습니다.</p>');
+    function addCardBookItem() {
+      const name = document.getElementById('cbAddName').value.trim();
+      const company = document.getElementById('cbAddComp').value.trim();
+      const phone = document.getElementById('cbAddPhone').value.trim();
+      if (!name || !phone) return showToast('이름과 전화번호를 입력하세요.');
+      const ctx = getMyCardBookContext();
+      ctx.list.unshift({ name, company, phone });
+      ctx.save(ctx.list);
+      openCardBook();
+      showToast('📒 명함첩에 추가되었습니다.');
+    }
+    function deleteCardBookItem(i) {
+      const ctx = getMyCardBookContext();
+      ctx.list.splice(i, 1);
+      ctx.save(ctx.list);
+      openCardBook();
+      showToast('🗑️ 삭제되었습니다.');
     }
 
-    // 2번: 광고보기 (포인트 소액 + 네이버페이 지급 제거)
-    function openAdModal() {
-      openGenericModal('📺 추천 콘텐츠 · 광고 보기', `
-        <p style="font-size:12px;color:var(--text-muted);margin-bottom:10px">현재 포인트: <strong>${db.points} P</strong> (시청 시 소액 포인트 적립)</p>
-        ${db.ads.map(ad => `<div class="post-card" style="display:flex;justify-content:space-between;align-items:center"><div><strong>${ad.title}</strong><div style="font-size:12px;color:var(--primary-light)">+${ad.reward} P</div></div><button class="btn-primary" onclick="window.open('${ad.url}','_blank');db.points+=${ad.reward};saveDB();renderAll();showToast('+${ad.reward} P 적립!')">보기</button></div>`).join('')}
+    // 홍보영상 상하 스크롤 피드 (고객별)
+    function openVideoFeedModal() {
+      const c = getCard();
+      const vids = c.promoVideos || [];
+      const isOwner = canEditActiveCard();
+      openGenericModal(`🎬 ${c.name} 님의 홍보 영상`, `
+        ${isOwner ? `<button class="btn-outline" style="width:100%;margin-bottom:10px" onclick="closeModal('genericModal');openMyStudio('banner')">✏️ 내 홍보영상 추가 / 수정하기</button>` : ''}
+        ${vids.length ? `
+          <div class="video-feed-scroll">
+            ${vids.map(v => `
+              <div class="video-feed-card">
+                <div style="position:relative;padding-bottom:56.25%;height:0"><iframe src="${esc(toEmbedUrl(v.url))}" style="position:absolute;inset:0;width:100%;height:100%;border:0" allowfullscreen></iframe></div>
+                <div style="padding:10px 12px;font-size:13px;font-weight:700">${esc(v.title)}</div>
+              </div>
+            `).join('')}
+          </div>
+        ` : '<p style="text-align:center;color:var(--text-muted);padding:20px">등록된 홍보영상이 없습니다.</p>'}
       `);
     }
 
-    function openNaverPayAction(act) {
-      if (!db.session) return openAuthModal('signup');
-      openGenericModal(`N pay ${act}`, `<p style="font-size:13.5px;margin-bottom:12px">네이버페이 <strong>${act}</strong> 페이지로 이동합니다.</p><a class="full-btn" style="display:block;text-align:center;text-decoration:none;background:#03c75a" href="https://new-m.pay.naver.com" target="_blank">네이버페이 바로가기</a>`);
+    // 광고보기 (고객별 분리)
+    function openAdModal() {
+      const c = getCard();
+      const ads = c.ads || [];
+      const isOwner = canEditActiveCard();
+      openGenericModal(`📺 ${c.name} 님의 추천 콘텐츠 · 광고`, `
+        ${isOwner ? `<button class="btn-outline" style="width:100%;margin-bottom:10px" onclick="closeModal('genericModal');openMyStudio('ads')">✏️ 내 광고 추가 / 수정하기</button>` : ''}
+        <p style="font-size:12px;color:var(--text-muted);margin-bottom:10px">현재 포인트: <strong>${db.points} P</strong> (시청 시 소액 포인트 적립)</p>
+        ${ads.length ? ads.map(ad => `<div class="post-card" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div><strong>${esc(ad.title)}</strong><div style="font-size:12px;color:var(--primary-light)">+${Number(ad.reward)||10} P</div></div><button class="btn-primary" onclick="window.open('${esc(ad.url)}','_blank');db.points+=${Number(ad.reward)||10};saveDB();renderAll();showToast('+${Number(ad.reward)||10} P 적립!')">보기</button></div>`).join('') : '<p style="text-align:center;color:var(--text-muted);padding:20px">등록된 광고가 없습니다.</p>'}
+      `);
     }
 
-    // 9번: AI 비서 팝업 내 직접 묻고 답하기
+    // ★ 5번: 네이버페이 ① 계좌복사 + QR팝업 + 개인 링크
+    function copyPayAccount(acc) {
+      if (!acc) return;
+      navigator.clipboard?.writeText(acc);
+      showToast(`📋 계좌번호(${acc})가 복사되었습니다!`);
+    }
+    function openNaverPayAction(act) {
+      const c = getCard();
+      const pi = c.payInfo || {};
+      const isOwner = canEditActiveCard();
+
+      if (act === '내역') {
+        openGenericModal('N pay 내역 확인', `
+          <p style="font-size:13.5px;margin-bottom:12px;line-height:1.5">네이버페이 결제·송금 내역 페이지로 이동합니다.</p>
+          <a class="full-btn" style="display:block;text-align:center;text-decoration:none;background:#03c75a" href="https://new-m.pay.naver.com" target="_blank">네이버페이 내역 바로가기</a>
+        `);
+        return;
+      }
+
+      const targetLink = act === '결제' ? (pi.payUrl || pi.sendUrl) : (pi.sendUrl || pi.payUrl);
+      const hasAccount = !!(pi.bankName || pi.accountNo);
+      const hasQr = !!pi.payQrImg;
+
+      openGenericModal(`💚 ${c.name} 님께 ${act}하기`, `
+        ${isOwner ? `<button class="btn-outline" style="width:100%;margin-bottom:10px" onclick="closeModal('genericModal');openMyStudio('pay')">⚙️ 내 계좌 · QR · 링크 설정하기</button>` : ''}
+        ${hasAccount ? `
+          <div class="post-card" style="text-align:center;padding:16px">
+            <div style="font-size:12px;color:var(--text-muted)">입금 계좌 안내</div>
+            <div style="font-size:15px;font-weight:800;margin-top:4px">${esc(pi.bankName)} · ${esc(pi.accountHolder || c.name)}</div>
+            <div style="font-size:20px;font-weight:900;color:var(--navy);margin:6px 0 10px">${esc(pi.accountNo)}</div>
+            <button class="btn-primary" style="width:100%" onclick="copyPayAccount('${esc(pi.accountNo)}')">📋 계좌번호 원터치 복사</button>
+          </div>
+        ` : `<div class="post-card" style="font-size:12.5px;color:var(--text-muted);text-align:center">등록된 계좌번호가 없습니다.${isOwner ? ' 위 설정 버튼에서 입력해 주세요.' : ''}</div>`}
+        ${hasQr ? `
+          <div class="post-card" style="text-align:center">
+            <div style="font-size:12px;font-weight:700;margin-bottom:8px">📱 송금 · 결제 QR 스캔</div>
+            <img src="${esc(pi.payQrImg)}" alt="송금 QR" style="max-width:200px;max-height:200px;border-radius:12px;border:1px solid var(--border)"/>
+          </div>
+        ` : ''}
+        ${targetLink ? `
+          <a class="full-btn" style="display:block;text-align:center;text-decoration:none;background:#03c75a" href="${esc(targetLink)}" target="_blank" rel="noopener">💚 ${esc(c.name)} 님 ${act} 링크 바로가기</a>
+        ` : `
+          <a class="full-btn" style="display:block;text-align:center;text-decoration:none;background:#03c75a" href="https://new-m.pay.naver.com" target="_blank" rel="noopener">N pay 열기</a>
+        `}
+      `);
+    }
+
+    // AI 비서
     function openAiModal() {
       document.getElementById('aiWelcomeMsg').textContent = `안녕하세요! ${getCard().name} 님 명함 비서예요. 전화번호, 이메일, 주소, 약력, 일정, 명함 저장 등을 물어보세요!`;
       openModal('aiModal');
@@ -1972,23 +2472,23 @@
       document.getElementById('boardOwnerBar').style.display = isOwner ? 'block' : 'none';
       const cats = ['꿀팁정보','꿀템정보','핫이슈','사는이야기'];
       document.getElementById('boardCatTabs').innerHTML = cats.map(k => `<button class="tab-chip ${k===currentBoardCat?'active':''}" onclick="currentBoardCat='${k}';currentBoardPage=1;renderBoardModal()">${k}</button>`).join('');
-      const list = (c.posts||[]).filter(p => p.category === currentBoardCat).sort((a,b) => b.date.localeCompare(a.date) || b.id - a.id);
+      const list = (c.posts||[]).filter(p => p.category === currentBoardCat).sort((a,b) => String(b.date).localeCompare(String(a.date)) || b.id - a.id);
       const totalPages = Math.max(1, Math.ceil(list.length / 10));
       const slice = list.slice((currentBoardPage-1)*10, currentBoardPage*10);
       document.getElementById('boardPostList').innerHTML = slice.length ? slice.map(p => `
         <div class="post-card">
-          <div class="post-title tr-dyn" data-orig="${p.title}" onclick="document.getElementById('sum-${p.id}').classList.toggle('open')">${p.title}</div>
-          <div class="post-meta"><span>${p.date}</span><span>❤️ ${p.likes} · 💬 ${(p.comments||[]).length}</span></div>
+          <div class="post-title tr-dyn" data-orig="${esc(p.title)}" onclick="document.getElementById('sum-${p.id}').classList.toggle('open')">${esc(p.title)}</div>
+          <div class="post-meta"><span>${esc(p.date)}</span><span>❤️ ${p.likes||0} · 💬 ${(p.comments||[]).length}</span></div>
           <div class="post-summary" id="sum-${p.id}">
-            <p class="tr-dyn" data-orig="${p.summary}">${p.summary}</p>
-            ${p.embed ? (p.embed.includes('youtu') ? `<div style="position:relative;padding-bottom:56.25%;height:0;margin-top:8px"><iframe src="${toEmbedUrl(p.embed)}" style="position:absolute;inset:0;width:100%;height:100%;border:0" allowfullscreen></iframe></div>` : `<img src="${p.embed}" style="width:100%;border-radius:10px;margin-top:8px;max-height:190px;object-fit:cover"/>`) : ''}
-            <div style="margin-top:8px">${(p.comments||[]).map(cm=>`<div style="font-size:12px;padding:4px 0;border-top:1px dashed var(--border)">💬 ${cm}</div>`).join('')}</div>
+            <p class="tr-dyn" data-orig="${esc(p.summary)}">${esc(p.summary)}</p>
+            ${p.embed ? (p.embed.includes('youtu') ? `<div style="position:relative;padding-bottom:56.25%;height:0;margin-top:8px"><iframe src="${esc(toEmbedUrl(p.embed))}" style="position:absolute;inset:0;width:100%;height:100%;border:0" allowfullscreen></iframe></div>` : `<img src="${esc(p.embed)}" style="width:100%;border-radius:10px;margin-top:8px;max-height:190px;object-fit:cover"/>`) : ''}
+            <div style="margin-top:8px">${(p.comments||[]).map(cm=>`<div style="font-size:12px;padding:4px 0;border-top:1px dashed var(--border)">💬 ${esc(cm)}</div>`).join('')}</div>
             <div style="display:flex;gap:6px;margin-top:8px"><input class="form-input" id="cm-${p.id}" placeholder="댓글 입력..." style="padding:7px;font-size:12px"/><button class="mini-btn" onclick="addPostComment(${p.id})">등록</button></div>
           </div>
           <div class="post-actions">
-            <a class="post-btn" href="${p.url}" target="_blank" rel="noopener">🔗 원문/영상 보기</a>
-            <button class="post-btn" onclick="likePost(${p.id})">❤️ (${p.likes})</button>
-            <button class="post-btn" onclick="navigator.clipboard?.writeText('${p.url}');showToast('링크 복사됨')">📤 공유</button>
+            <a class="post-btn" href="${esc(p.url)}" target="_blank" rel="noopener">🔗 원문/영상 보기</a>
+            <button class="post-btn" onclick="likePost(${p.id})">❤️ (${p.likes||0})</button>
+            <button class="post-btn" onclick="navigator.clipboard?.writeText('${esc(p.url)}');showToast('링크 복사됨')">📤 공유</button>
             ${isOwner ? `<button class="post-btn" style="color:#ef4444" onclick="deletePost(${p.id})">삭제</button>` : ''}
           </div>
         </div>
@@ -1998,51 +2498,19 @@
       document.getElementById('boardPagination').innerHTML = pag;
       translateDynamicDom();
     }
-    function openAddPostModal() { document.getElementById('newPostCat').value = currentBoardCat; openModal('addPostModal'); }
+    function openAddPostModal() {
+      if (!canEditActiveCard()) return openAuthModal('login');
+      document.getElementById('newPostCat').value = currentBoardCat;
+      document.getElementById('newPostTitle').value = '';
+      document.getElementById('newPostSummary').value = '';
+      document.getElementById('newPostUrl').value = '';
+      document.getElementById('newPostEmbed').value = '';
+      openModal('addPostModal');
+    }
     function saveNewPost() {
-      const title = document.getElementById('newPostTitle').value.trim(), summary = document.getElementById('newPostSummary').value.trim();
-      if (!title || !summary) return showToast('제목과 요약을 입력하세요.');
-      getCard().posts.unshift({ id: Date.now(), category: document.getElementById('newPostCat').value, date: new Date().toISOString().slice(0,10), title, summary, url: document.getElementById('newPostUrl').value.trim()||'#', embed: document.getElementById('newPostEmbed').value.trim(), likes: 1, comments: [] });
-      saveDB(); renderAll(); closeModal('addPostModal'); if (document.getElementById('boardModal').classList.contains('open')) renderBoardModal(); showToast('✅ 등록됨');
-    }
-    function likePost(id) { const p = getCard().posts.find(x=>x.id===id); if(p){p.likes++;saveDB();renderBoardModal();} }
-    function addPostComment(id) { const i = document.getElementById('cm-'+id); if(!i.value.trim())return; const p=getCard().posts.find(x=>x.id===id); if(p){p.comments=p.comments||[];p.comments.push(i.value.trim());saveDB();renderBoardModal();document.getElementById('sum-'+id)?.classList.add('open');} }
-    function deletePost(id) { const c=getCard(); c.posts=c.posts.filter(x=>x.id!==id); saveDB(); renderAll(); renderBoardModal(); }
-
-    function openCalendarModal() { document.getElementById('calOwnerTitle').textContent = `${getCard().name} 님 일정표`; renderCalendar(); openModal('calendarModal'); }
-    function openCalendarForDate(ds) { const [y,m]=ds.split('-').map(Number); calYear=y; calMonth=m-1; selectedCalDate=ds; openCalendarModal(); }
-    function changeMonth(d) { calMonth+=d; if(calMonth<0){calMonth=11;calYear--;} if(calMonth>11){calMonth=0;calYear++;} renderCalendar(); }
-    function goCalToday() { const n=new Date(); calYear=n.getFullYear(); calMonth=n.getMonth(); selectedCalDate=n.toISOString().slice(0,10); renderCalendar(); }
-    function renderCalendar() {
-      document.getElementById('calMonthLabel').textContent = `${calYear}년 ${calMonth+1}월`;
-      const evs = getCard().events || [];
-      let h = ['일','월','화','수','목','금','토'].map((d,i)=>`<div class="cal-dow ${i===0?'sun':i===6?'sat':''}">${d}</div>`).join('');
-      const f = new Date(calYear,calMonth,1).getDay(), l = new Date(calYear,calMonth+1,0).getDate();
-      for(let i=0;i<f;i++) h += `<div class="cal-day other"></div>`;
-      for(let d=1;d<=l;d++){
-        const ds = `${calYear}-${String(calMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
-        const de = evs.filter(e=>e.date===ds);
-        h += `<div class="cal-day ${ds===selectedCalDate?'selected':''} ${de.length?'has-ev':''}" onclick="selectedCalDate='${ds}';renderCalendar()"><span class="num">${d}</span>${de[0]?`<span class="cal-mini-tag">${de[0].title}</span>`:''}</div>`;
-      }
-      document.getElementById('calGrid').innerHTML = h;
-      const se = evs.filter(e=>e.date===selectedCalDate);
-      document.getElementById('calDetailBox').innerHTML = `<strong>${selectedCalDate} (${se.length}건)</strong>` + (se.length ? se.map(ev=>`<div style="margin-top:8px"><div style="font-weight:700">${ev.title}</div><div style="font-size:12px;color:var(--text-muted)">${ev.time} · ${ev.place}</div><div style="display:flex;gap:12px;margin-top:6px;font-size:12px"><button style="background:none;border:none;color:var(--primary-light);font-weight:700;cursor:pointer" onclick="downloadICS('${ev.date}','${ev.time}','${ev.title}','${ev.place}')">📅 달력 저장</button><a style="color:var(--primary-light);font-weight:700;text-decoration:none" target="_blank" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(ev.title)}&dates=${ev.date.replace(/-/g,'')}T090000/${ev.date.replace(/-/g,'')}T100000">+ 구글 캘린더</a></div></div>`).join('') : '<p style="font-size:12px;color:var(--text-muted);margin-top:6px">일정이 없습니다.</p>');
-    }
-    function downloadICS(d,t,ti,p) {
-      const ics = `BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nDTSTART:${d.replace(/-/g,'')}T${t.replace(':','')}00\nSUMMARY:${ti}\nLOCATION:${p}\nEND:VEVENT\nEND:VCALENDAR`;
-      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics],{type:'text/calendar'})); a.download=`${ti}.ics`; a.click();
-    }
-
-    function openPrivacyModal() { openGenericModal('개인정보 처리방침', `<p style="font-size:13px;line-height:1.65;color:var(--text-sub)">1. 수집 항목: 아이디, 이름, 휴대전화 번호<br>2. 이용 목적: 전자명함 및 회원 식별<br>3. 보유 기간: 회원 탈퇴 시 즉시 삭제됩니다.</p>`); }
-    function openModal(id) { document.getElementById(id).classList.add('open'); }
-    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
-    function openGenericModal(title, html) { document.getElementById('genericModalTitle').textContent = title; document.getElementById('genericModalBody').innerHTML = html; openModal('genericModal'); }
-    document.querySelectorAll('.modal-backdrop').forEach(m => m.addEventListener('click', e => { if (e.target === m) m.classList.remove('open'); }));
-    let toastTimer;
-    function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2600); }
-
-    renderAll();
-    syncFromCloud();
-  </script>
-</body>
-</html>
+      if (!canEditActiveCard()) return showToast('권한이 없습니다.');
+      const title = document.getElementById('newPostTitle').value.trim();
+      const summary = document.getElementById('newPostSummary').value.trim();
+      if (!title || !summary) return showToast('제목과 요약 내용을 입력하세요.');
+      const c = getCard();
+      c.posts = Array.isArray(c.posts
