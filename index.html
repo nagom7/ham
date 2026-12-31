@@ -4,9 +4,25 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
   <title>터치명함 | 스마트 전자명함 플랫폼</title>
+
+  <!-- 카카오톡 · SNS 공유용 오픈그래프(OG) 미리보기 메타태그 -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="모바일명함" />
+  <meta property="og:title" content="올인원 대표이사 · 올인원인포허브 | 스마트 전자명함" />
+  <meta property="og:description" content="세상을 비추는 등대가 되겠습니다! 터치 한 번으로 연락처·약력·일정·정보매거진을 확인하세요." />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=1200&q=80" />
+  <meta property="og:url" content="https://nagom7.github.io/ham/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="오성령 대표이사 · Weekly아시아경제 | 스마트 전자명함" />
+  <meta name="twitter:description" content="세상을 비추는 등대가 되겠습니다! 스마트 전자명함을 확인해 보세요." />
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=1200&q=80" />
+
   <link rel="preconnect" href="https://cdn.jsdelivr.net" />
   <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <!-- 무료 카카오 JavaScript SDK (선택: KAKAO_JS_KEY 입력 시 카톡 리치카드 바로 전송) -->
+  <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.2/kakao.min.js" crossorigin="anonymous"></script>
+
   <style>
     /* ================= 6가지 배경 톤 테마 ================= */
     :root, body[data-tone="light"] {
@@ -80,8 +96,67 @@
       background: var(--bg-app); box-shadow: 0 0 50px rgba(0,0,0,0.22); padding-bottom: 105px;
     }
     @media (min-width: 520px) {
-      .app-shell { margin: 20px 0; border-radius: 28px; overflow: hidden; border: 1px solid var(--border); }
+      /* sticky 헤더가 PC에서도 작동하도록 overflow:hidden 대신 clip 사용 */
+      .app-shell { margin: 20px 0; border-radius: 28px; overflow: clip; border: 1px solid var(--border); }
     }
+
+    /* ================= 명함 도착 풀스크린 인트로 ================= */
+    .arrival-intro {
+      position: fixed; inset: 0; z-index: 300;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: #0f172a; background-size: cover; background-position: center;
+      color: #fff; padding: 24px; overflow: hidden; cursor: pointer;
+      transition: opacity 0.55s ease, visibility 0.55s ease;
+    }
+    .arrival-intro::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(15,23,42,0.38) 0%, rgba(15,23,42,0.58) 100%);
+      z-index: 0;
+    }
+    .arrival-intro.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+    .intro-leaves { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 1; }
+    .intro-leaf {
+      position: absolute; top: -40px; font-size: 20px; opacity: 0.88;
+      animation: leafFall linear infinite;
+    }
+    @keyframes leafFall {
+      0% { transform: translateY(-40px) translateX(0) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.9; }
+      85% { opacity: 0.85; }
+      100% { transform: translateY(105vh) translateX(48px) rotate(320deg); opacity: 0; }
+    }
+    .intro-card-wrap {
+      position: relative; z-index: 2; width: 100%; max-width: 330px;
+      animation: introPop 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes introPop {
+      0% { opacity: 0; transform: translateY(28px) scale(0.92) rotate(-6deg); }
+      100% { opacity: 1; transform: translateY(0) scale(1) rotate(-3.5deg); }
+    }
+    .intro-card {
+      background: rgba(255,255,255,0.96); color: #111827; border-radius: 20px;
+      padding: 18px; display: flex; align-items: center; gap: 14px;
+      box-shadow: 0 22px 48px rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.7);
+    }
+    .intro-photo {
+      width: 78px; height: 92px; border-radius: 14px; object-fit: cover;
+      background: #e5e7eb; flex-shrink: 0; border: 2px solid #e2e8f0;
+    }
+    .intro-meta { min-width: 0; flex: 1; }
+    .intro-role { font-size: 12px; color: #4b5563; font-weight: 600; margin-bottom: 2px; }
+    .intro-name { font-size: 23px; font-weight: 900; color: #111827; letter-spacing: -0.5px; }
+    .intro-comp { font-size: 12.5px; color: #14532d; font-weight: 800; margin-top: 4px; }
+    .intro-msg {
+      position: relative; z-index: 2; margin-top: 26px; text-align: center;
+      font-size: 18px; font-weight: 800; letter-spacing: -0.3px;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.55);
+    }
+    .intro-tap-hint {
+      position: relative; z-index: 2; margin-top: 10px; font-size: 12px;
+      opacity: 0.85; background: rgba(255,255,255,0.16); padding: 5px 14px;
+      border-radius: 999px; backdrop-filter: blur(6px);
+    }
+
     /* 로그인 전용 바 */
     .owner-bar {
       display: none; background: linear-gradient(90deg, var(--navy), var(--primary)); color: #fff;
@@ -93,8 +168,12 @@
       background: rgba(255,255,255,0.2); color: #fff; border: 1px solid rgba(255,255,255,0.3);
       border-radius: 8px; padding: 4px 8px; font-size: 11px; font-weight: 700; cursor: pointer;
     }
-    /* 상단 헤더 */
-    .top-banner { padding: 12px 16px; background: var(--bg-card); border-bottom: 1px solid var(--border); }
+    /* 상단 헤더 (스크롤 시 최상단 고정) */
+    .top-banner {
+      position: sticky; top: 0; z-index: 35;
+      padding: 12px 16px; background: var(--dock-bg); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border); box-shadow: 0 4px 14px rgba(15,23,42,0.05);
+    }
     .top-head-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
     .header-intro-box { min-width: 0; flex: 1; }
     .header-company-txt { font-size: 11.5px; color: var(--primary-light); font-weight: 700; }
@@ -103,13 +182,35 @@
     .header-logo-badge {
       display: inline-flex; align-items: center; justify-content: center; max-width: 115px; max-height: 36px;
       padding: 4px 10px; border-radius: 10px; background: var(--bg-soft); border: 1px solid var(--border);
-      font-size: 12px; font-weight: 800; color: var(--navy); overflow: hidden;
+      font-size: 12px; font-weight: 800; color: var(--navy); overflow: hidden; cursor: pointer;
+      transition: transform 0.15s ease;
     }
+    .header-logo-badge:active { transform: scale(0.95); }
     .header-logo-badge img { max-height: 28px; max-width: 100px; object-fit: contain; display: block; }
     .icon-btn {
       width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--border); background: var(--bg-soft);
       color: var(--text-main); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; font-size: 14px;
     }
+    /* 맨 위로 가기 플로팅 화살표 버튼 */
+    .scroll-top-btn {
+      position: fixed;
+      bottom: calc(82px + env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(calc(min(220px, 50vw) - 56px)) translateY(12px);
+      width: 42px; height: 42px; border-radius: 50%;
+      border: 1px solid var(--border); background: var(--dock-bg); backdrop-filter: blur(10px);
+      color: var(--navy); font-size: 18px; font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 18px rgba(15,23,42,0.18);
+      z-index: 38; cursor: pointer;
+      opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    body[data-tone="dark"] .scroll-top-btn { color: #60a5fa; }
+    .scroll-top-btn.show {
+      opacity: 1; pointer-events: auto;
+      transform: translateX(calc(min(220px, 50vw) - 56px)) translateY(0);
+    }
+
     /* 공통 카드 */
     .section-card {
       background: var(--bg-card); margin: 12px 14px; border-radius: 20px; padding: 18px 16px;
@@ -119,9 +220,9 @@
     .section-title { display: flex; align-items: center; gap: 8px; font-size: 15.5px; font-weight: 800; color: var(--text-main); }
     .section-badge { width: 28px; height: 28px; border-radius: 9px; background: var(--bg-pill); display: inline-flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
     .mini-btn { padding: 5px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg-soft); color: var(--text-sub); font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap; }
-    /* 히어로 카드 + 스와이프 슬라이더 */
+    /* 히어로 카드 + 스와이프 슬라이더 (크롬 핀치 줌 허용) */
     .hero-card { background: var(--bg-card); margin: 12px 14px; border-radius: 22px; overflow: hidden; box-shadow: var(--shadow); border: 1px solid var(--border); }
-    .slider-wrap { position: relative; width: 100%; aspect-ratio: 4 / 3.5; background: #0f172a; overflow: hidden; touch-action: pan-y; }
+    .slider-wrap { position: relative; width: 100%; aspect-ratio: 4 / 3.5; background: #0f172a; overflow: hidden; touch-action: pan-y pinch-zoom; }
     .slides-track { display: flex; width: 100%; height: 100%; transition: transform 0.35s cubic-bezier(0.25,0.8,0.25,1); }
     .slide-item { min-width: 100%; height: 100%; position: relative; display: flex; align-items: center; justify-content: center; background: #000; }
     .slide-item img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
@@ -321,7 +422,9 @@
     .tone-swatch { width: 22px; height: 22px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.15); flex-shrink: 0; }
     .kakao-preview-box { background: #bacee0; border-radius: 16px; padding: 14px; margin-bottom: 16px; display: flex; justify-content: flex-end; }
     .kakao-card { width: 220px; background: #fff; border-radius: 12px; overflow: hidden; color: #111827; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
-    .kakao-card-img { height: 100px; background: linear-gradient(135deg, #14532d, #0f766e); color: #fff; padding: 12px; display: flex; flex-direction: column; justify-content: center; }
+    .kakao-card-img { height: 100px; background: linear-gradient(135deg, #14532d, #0f766e); color: #fff; padding: 12px; display: flex; flex-direction: column; justify-content: center; background-size: cover; background-position: center; position: relative; }
+    .kakao-card-img::before { content:''; position:absolute; inset:0; background:rgba(15,23,42,0.45); }
+    .kakao-card-img > * { position: relative; z-index: 1; }
     .share-channels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px; text-align: center; }
     .share-ch-btn { background: none; border: none; color: var(--text-main); cursor: pointer; font-size: 12px; font-weight: 600; display: flex; flex-direction: column; align-items: center; gap: 6px; }
     .share-ch-ico { width: 48px; height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800; }
@@ -347,11 +450,28 @@
     .cal-mini-tag { font-size: 9px; background: #fef3c7; color: #92400e; border-radius: 4px; padding: 1px 3px; max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
     .cal-detail-box { margin-top: 14px; background: var(--bg-soft); border: 1px solid var(--border); border-radius: 16px; padding: 14px; }
     .toggle-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; background: var(--bg-soft); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 8px; font-size: 13px; font-weight: 700; }
-    .toast { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); background: rgba(15,23,42,0.92); color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 700; z-index: 200; display: none; white-space: nowrap; max-width: 92vw; overflow: hidden; text-overflow: ellipsis; }
+    .toast { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); background: rgba(15,23,42,0.92); color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 700; z-index: 350; display: none; white-space: nowrap; max-width: 92vw; overflow: hidden; text-overflow: ellipsis; }
     .toast.show { display: block; }
   </style>
 </head>
 <body data-tone="light">
+  <!-- 명함 도착 인트로 오버레이 (터치 또는 2.6초 후 자동 닫힘) -->
+  <div class="arrival-intro" id="arrivalIntro" onclick="dismissArrivalIntro()">
+    <div class="intro-leaves" id="introLeaves"></div>
+    <div class="intro-card-wrap">
+      <div class="intro-card">
+        <img class="intro-photo" id="introPhoto" src="" alt="프로필" />
+        <div class="intro-meta">
+          <div class="intro-role" id="introRole"></div>
+          <div class="intro-name" id="introName"></div>
+          <div class="intro-comp" id="introComp"></div>
+        </div>
+      </div>
+    </div>
+    <div class="intro-msg" id="introMsg">명함이 도착했어요</div>
+    <div class="intro-tap-hint">화면을 터치하면 바로 열립니다</div>
+  </div>
+
   <div class="pc-backdrop-decor"><div class="pc-orb one"></div><div class="pc-orb two"></div></div>
   <div class="pc-side-info">
     <strong data-i18n="pcSideTitle">🌿 스마트 터치명함</strong>
@@ -369,7 +489,7 @@
         <button onclick="doLogout()">로그아웃</button>
       </div>
     </div>
-    <!-- 상단 헤더 -->
+    <!-- 상단 고정 헤더 -->
     <header class="top-banner">
       <div class="top-head-row">
         <div class="header-intro-box">
@@ -377,7 +497,7 @@
           <div class="header-intro-txt" id="headerIntro">세상을 비추는 등대가 되겠습니다!</div>
         </div>
         <div class="header-right-wrap">
-          <div class="header-logo-badge" id="headerLogoBox">TOUCH</div>
+          <div class="header-logo-badge" id="headerLogoBox" onclick="refreshCurrentCard()" title="누르면 새로고침">TOUCH</div>
           <button class="icon-btn" onclick="openToneModal()" title="배경톤">🎨</button>
           <button class="icon-btn" onclick="openModal('langModal')" title="언어변환">🌐</button>
         </div>
@@ -531,6 +651,10 @@
       </div>
     </footer>
   </main>
+
+  <!-- 맨 위로 가기 플로팅 버튼 -->
+  <button class="scroll-top-btn" id="scrollTopBtn" onclick="window.scrollTo({top:0, behavior:'smooth'})" title="맨 위로">↑</button>
+
   <!-- 하단 고정 메뉴 -->
   <nav class="bottom-dock">
     <button class="dock-item" onclick="window.scrollTo({top:0, behavior:'smooth'})"><span class="ico">🪪</span><span data-i18n="dockHome">명함홈</span></button>
@@ -539,6 +663,7 @@
     <button class="dock-item" onclick="openCardBook()"><span class="ico">📒</span><span data-i18n="dockBook">내 명함첩</span></button>
     <button class="dock-item" onclick="openBoardModal('꿀팁정보')"><span class="ico">📰</span><span data-i18n="dockBoard">정보마당</span></button>
   </nav>
+
   <!-- ================= 모달 영역 ================= -->
   <!-- 명함 저장 방식 선택 모달 -->
   <div class="modal-backdrop" id="saveChoiceModal">
@@ -602,7 +727,7 @@
   <div class="modal-backdrop" id="shareModal">
     <div class="modal-sheet">
       <div class="modal-head"><div><div class="modal-title" id="shareModalTitle">명함 보내기</div><div style="font-size:12.5px;color:var(--text-muted)" data-i18n="shareSub">이 명함을 다른 분에게 전해 주세요.</div></div><button class="close-x" onclick="closeModal('shareModal')">✕</button></div>
-      <div class="kakao-preview-box"><div class="kakao-card"><div class="kakao-card-img"><span style="font-size:10px;opacity:.85" id="shareCardRole"></span><strong style="font-size:18px;margin:2px 0" id="shareCardName"></strong><span style="font-size:11px;opacity:.9" id="shareCardComp"></span></div><div style="padding:10px 12px;font-size:12px"><strong id="shareCardFull"></strong><div style="color:#6b7280;margin-top:2px" id="shareCardSub"></div></div></div></div>
+      <div class="kakao-preview-box"><div class="kakao-card"><div class="kakao-card-img" id="shareCardImgBox"><span style="font-size:10px;opacity:.9" id="shareCardRole"></span><strong style="font-size:18px;margin:2px 0" id="shareCardName"></strong><span style="font-size:11px;opacity:.9" id="shareCardComp"></span></div><div style="padding:10px 12px;font-size:12px"><strong id="shareCardFull"></strong><div style="color:#6b7280;margin-top:2px" id="shareCardSub"></div></div></div></div>
       <div class="share-channels">
         <button class="share-ch-btn" onclick="shareVia('kakao')"><div class="share-ch-ico" style="background:#fee500;color:#3c1e1e">TALK</div><span data-i18n="shKakao">카카오톡</span></button>
         <button class="share-ch-btn" onclick="shareVia('sms')"><div class="share-ch-ico" style="background:#22c55e;color:#fff">💬</div><span data-i18n="shSms">문자</span></button>
@@ -704,10 +829,18 @@
 
   <script>
     /* =====================================================================
-       1. 클라우드 DB(Firebase) & 보안 설정
+       1. 클라우드 DB(Firebase) · 카카오 SDK · 보안 설정
        ===================================================================== */
-    // ★ 본인의 실제 Firebase Realtime Database 주소를 입력하세요 (예: 'https://내프로젝트-default-rtdb.firebaseio.com')
+    // ★ 본인의 실제 Firebase Realtime Database 주소
     const DEFAULT_CLOUD_DB_URL = 'https://myungham-f2e53-default-rtdb.asia-southeast1.firebasedatabase.app/';
+    // ★ (선택) 카카오 디벨로퍼스 JavaScript 키 입력 시 카카오톡 버튼이 사진 포함 카드 메시지를 바로 띄웁니다.
+    const KAKAO_JS_KEY = '';
+    const DEFAULT_INTRO_BG = 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80';
+    const DEFAULT_OG_IMG = 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=1200&q=80';
+
+    if (KAKAO_JS_KEY && window.Kakao && !window.Kakao.isInitialized()) {
+      try { window.Kakao.init(KAKAO_JS_KEY); } catch (e) {}
+    }
 
     document.addEventListener('contextmenu', e => {
       if (!['INPUT', 'TEXTAREA'].includes(e.target.tagName)) { e.preventDefault(); showToast('🔒 우클릭이 제한되어 있습니다.'); }
@@ -779,6 +912,7 @@
         headerCompany: 'Weekly아시아경제',
         headerIntro: '친환경 스마트 전자명함으로 소통합니다',
         logoType: 'text', logoValue: 'ASIA ECON',
+        introBgUrl: DEFAULT_INTRO_BG,
         name: '오성령', company: 'Weekly아시아경제', role: '대표이사 / 발행인',
         slogan: '세상을 비추는 등대가 되겠습니다!',
         phone: '010-3089-8859', email: 'osr@weeklyasia.kr',
@@ -844,8 +978,6 @@
         ...overrides
       };
     }
-
-    // Firebase가 빈 배열([])을 자동 삭제하는 특성 때문에 고객 데이터가 undefined로 깨지는 문제 방지
     function normalizeCard(c, id) {
       const base = id === 'owner' ? makeDefaultCard('owner') : makeDefaultCard(id, {
         slides: [], promoVideos: [], ads: [], careers: [], portfolios: [],
@@ -859,6 +991,7 @@
       merged.sections = { ...base.sections, ...(c?.sections || {}) };
       merged.companyInfo = { ...base.companyInfo, ...(c?.companyInfo || {}) };
       merged.payInfo = { ...base.payInfo, ...(c?.payInfo || {}) };
+      if (!merged.introBgUrl) merged.introBgUrl = DEFAULT_INTRO_BG;
       return merged;
     }
     function normalizeDB(raw) {
@@ -911,22 +1044,24 @@
       } catch (e) {}
       return null;
     }
-    async function syncFromCloud() {
+    async function syncFromCloud(force = false) {
       const url = getCloudUrl();
-      if (!url) return;
+      if (!url) return false;
       const startedAt = Date.now();
       try {
         const res = await fetch(`${url}/touchcard_db.json?t=${Date.now()}`);
         if (res.ok) {
           const remote = await res.json();
-          if (remote && remote.cards && lastLocalSaveAt < startedAt) {
+          if (remote && remote.cards && (force || lastLocalSaveAt < startedAt)) {
             const mySession = db.session;
             db = normalizeDB({ ...remote, session: mySession });
             localStorage.setItem(DB_KEY, JSON.stringify(db));
             renderAll();
+            return true;
           }
         }
       } catch (e) {}
+      return false;
     }
     function saveDB() {
       lastLocalSaveAt = Date.now();
@@ -947,6 +1082,49 @@
       if (!db.session) return false;
       if (db.session.role === 'admin') return true;
       return db.session.role === 'customer' && db.session.cardId === activeCardId;
+    }
+
+    /* =====================================================================
+       2-1. 인트로 오버레이 · 스크롤 탑 · 로고 새로고침
+       ===================================================================== */
+    let introTimer = null;
+    function initArrivalIntro() {
+      const c = getCard();
+      const intro = document.getElementById('arrivalIntro');
+      if (!intro) return;
+      intro.style.backgroundImage = `url('${c.introBgUrl || DEFAULT_INTRO_BG}')`;
+      const firstImg = (c.slides || []).find(s => s.type !== 'video' && s.url)?.url || DEFAULT_OG_IMG;
+      document.getElementById('introPhoto').src = firstImg;
+      document.getElementById('introRole').textContent = c.role || '';
+      document.getElementById('introName').textContent = c.name || '';
+      document.getElementById('introComp').textContent = c.company || '';
+      document.getElementById('introMsg').textContent = `${c.name} 님의 명함이 도착했어요`;
+
+      const leaves = document.getElementById('introLeaves');
+      const icons = ['🍂','🍁','🍃','🍂','🍁'];
+      leaves.innerHTML = Array.from({ length: 12 }, (_, i) => {
+        const left = (i * 8.5 + 3) % 96;
+        const dur = (3.4 + (i % 4) * 0.7).toFixed(1);
+        const delay = ((i % 5) * 0.35).toFixed(2);
+        return `<span class="intro-leaf" style="left:${left}%;animation-duration:${dur}s;animation-delay:${delay}s">${icons[i % icons.length]}</span>`;
+      }).join('');
+
+      introTimer = setTimeout(dismissArrivalIntro, 2600);
+    }
+    function dismissArrivalIntro() {
+      clearTimeout(introTimer);
+      document.getElementById('arrivalIntro')?.classList.add('hide');
+    }
+    window.addEventListener('scroll', () => {
+      const btn = document.getElementById('scrollTopBtn');
+      if (btn) btn.classList.toggle('show', window.scrollY > 220);
+    }, { passive: true });
+    async function refreshCurrentCard() {
+      slideIndex = 0;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      const ok = await syncFromCloud(true);
+      renderAll();
+      showToast(ok ? '🔄 최신 명함 정보로 새로고침했습니다.' : '🔄 명함을 새로고침했습니다.');
     }
 
     /* =====================================================================
@@ -1142,6 +1320,7 @@
       const card = getCard();
       const dict = I18N[currentLang] || I18N.ko;
       document.body.setAttribute('data-tone', card.tone || 'light');
+      document.title = `${card.name} · ${card.company} | 터치명함`;
 
       // 상단 오너 바 (자기 영역만 노출 + 비번변경 + 회원탈퇴)
       const isAdmin = db.session?.role === 'admin';
@@ -1154,7 +1333,6 @@
       document.getElementById('ownerBarLabel').textContent = isAdmin ? `👑 관리자 (${card.name})` : isOwner ? `⚙️ ${card.name} 님 명함` : `👤 ${db.session?.name || ''}`;
       document.querySelectorAll('.owner-only').forEach(el => { el.style.display = isOwner ? 'inline-block' : 'none'; });
 
-      // 회원탈퇴 버튼 동적 삽입/표시 (관리자는 실수 삭제 방지를 위해 숨김)
       let withdrawBtn = document.getElementById('btnWithdrawBar');
       if (!withdrawBtn && ownerBar) {
         withdrawBtn = document.createElement('button');
@@ -1295,7 +1473,7 @@
       // 다국어 정적 변환
       document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.getAttribute('data-i18n'); if (dict[k]) el.textContent = dict[k]; });
 
-      // N pay 연결상태 표시 (계좌/QR/링크 등록 여부 또는 로그인)
+      // N pay 연결상태 표시
       const pi = card.payInfo || {};
       const hasPayInfo = !!(pi.accountNo || pi.payQrImg || pi.sendUrl || pi.payUrl);
       const npayStatus = document.getElementById('npayStatusText');
@@ -1304,7 +1482,7 @@
         npayStatus.onclick = () => canEditActiveCard() ? openMyStudio('pay') : openNaverPayAction('송금');
       }
 
-      // 7번 수정: 푸터 로그인/회원가입 <-> 로그아웃 자동 전환
+      // 푸터 로그인/회원가입 <-> 로그아웃 자동 전환
       const footerAuthBtn = document.getElementById('footerAuthBtn') || document.querySelector('[data-i18n="loginMenu"]');
       if (footerAuthBtn) {
         if (db.session) {
@@ -1315,8 +1493,11 @@
           footerAuthBtn.setAttribute('onclick', "openAuthModal('login')");
         }
       }
-
       translateDynamicDom();
+    }
+    function handleFooterAuthClick() {
+      if (db.session) doLogout();
+      else openAuthModal('login');
     }
     function toEmbedUrl(url) {
       if (!url) return '';
@@ -1341,8 +1522,12 @@
     }
     let sx = 0, isDragging = false;
     const sw = document.getElementById('sliderWrap');
-    sw.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
-    sw.addEventListener('touchend', e => { const d = sx - e.changedTouches[0].clientX; if (Math.abs(d) > 35) moveSlide(d > 0 ? 1 : -1); });
+    sw.addEventListener('touchstart', e => { if (e.touches.length === 1) sx = e.touches[0].clientX; }, { passive: true });
+    sw.addEventListener('touchend', e => {
+      if (e.changedTouches.length !== 1) return;
+      const d = sx - e.changedTouches[0].clientX;
+      if (Math.abs(d) > 35) moveSlide(d > 0 ? 1 : -1);
+    });
     sw.addEventListener('mousedown', e => { sx = e.clientX; isDragging = true; });
     window.addEventListener('mouseup', e => { if (!isDragging) return; isDragging = false; const d = sx - e.clientX; if (Math.abs(d) > 45) moveSlide(d > 0 ? 1 : -1); });
 
@@ -1450,12 +1635,16 @@
     }
 
     /* =====================================================================
-       7. 좋아요, 공유, 언어, 톤
+       7. 좋아요, 공유(카카오 SDK 리치카드 + 기본 공유), 언어, 톤
        ===================================================================== */
     function toggleLike() {
       const c = getCard(); c.liked = !c.liked; c.likeCount = (c.likeCount||0) + (c.liked ? 1 : -1);
       if (c.liked) db.points += 1;
       saveDB(); renderAll();
+    }
+    function getSharePreviewImg(c) {
+      const slideImg = (c.slides || []).find(s => s.type !== 'video' && s.url)?.url;
+      return (slideImg && /^https?:\/\//i.test(slideImg)) ? slideImg : DEFAULT_OG_IMG;
     }
     function openShareModal() {
       const c = getCard();
@@ -1465,17 +1654,48 @@
       document.getElementById('shareCardComp').textContent = c.company;
       document.getElementById('shareCardFull').textContent = `${c.name} · ${c.company}`;
       document.getElementById('shareCardSub').textContent = c.role;
+      const previewImg = (c.slides || []).find(s => s.type !== 'video' && s.url)?.url;
+      const imgBox = document.getElementById('shareCardImgBox');
+      if (imgBox) imgBox.style.backgroundImage = previewImg ? `url('${previewImg}')` : 'linear-gradient(135deg, #14532d, #0f766e)';
       const qr = document.getElementById('qrcode'); qr.innerHTML = '';
       if (window.QRCode) new QRCode(qr, { text: location.href, width: 88, height: 88 });
       openModal('shareModal');
     }
     function shareVia(type) {
       const c = getCard(); c.shareCount = (c.shareCount||0) + 1; db.points += 3; saveDB(); renderAll();
-      const txt = `[터치명함] ${c.name} (${c.company} ${c.role})\n${location.href}`;
-      if (type === 'copy') { navigator.clipboard?.writeText(location.href); showToast('🔗 링크 복사 완료 (+3P)'); }
-      else if (type === 'sms') location.href = `sms:?body=${encodeURIComponent(txt)}`;
-      else if (type === 'kakao') { navigator.clipboard?.writeText(txt); showToast('💬 카톡 전달용 문구가 복사되었습니다.'); }
-      else if (navigator.share) navigator.share({ title: c.name, text: txt, url: location.href }).catch(()=>{});
+      const txt = `[터치명함] ${c.name} (${c.company} ${c.role})\n${c.slogan || ''}\n${location.href}`;
+      if (type === 'copy') {
+        navigator.clipboard?.writeText(location.href);
+        showToast('🔗 링크 복사 완료 (+3P)');
+      } else if (type === 'sms') {
+        location.href = `sms:?body=${encodeURIComponent(txt)}`;
+      } else if (type === 'kakao') {
+        if (KAKAO_JS_KEY && window.Kakao?.isInitialized?.()) {
+          window.Kakao.Share.sendDefault({
+            objectType: 'feed',
+            content: {
+              title: `${c.name} · ${c.company}`,
+              description: `${c.role} | ${c.slogan || '스마트 전자명함을 확인해 보세요.'}`,
+              imageUrl: getSharePreviewImg(c),
+              link: { mobileWebUrl: location.href, webUrl: location.href }
+            },
+            buttons: [{ title: '명함 열기', link: { mobileWebUrl: location.href, webUrl: location.href } }]
+          });
+        } else if (navigator.share) {
+          navigator.share({ title: `${c.name} · ${c.company}`, text: txt, url: location.href }).catch(() => {
+            navigator.clipboard?.writeText(txt);
+            showToast('💬 카톡 전달용 문구와 링크가 복사되었습니다.');
+          });
+        } else {
+          navigator.clipboard?.writeText(txt);
+          showToast('💬 카톡에 붙여넣기 하세요! (링크 복사 완료)');
+        }
+      } else if (navigator.share) {
+        navigator.share({ title: `${c.name} · ${c.company}`, text: txt, url: location.href }).catch(()=>{});
+      } else {
+        navigator.clipboard?.writeText(location.href);
+        showToast('🔗 링크가 복사되었습니다.');
+      }
     }
     function setLang(lang) {
       currentLang = lang;
@@ -1504,7 +1724,6 @@
       if (!rawId || !pw) return showToast('아이디와 비밀번호를 입력하세요.');
       const pwH = await hashPw(pw);
       const cleanPhone = rawId.replace(/[^0-9]/g, '');
-
       if (rawId === 'admin' && pwH === (db.adminHash || DEFAULT_ADMIN_HASH)) {
         db.session = { role: 'admin', name: '관리자' };
         saveDB(); renderAll(); closeModal('authModal');
@@ -1594,7 +1813,6 @@
       if (!pw) return showToast('현재 비밀번호를 입력하세요.');
       if (!agreed) return showToast('탈퇴 동의 체크박스를 선택해 주세요.');
       const pwH = await hashPw(pw);
-
       if (db.session.role === 'member') {
         const idx = db.members.findIndex(m => m.id === db.session.id);
         if (idx === -1) return showToast('회원 정보를 찾을 수 없습니다.');
@@ -1647,10 +1865,8 @@
       tabsEl.innerHTML = STUDIO_TABS.map(t =>
         `<button class="tab-chip ${t.key===tab?'active':''}" onclick="renderStudioTab('${t.key}')">${t.label}</button>`
       ).join('');
-
       const c = getCard();
       const body = document.getElementById('studioBody');
-
       if (tab === 'profile') {
         body.innerHTML = `
           <div class="form-group"><label class="form-label">상단 좌측 회사명/소제목</label><input class="form-input" id="edHComp" value="${esc(c.headerCompany)}"/></div>
@@ -1659,6 +1875,7 @@
             <select class="form-select" id="edLogoType"><option value="text" ${c.logoType==='text'?'selected':''}>텍스트 로고</option><option value="image" ${c.logoType==='image'?'selected':''}>로고 이미지 URL/파일</option></select>
           </div>
           <div class="form-group"><label class="form-label">로고 글자 또는 이미지 URL</label><input class="form-input" id="edLogoVal" value="${esc(c.logoValue)}"/><input type="file" accept="image/*" style="margin-top:4px" onchange="readImgToInput(this,'edLogoVal','edLogoType')"/></div>
+          <div class="form-group"><label class="form-label">도착 인트로 배경 이미지 URL (노을·바다 등)</label><input class="form-input" id="edIntroBg" value="${esc(c.introBgUrl || DEFAULT_INTRO_BG)}"/><input type="file" accept="image/*" style="margin-top:4px" onchange="readImgToInput(this,'edIntroBg')"/></div>
           <hr style="margin:10px 0;border:none;border-top:1px solid var(--border)">
           <div class="form-group"><label class="form-label">이름</label><input class="form-input" id="edName" value="${esc(c.name)}"/></div>
           <div class="form-group"><label class="form-label">소속</label><input class="form-input" id="edComp" value="${esc(c.company)}"/></div>
@@ -1678,14 +1895,12 @@
             <button class="post-btn" style="color:#ef4444;flex-shrink:0" onclick="removeSlideItem(${i})">삭제</button>
           </div>
         `).join('') || '<p style="font-size:12px;color:var(--text-muted);margin-bottom:8px">등록된 배너가 없습니다.</p>';
-
         const vList = (c.promoVideos||[]).map((v,i)=>`
           <div class="post-card" style="display:flex;justify-content:space-between;align-items:center;gap:8px">
             <span style="font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">🎬 ${esc(v.title)}</span>
             <button class="post-btn" style="color:#ef4444;flex-shrink:0" onclick="removePromoVideo(${i})">삭제</button>
           </div>
         `).join('') || '<p style="font-size:12px;color:var(--text-muted);margin-bottom:8px">등록된 홍보영상이 없습니다.</p>';
-
         body.innerHTML = `
           <strong style="font-size:13px">메인 배너 슬라이드 (사진/영상)</strong>${sList}
           <select class="form-select" id="newSlideType" style="margin:6px 0"><option value="image">🖼️ 이미지</option><option value="video">🎬 유튜브 영상</option></select>
@@ -1719,7 +1934,6 @@
             <input class="form-input pf-ed-url" value="${esc(pf.url)}" placeholder="연결 링크(URL)"/>
           </div>
         `).join('') || '<p style="font-size:12px;color:var(--text-muted);margin-bottom:10px">등록된 포트폴리오가 없습니다.</p>';
-
         body.innerHTML = `
           ${pfList}
           ${(c.portfolios||[]).length ? `<button class="full-btn" style="margin-bottom:14px" onclick="saveAllPortfolios()">💾 기존 포트폴리오 수정내용 저장</button>` : ''}
@@ -1784,7 +1998,6 @@
             <input class="form-input ev-ed-place" value="${esc(ev.place)}" placeholder="장소"/>
           </div>
         `).join('') || '<p style="font-size:12px;color:var(--text-muted);margin-bottom:10px">등록된 일정이 없습니다.</p>';
-
         body.innerHTML = `
           ${evH}
           ${(c.events||[]).length ? `<button class="full-btn" style="margin-bottom:14px" onclick="saveAllEvents()">💾 기존 일정 수정내용 저장</button>` : ''}
@@ -1803,7 +2016,6 @@
             <button class="post-btn" style="color:#ef4444;flex-shrink:0" onclick="removeAdItem(${i})">삭제</button>
           </div>
         `).join('') || '<p style="font-size:12px;color:var(--text-muted);margin-bottom:8px">등록된 광고/홍보 링크가 없습니다.</p>';
-
         body.innerHTML = `
           <div class="form-group">
             <label class="form-label">💬 내 오픈채팅(오픈톡) URL</label>
@@ -1853,8 +2065,6 @@
         `;
       }
     }
-
-    // 대용량 사진 업로드 시 localStorage/Firebase 용량 초과 방지용 캔버스 리사이징
     function readImgToInput(fileInput, targetInputId, typeSelectId) {
       const f = fileInput.files[0]; if (!f) return;
       const r = new FileReader();
@@ -1881,13 +2091,13 @@
       };
       r.readAsDataURL(f);
     }
-
     function saveStudioProfile() {
       const c = getCard();
       c.headerCompany = document.getElementById('edHComp').value.trim();
       c.headerIntro = document.getElementById('edHIntro').value.trim();
       c.logoType = document.getElementById('edLogoType').value;
       c.logoValue = document.getElementById('edLogoVal').value.trim();
+      c.introBgUrl = document.getElementById('edIntroBg').value.trim() || DEFAULT_INTRO_BG;
       c.name = document.getElementById('edName').value.trim();
       c.company = document.getElementById('edComp').value.trim();
       c.role = document.getElementById('edRole').value.trim();
@@ -2220,7 +2430,7 @@
     function saveCloudUrlSetting() {
       const u = document.getElementById('admCloudUrl').value.trim().replace(/\/+$/, '');
       localStorage.setItem(CLOUD_URL_KEY, u);
-      saveDB(); syncFromCloud(); showToast('☁️ 실시간 DB 연결 설정이 저장되었습니다.');
+      saveDB(); syncFromCloud(true); showToast('☁️ 실시간 DB 연결 설정이 저장되었습니다.');
     }
     async function changeAdminPassword() {
       const np = document.getElementById('admNewPw').value.trim();
@@ -2245,8 +2455,6 @@
         window.open(url, '_blank');
       }
     }
-
-    // 6번 수정: 출석체크 월간 달력 팝업 & 오늘 도장 찍기
     function getAttendanceDates() {
       if (db.session?.role === 'member') {
         const mem = db.members.find(m => m.id === db.session.id);
@@ -2289,7 +2497,6 @@
       const monthPrefix = `${attendYear}-${String(attendMonth+1).padStart(2,'0')}-`;
       const monthCount = dates.filter(d => d.startsWith(monthPrefix)).length;
       const doneToday = dates.includes(today);
-
       let grid = ['일','월','화','수','목','금','토'].map((d,i)=>`<div class="cal-dow ${i===0?'sun':i===6?'sat':''}">${d}</div>`).join('');
       const f = new Date(attendYear, attendMonth, 1).getDay();
       const l = new Date(attendYear, attendMonth + 1, 0).getDate();
@@ -2303,7 +2510,6 @@
           ${checked ? '<span style="font-size:14px;line-height:1.1">✅</span>' : (isToday ? '<span style="font-size:9px;color:var(--primary-light);font-weight:700">오늘</span>' : '')}
         </div>`;
       }
-
       openGenericModal('📅 월간 출석체크', `
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
           <button class="mini-btn" onclick="changeAttendMonth(-1)">◀</button>
@@ -2331,8 +2537,6 @@
       saveDB(); renderAll(); renderAttendanceCalendarModal();
       showToast('🎉 출석 도장 꾹! (+5 P 적립)');
     }
-
-    // 4번 수정: 내 명함첩 (사용자/고객별 독립 + 직접 추가/삭제/단체문자)
     function openCardBook() {
       const book = getActiveCardBook();
       const listHtml = book.length ? book.map((c, i) => `
@@ -2382,8 +2586,6 @@
       openCardBook();
       showToast('명함첩에서 삭제되었습니다.');
     }
-
-    // 4번 수정: 홍보영상·광고보기 고객별 분리
     function openVideoFeedModal() {
       const vids = getCard().promoVideos || [];
       openGenericModal(`🎬 ${getCard().name} 님 홍보 영상`, vids.length ? `
@@ -2404,8 +2606,6 @@
         ${ads.length ? ads.map(ad => `<div class="post-card" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div><strong>${esc(ad.title)}</strong><div style="font-size:12px;color:var(--primary-light)">+${ad.reward||10} P</div></div><button class="btn-primary" style="flex-shrink:0" onclick="window.open('${esc(ad.url)}','_blank');db.points+=${Number(ad.reward)||10};saveDB();renderAll();showToast('+${Number(ad.reward)||10} P 적립!')">보기</button></div>`).join('') : '<p style="text-align:center;color:var(--text-muted);padding:18px">등록된 광고·홍보 콘텐츠가 없습니다.</p>'}
       `);
     }
-
-    // 5번 수정: 네이버페이(N pay) ① 계좌복사 + QR팝업 + 개인 송금/결제 링크
     function openNaverPayAction(act) {
       const c = getCard();
       const pi = c.payInfo || {};
@@ -2421,7 +2621,6 @@
       const hasAcc = !!(pi.bankName || pi.accountNo);
       const accFull = [pi.bankName, pi.accountNo, pi.accountHolder ? `(${pi.accountHolder})` : ''].filter(Boolean).join(' ');
       const targetUrl = act === '결제' ? (pi.payUrl || pi.sendUrl) : (pi.sendUrl || pi.payUrl);
-
       openGenericModal(`💚 ${c.name} 님 ${act} 안내`, `
         ${hasAcc ? `
           <div class="post-card" style="background:var(--bg-soft)">
@@ -2450,8 +2649,6 @@
       navigator.clipboard?.writeText(acc);
       showToast(`📋 계좌번호가 복사되었습니다: ${acc}`);
     }
-
-    // AI 비서
     function openAiModal() {
       document.getElementById('aiWelcomeMsg').textContent = `안녕하세요! ${getCard().name} 님 명함 비서예요. 전화번호, 이메일, 주소, 약력, 일정, 명함 저장 등을 물어보세요!`;
       openModal('aiModal');
@@ -2500,8 +2697,6 @@
       }
       setTimeout(() => appendAiMsg(ans, 'bot'), 200);
     }
-
-    // 2번 수정: 정보매거진 게시판 (고객 모드 글 등록 100% 정상 동작) & 달력
     function openBoardModal(cat) { currentBoardCat = cat; currentBoardPage = 1; renderBoardModal(); openModal('boardModal'); }
     function renderBoardModal() {
       const c = getCard(), isOwner = canEditActiveCard();
@@ -2579,7 +2774,6 @@
       const c = getCard(); c.posts = Array.isArray(c.posts) ? c.posts : [];
       c.posts = c.posts.filter(x=>x.id!==id); saveDB(); renderAll(); renderBoardModal();
     }
-
     function openCalendarModal() { document.getElementById('calOwnerTitle').textContent = `${getCard().name} 님 일정표`; renderCalendar(); openModal('calendarModal'); }
     function openCalendarForDate(ds) { const [y,m]=ds.split('-').map(Number); calYear=y; calMonth=m-1; selectedCalDate=ds; openCalendarModal(); }
     function changeMonth(d) { calMonth+=d; if(calMonth<0){calMonth=11;calYear--;} if(calMonth>11){calMonth=0;calYear++;} renderCalendar(); }
@@ -2603,7 +2797,6 @@
       const ics = `BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nDTSTART:${d.replace(/-/g,'')}T${t.replace(':','')}00\nSUMMARY:${ti}\nLOCATION:${p}\nEND:VEVENT\nEND:VCALENDAR`;
       const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics],{type:'text/calendar'})); a.download=`${ti}.ics`; a.click();
     }
-
     function openPrivacyModal() { openGenericModal('개인정보 처리방침', `<p style="font-size:13px;line-height:1.65;color:var(--text-sub)">1. 수집 항목: 아이디, 이름, 휴대전화 번호<br>2. 이용 목적: 전자명함 및 회원 식별<br>3. 보유 기간: 회원 탈퇴 시 즉시 파기되며 복구되지 않습니다.</p>`); }
     function openModal(id) { document.getElementById(id).classList.add('open'); }
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
@@ -2613,6 +2806,7 @@
     function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2600); }
 
     renderAll();
+    initArrivalIntro();
     syncFromCloud();
   </script>
 </body>
