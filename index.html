@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>터치명함 | 친환경 스마트 전자명함</title>
+  <title>터치명함 | 스마트 전자명함 플랫폼</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" />
   <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <style>
-    :root {
-      --bg-pc: radial-gradient(circle at 20% 20%, #dbeafe 0%, #e0f2fe 35%, #cbd5e1 100%);
+    /* ================= 6가지 배경 톤 테마 ================= */
+    :root, body[data-tone="light"] {
+      --bg-pc: radial-gradient(circle at 20% 20%, #dbeafe 0%, #e0f2fe 40%, #cbd5e1 100%);
       --bg-app: #f3f6f9;
       --bg-card: #ffffff;
       --bg-soft: #f8fafc;
@@ -23,12 +24,12 @@
       --primary-soft: #dcfce7;
       --navy: #172554;
       --naver: #03c75a;
-      --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      --shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
       --dock-bg: rgba(255, 255, 255, 0.94);
     }
 
-    body.dark {
-      --bg-pc: radial-gradient(circle at 20% 20%, #0f172a 0%, #020617 70%, #000000 100%);
+    body[data-tone="dark"] {
+      --bg-pc: radial-gradient(circle at 20% 20%, #0f172a 0%, #020617 75%, #000000 100%);
       --bg-app: #0b1120;
       --bg-card: #151e32;
       --bg-soft: #1e293b;
@@ -41,8 +42,80 @@
       --primary-light: #4ade80;
       --primary-soft: rgba(34, 197, 94, 0.16);
       --navy: #3b82f6;
-      --shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.48);
       --dock-bg: rgba(21, 30, 50, 0.94);
+    }
+
+    body[data-tone="emerald"] {
+      --bg-pc: linear-gradient(135deg, #064e3b 0%, #0f766e 50%, #022c22 100%);
+      --bg-app: #ecfdf5;
+      --bg-card: #ffffff;
+      --bg-soft: #f0fdf4;
+      --bg-pill: #d1fae5;
+      --text-main: #064e3b;
+      --text-sub: #065f46;
+      --text-muted: #047857;
+      --border: #a7f3d0;
+      --primary: #059669;
+      --primary-light: #10b981;
+      --primary-soft: #d1fae5;
+      --navy: #065f46;
+      --shadow: 0 10px 28px rgba(6, 78, 59, 0.12);
+      --dock-bg: rgba(255, 255, 255, 0.94);
+    }
+
+    body[data-tone="navy"] {
+      --bg-pc: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #172554 100%);
+      --bg-app: #eff6ff;
+      --bg-card: #ffffff;
+      --bg-soft: #f0f7ff;
+      --bg-pill: #dbeafe;
+      --text-main: #0f172a;
+      --text-sub: #334155;
+      --text-muted: #475569;
+      --border: #bfdbfe;
+      --primary: #1d4ed8;
+      --primary-light: #2563eb;
+      --primary-soft: #dbeafe;
+      --navy: #1e3a8a;
+      --shadow: 0 10px 28px rgba(30, 58, 138, 0.12);
+      --dock-bg: rgba(255, 255, 255, 0.94);
+    }
+
+    body[data-tone="gold"] {
+      --bg-pc: linear-gradient(135deg, #451a03 0%, #78350f 50%, #292524 100%);
+      --bg-app: #fefaf3;
+      --bg-card: #ffffff;
+      --bg-soft: #fdf6e9;
+      --bg-pill: #f5e6cc;
+      --text-main: #292524;
+      --text-sub: #57534e;
+      --text-muted: #78716c;
+      --border: #e7d5b8;
+      --primary: #92400e;
+      --primary-light: #b45309;
+      --primary-soft: #fef3c7;
+      --navy: #78350f;
+      --shadow: 0 10px 28px rgba(120, 53, 15, 0.12);
+      --dock-bg: rgba(255, 251, 244, 0.95);
+    }
+
+    body[data-tone="purple"] {
+      --bg-pc: linear-gradient(135deg, #3b0764 0%, #6b21a8 50%, #1e1b4b 100%);
+      --bg-app: #faf5ff;
+      --bg-card: #ffffff;
+      --bg-soft: #f3e8ff;
+      --bg-pill: #e9d5ff;
+      --text-main: #2e1065;
+      --text-sub: #581c87;
+      --text-muted: #7e22ce;
+      --border: #d8b4fe;
+      --primary: #7e22ce;
+      --primary-light: #9333ea;
+      --primary-soft: #f3e8ff;
+      --navy: #4c1d95;
+      --shadow: 0 10px 28px rgba(88, 28, 135, 0.12);
+      --dock-bg: rgba(255, 255, 255, 0.94);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -54,810 +127,266 @@
       min-height: 100vh;
       display: flex;
       justify-content: center;
-      transition: background 0.3s ease, color 0.3s ease;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: background 0.35s ease, color 0.3s ease;
     }
+    input, textarea, select { user-select: text; -webkit-user-select: text; }
 
     /* PC 뒷배경 장식 */
-    .pc-backdrop-decor {
-      display: none;
-    }
+    .pc-backdrop-decor { display: none; }
     @media (min-width: 768px) {
-      .pc-backdrop-decor {
-        display: block;
-        position: fixed;
-        inset: 0;
-        pointer-events: none;
-        overflow: hidden;
-        z-index: 0;
-      }
-      .pc-orb {
-        position: absolute;
-        border-radius: 50%;
-        filter: blur(70px);
-        opacity: 0.45;
-      }
+      .pc-backdrop-decor { display: block; position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+      .pc-orb { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.38; }
       .pc-orb.one { width: 420px; height: 420px; background: #34d399; top: -80px; left: 8%; }
-      .pc-orb.two { width: 380px; height: 380px; background: #38bdf8; bottom: -60px; right: 10%; }
+      .pc-orb.two { width: 380px; height: 380px; background: #60a5fa; bottom: -60px; right: 10%; }
       .pc-side-info {
-        position: fixed;
-        left: 40px;
-        bottom: 40px;
-        z-index: 1;
-        background: var(--dock-bg);
-        backdrop-filter: blur(12px);
-        padding: 16px 20px;
-        border-radius: 18px;
-        border: 1px solid var(--border);
-        box-shadow: var(--shadow);
-        max-width: 240px;
-        font-size: 13px;
-        color: var(--text-sub);
-        line-height: 1.5;
+        position: fixed; left: 36px; bottom: 36px; z-index: 1;
+        background: var(--dock-bg); backdrop-filter: blur(12px);
+        padding: 16px 20px; border-radius: 18px; border: 1px solid var(--border);
+        box-shadow: var(--shadow); max-width: 245px; font-size: 13px; color: var(--text-sub); line-height: 1.5;
       }
       .pc-side-info strong { color: var(--text-main); display: block; margin-bottom: 4px; font-size: 14px; }
     }
-    @media (max-width: 1080px) {
-      .pc-side-info { display: none; }
-    }
+    @media (max-width: 1080px) { .pc-side-info { display: none; } }
 
-    /* 메인 앱 컨테이너 */
     .app-shell {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      max-width: 440px;
-      min-height: 100vh;
-      background: var(--bg-app);
-      box-shadow: 0 0 50px rgba(0, 0, 0, 0.18);
-      padding-bottom: 105px;
-      transition: background 0.3s ease;
+      position: relative; z-index: 2; width: 100%; max-width: 440px; min-height: 100vh;
+      background: var(--bg-app); box-shadow: 0 0 50px rgba(0,0,0,0.22); padding-bottom: 105px;
     }
     @media (min-width: 520px) {
-      .app-shell {
-        margin: 20px 0;
-        border-radius: 28px;
-        overflow: hidden;
-        border: 1px solid var(--border);
-      }
+      .app-shell { margin: 20px 0; border-radius: 28px; overflow: hidden; border: 1px solid var(--border); }
     }
 
-    /* 상단 헤더 */
-    .top-banner {
-      padding: 12px 16px 10px;
-      background: var(--bg-card);
-      border-bottom: 1px solid var(--border);
-    }
-    .eco-row {
-      display: flex;
+    /* 상단 헤더 & 오너 전용 툴바 */
+    .owner-bar {
+      display: none;
+      background: linear-gradient(90deg, var(--navy), var(--primary));
+      color: #fff;
+      padding: 9px 14px;
+      font-size: 12px;
+      font-weight: 700;
       justify-content: space-between;
-      align-items: center;
-      font-size: 11.5px;
-      color: var(--primary-light);
-      font-weight: 600;
-      margin-bottom: 8px;
-    }
-    .top-controls {
-      display: flex;
       align-items: center;
       gap: 6px;
     }
+    .owner-bar.show { display: flex; }
+    .owner-bar-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+    .owner-bar button {
+      background: rgba(255,255,255,0.2); color: #fff; border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 8px; padding: 4px 9px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+    }
+
+    .top-banner { padding: 12px 16px 10px; background: var(--bg-card); border-bottom: 1px solid var(--border); }
+    .eco-row { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; color: var(--primary-light); font-weight: 600; margin-bottom: 8px; gap: 6px; }
+    .top-controls { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .icon-btn {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      border: 1px solid var(--border);
-      background: var(--bg-soft);
-      color: var(--text-main);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      font-size: 14px;
-      transition: transform 0.15s;
+      width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--border); background: var(--bg-soft);
+      color: var(--text-main); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; font-size: 14px;
     }
-    .icon-btn:active { transform: scale(0.92); }
-    .sub-promo-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-    .promo-copy {
-      font-size: 12px;
-      line-height: 1.35;
-      color: var(--text-sub);
-    }
+    .sub-promo-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .promo-copy { font-size: 12px; line-height: 1.35; color: var(--text-sub); }
     .promo-copy strong { color: var(--text-main); display: block; font-size: 13px; }
     .point-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: var(--primary-soft);
-      color: var(--primary);
-      font-weight: 700;
-      font-size: 12px;
-      border: 1px solid rgba(22, 163, 74, 0.25);
-      cursor: pointer;
-      white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px;
+      background: var(--primary-soft); color: var(--primary); font-weight: 700; font-size: 12px;
+      border: 1px solid rgba(22, 163, 74, 0.25); cursor: pointer; white-space: nowrap;
     }
 
-    /* 공통 카드 섹션 */
+    /* 카드 섹션 */
     .section-card {
-      background: var(--bg-card);
-      margin: 12px 14px;
-      border-radius: 20px;
-      padding: 18px 16px;
-      box-shadow: var(--shadow);
-      border: 1px solid var(--border);
+      background: var(--bg-card); margin: 12px 14px; border-radius: 20px; padding: 18px 16px;
+      box-shadow: var(--shadow); border: 1px solid var(--border);
     }
-    .section-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-    }
-    .section-title {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--text-main);
-    }
-    .section-badge {
-      width: 28px;
-      height: 28px;
-      border-radius: 9px;
-      background: var(--bg-pill);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 14px;
-    }
-    .mini-btn {
-      padding: 5px 11px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--bg-soft);
-      color: var(--text-sub);
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
+    .section-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .section-title { display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 700; color: var(--text-main); }
+    .section-badge { width: 28px; height: 28px; border-radius: 9px; background: var(--bg-pill); display: inline-flex; align-items: center; justify-content: center; font-size: 14px; }
+    .mini-btn { padding: 5px 11px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg-soft); color: var(--text-sub); font-size: 12px; font-weight: 600; cursor: pointer; }
 
-    /* 히어로 카드 + 슬라이더 */
-    .hero-card {
-      background: var(--bg-card);
-      margin: 12px 14px;
-      border-radius: 22px;
-      overflow: hidden;
-      box-shadow: var(--shadow);
-      border: 1px solid var(--border);
-    }
-    .slider-wrap {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 4 / 3.8;
-      background: #1e293b;
-      overflow: hidden;
-    }
-    .slides-track {
-      display: flex;
-      width: 100%;
-      height: 100%;
-      transition: transform 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
-    }
-    .slide-item {
-      min-width: 100%;
-      height: 100%;
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-    .slide-item img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    /* 히어로 카드 + 이미지/영상 슬라이더 */
+    .hero-card { background: var(--bg-card); margin: 12px 14px; border-radius: 22px; overflow: hidden; box-shadow: var(--shadow); border: 1px solid var(--border); }
+    .slider-wrap { position: relative; width: 100%; aspect-ratio: 4 / 3.6; background: #0f172a; overflow: hidden; }
+    .slides-track { display: flex; width: 100%; height: 100%; transition: transform 0.35s cubic-bezier(0.25, 0.8, 0.25, 1); }
+    .slide-item { min-width: 100%; height: 100%; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; background: #000; }
+    .slide-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .slide-item iframe { width: 100%; height: 100%; border: 0; }
     .slide-caption-overlay {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      padding: 28px 16px 12px;
-      background: linear-gradient(to top, rgba(0,0,0,0.68), transparent);
-      color: #fff;
-      font-size: 13px;
-      font-weight: 500;
+      position: absolute; bottom: 0; left: 0; right: 0; padding: 24px 16px 10px;
+      background: linear-gradient(to top, rgba(0,0,0,0.72), transparent); color: #fff; font-size: 13px; pointer-events: none;
     }
     .floating-stat {
-      position: absolute;
-      top: 12px;
-      z-index: 5;
-      background: rgba(15, 23, 42, 0.62);
-      backdrop-filter: blur(8px);
-      color: #fff;
-      border: 1px solid rgba(255,255,255,0.2);
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 13px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      cursor: pointer;
+      position: absolute; top: 12px; z-index: 5; background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(8px);
+      color: #fff; border: 1px solid rgba(255,255,255,0.22); border-radius: 999px; padding: 6px 12px;
+      font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
     }
     .floating-stat.like { left: 12px; }
-    .floating-stat.like.liked { background: rgba(225, 29, 72, 0.85); }
+    .floating-stat.like.liked { background: rgba(225, 29, 72, 0.88); }
     .floating-stat.share { right: 12px; }
     .slide-arrow {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: rgba(0, 0, 0, 0.42);
-      color: #fff;
-      border: none;
-      font-size: 18px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 4;
+      position: absolute; top: 50%; transform: translateY(-50%); width: 34px; height: 34px; border-radius: 50%;
+      background: rgba(0,0,0,0.45); color: #fff; border: none; font-size: 18px; cursor: pointer; z-index: 4;
     }
     .slide-arrow.prev { left: 10px; }
     .slide-arrow.next { right: 10px; }
 
-    .slogan-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 12px 16px 8px;
-      gap: 10px;
-    }
-    .slogan-text {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--navy);
-    }
-    body.dark .slogan-text { color: #60a5fa; }
+    .slogan-bar { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px 8px; gap: 10px; }
+    .slogan-text { font-size: 14px; font-weight: 700; color: var(--navy); }
+    body[data-tone="dark"] .slogan-text { color: #60a5fa; }
     .slide-dots { display: flex; gap: 5px; }
-    .slide-dot {
-      width: 7px; height: 7px; border-radius: 99px; background: var(--border); cursor: pointer; transition: all 0.2s;
-    }
+    .slide-dot { width: 7px; height: 7px; border-radius: 99px; background: var(--border); cursor: pointer; transition: all 0.2s; }
     .slide-dot.active { width: 18px; background: var(--navy); }
 
-    .profile-head {
-      padding: 6px 16px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-    }
+    .profile-head { padding: 6px 16px 16px; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
     .profile-org { font-size: 13px; font-weight: 700; color: var(--text-sub); }
     .profile-role { font-size: 12.5px; color: var(--text-muted); margin-top: 2px; }
     .profile-name { font-size: 27px; font-weight: 800; margin-top: 4px; letter-spacing: -0.5px; }
-    .profile-actions { display: flex; flex-direction: column; gap: 7px; min-width: 112px; }
+    .profile-actions { display: flex; flex-direction: column; gap: 7px; min-width: 114px; }
     .btn-primary {
-      background: var(--navy);
-      color: #fff;
-      border: none;
-      border-radius: 12px;
-      padding: 9px 12px;
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
+      background: var(--navy); color: #fff; border: none; border-radius: 12px; padding: 9px 12px;
+      font-size: 12.5px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
     }
     .btn-outline {
-      background: var(--bg-soft);
-      color: var(--text-main);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 8px 12px;
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
+      background: var(--bg-soft); color: var(--text-main); border: 1px solid var(--border); border-radius: 12px;
+      padding: 8px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
     }
 
-    /* 연락처 리스트 */
     .contact-list { padding: 0 16px 16px; display: flex; flex-direction: column; gap: 9px; }
     .contact-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 11px 12px;
-      text-decoration: none;
-      color: var(--text-main);
-      gap: 10px;
-      cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; background: var(--bg-soft);
+      border: 1px solid var(--border); border-radius: 14px; padding: 11px 12px; text-decoration: none; color: var(--text-main); gap: 10px;
     }
     .contact-left { display: flex; align-items: center; gap: 11px; min-width: 0; }
-    .contact-ico {
-      width: 36px; height: 36px; border-radius: 11px; background: var(--bg-card);
-      border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0;
-    }
+    .contact-ico { width: 36px; height: 36px; border-radius: 11px; background: var(--bg-card); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
     .contact-label { font-size: 11px; color: var(--text-muted); }
     .contact-val { font-size: 14px; font-weight: 700; word-break: keep-all; }
-    .call-chip {
-      background: var(--navy);
-      color: #fff;
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 7px 11px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
+    .call-chip { background: var(--navy); color: #fff; font-size: 11.5px; font-weight: 700; padding: 7px 11px; border-radius: 999px; white-space: nowrap; }
 
-    /* 주요 알림 */
-    .notice-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
-    .notice-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-      font-size: 13.5px;
-      color: var(--text-sub);
-      line-height: 1.45;
-      padding: 8px 10px;
-      background: var(--bg-soft);
-      border-radius: 11px;
-    }
-    .notice-dot {
-      color: var(--primary-light);
-      font-weight: 900;
-      flex-shrink: 0;
-    }
+    .notice-list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    .notice-item { display: flex; align-items: flex-start; gap: 8px; font-size: 13.5px; color: var(--text-sub); line-height: 1.45; padding: 8px 10px; background: var(--bg-soft); border-radius: 11px; }
+    .notice-dot { color: var(--primary-light); font-weight: 900; flex-shrink: 0; }
 
-    /* 네이버페이 배너 */
     .npay-bar {
-      margin: 12px 14px;
-      background: var(--naver);
-      color: #fff;
-      border-radius: 16px;
-      padding: 13px 15px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      box-shadow: 0 8px 20px rgba(3, 199, 90, 0.25);
+      margin: 12px 14px; background: var(--naver); color: #fff; border-radius: 16px; padding: 13px 15px;
+      display: flex; justify-content: space-between; align-items: center; box-shadow: 0 8px 20px rgba(3, 199, 90, 0.25);
     }
-    .npay-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 800;
-      font-size: 14.5px;
-      cursor: pointer;
-    }
-    .npay-logo {
-      background: #fff;
-      color: #03c75a;
-      font-weight: 900;
-      padding: 2px 7px;
-      border-radius: 6px;
-      font-size: 13px;
-    }
-    .npay-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 13px;
-      font-weight: 700;
-    }
-    .npay-actions button {
-      background: rgba(255,255,255,0.16);
-      border: none;
-      color: #fff;
-      padding: 5px 9px;
-      border-radius: 8px;
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
+    .npay-left { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 14.5px; cursor: pointer; }
+    .npay-logo { background: #fff; color: #03c75a; font-weight: 900; padding: 2px 7px; border-radius: 6px; font-size: 13px; }
+    .npay-actions { display: flex; align-items: center; gap: 8px; }
+    .npay-actions button { background: rgba(255,255,255,0.18); border: none; color: #fff; padding: 5px 9px; border-radius: 8px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
 
-    /* 서비스 4열 그리드 */
-    .service-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px 8px;
-    }
-    .service-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      background: none;
-      border: none;
-      color: var(--text-main);
-      cursor: pointer;
-      position: relative;
-    }
-    .service-ico {
-      width: 52px;
-      height: 52px;
-      border-radius: 16px;
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 24px;
-      transition: transform 0.15s;
-    }
-    .service-item:active .service-ico { transform: scale(0.92); }
+    .service-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px 8px; }
+    .service-item { display: flex; flex-direction: column; align-items: center; gap: 6px; background: none; border: none; color: var(--text-main); cursor: pointer; position: relative; }
+    .service-ico { width: 52px; height: 52px; border-radius: 16px; background: var(--bg-soft); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 24px; }
     .service-label { font-size: 11.5px; font-weight: 600; color: var(--text-sub); text-align: center; }
-    .admin-tag {
-      position: absolute;
-      top: -4px;
-      right: 6px;
-      background: #ef4444;
-      color: #fff;
-      font-size: 9px;
-      font-weight: 800;
-      padding: 2px 5px;
-      border-radius: 99px;
-    }
 
-    /* 주요 플랫폼 그리드 */
-    .platform-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
+    .platform-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
     .platform-btn {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 11px 12px;
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      text-decoration: none;
-      color: var(--text-main);
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
+      display: flex; align-items: center; gap: 10px; padding: 11px 12px; background: var(--bg-soft);
+      border: 1px solid var(--border); border-radius: 14px; text-decoration: none; color: var(--text-main); font-size: 13px; font-weight: 700;
     }
-    .platform-ico { font-size: 18px; }
 
-    /* 매거진 4개 카테고리 (꿀팁/꿀템/핫이슈/사는이야기) */
-    .board-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-    .board-cat-card {
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      border-radius: 15px;
-      padding: 14px 12px;
-      cursor: pointer;
-      text-align: left;
-      transition: transform 0.15s;
-    }
-    .board-cat-card:active { transform: scale(0.97); }
+    .board-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .board-cat-card { background: var(--bg-soft); border: 1px solid var(--border); border-radius: 15px; padding: 14px 12px; cursor: pointer; text-align: left; }
     .board-cat-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-size: 20px; }
     .board-cat-count { font-size: 11px; font-weight: 700; color: var(--primary-light); background: var(--primary-soft); padding: 2px 7px; border-radius: 99px; }
     .board-cat-name { font-size: 14px; font-weight: 800; color: var(--text-main); }
     .board-cat-desc { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; }
 
-    /* 다가오는 일정 */
     .event-list { display: flex; flex-direction: column; gap: 10px; }
-    .event-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 10px 12px;
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      cursor: pointer;
-    }
-    .date-badge {
-      width: 44px;
-      height: 46px;
-      border-radius: 12px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
+    .event-row { display: flex; align-items: center; gap: 12px; padding: 10px 12px; background: var(--bg-soft); border: 1px solid var(--border); border-radius: 14px; cursor: pointer; }
+    .date-badge { width: 44px; height: 46px; border-radius: 12px; background: var(--bg-card); border: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0; }
     .date-badge .m { font-size: 10px; color: var(--navy); font-weight: 700; }
     .date-badge .d { font-size: 17px; font-weight: 800; color: var(--text-main); line-height: 1.1; }
     .event-info { flex: 1; min-width: 0; }
-    .event-title { font-size: 13.5px; font-weight: 700; color: var(--text-main); display: flex; align-items: center; gap: 6px; }
+    .event-title { font-size: 13.5px; font-weight: 700; color: var(--text-main); }
     .event-meta { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
-    .tag-sample { background: #fef3c7; color: #b45309; font-size: 10px; padding: 1px 6px; border-radius: 6px; font-weight: 700; }
 
-    /* 하단 홍보 배너 */
     .promo-footer-banner {
-      margin: 14px;
-      border-radius: 20px;
-      padding: 20px 18px;
-      background: linear-gradient(135deg, #064e3b 0%, #0f766e 55%, #1e3a8a 100%);
-      color: #fff;
-      position: relative;
-      overflow: hidden;
+      margin: 14px; border-radius: 20px; padding: 20px 18px;
+      background: linear-gradient(135deg, #064e3b 0%, #0f766e 55%, #1e3a8a 100%); color: #fff;
     }
     .promo-footer-banner h3 { font-size: 17px; font-weight: 800; margin-bottom: 4px; }
-    .promo-footer-banner p { font-size: 12.5px; opacity: 0.88; margin-bottom: 14px; line-height: 1.45; }
-    .promo-footer-btn {
-      width: 100%;
-      padding: 12px;
-      border-radius: 13px;
-      border: none;
-      background: #fff;
-      color: #064e3b;
-      font-weight: 800;
-      font-size: 14px;
-      cursor: pointer;
-    }
+    .promo-footer-banner p { font-size: 12.5px; opacity: 0.9; margin-bottom: 14px; line-height: 1.45; }
+    .promo-footer-btn { width: 100%; padding: 12px; border-radius: 13px; border: none; background: #fff; color: #064e3b; font-weight: 800; font-size: 14px; cursor: pointer; }
 
-    /* 푸터 */
-    .app-footer {
-      text-align: center;
-      padding: 12px 16px 24px;
-      color: var(--text-muted);
-      font-size: 12px;
-      line-height: 1.7;
-    }
-    .footer-links {
-      display: flex;
-      justify-content: center;
-      gap: 16px;
-      margin-top: 8px;
-    }
-    .footer-links button {
-      background: none;
-      border: none;
-      color: var(--text-sub);
-      text-decoration: underline;
-      font-size: 12px;
-      cursor: pointer;
-    }
-    .company-detail {
-      display: none;
-      margin-top: 8px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px;
-      font-size: 11.5px;
-    }
-    .company-detail.open { display: block; }
+    .app-footer { text-align: center; padding: 12px 16px 24px; color: var(--text-muted); font-size: 12px; line-height: 1.7; }
+    .footer-links { display: flex; justify-content: center; gap: 14px; margin-top: 8px; flex-wrap: wrap; }
+    .footer-links button { background: none; border: none; color: var(--text-sub); text-decoration: underline; font-size: 12px; cursor: pointer; }
 
-    /* 하단 고정 독 (9번 요구사항) */
+    /* 하단 고정 독 */
     .bottom-dock {
-      position: fixed;
-      bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 100%;
-      max-width: 440px;
-      background: var(--dock-bg);
-      backdrop-filter: blur(14px);
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      align-items: center;
-      padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
-      z-index: 40;
+      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 440px;
+      background: var(--dock-bg); backdrop-filter: blur(14px); border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(5, 1fr); align-items: center;
+      padding: 8px 6px calc(8px + env(safe-area-inset-bottom)); z-index: 40;
     }
-    .dock-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-      background: none;
-      border: none;
-      color: var(--text-sub);
-      font-size: 10.5px;
-      font-weight: 600;
-      cursor: pointer;
-    }
+    .dock-item { display: flex; flex-direction: column; align-items: center; gap: 3px; background: none; border: none; color: var(--text-sub); font-size: 10.5px; font-weight: 600; cursor: pointer; }
     .dock-item .ico { font-size: 19px; }
-    .dock-share-center {
-      margin-top: -22px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-      background: none;
-      border: none;
-      color: var(--navy);
-      font-size: 11px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    body.dark .dock-share-center { color: #60a5fa; }
-    .dock-share-circle {
-      width: 50px;
-      height: 50px;
-      border-radius: 50%;
-      background: var(--navy);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 20px;
-      box-shadow: 0 6px 18px rgba(23, 37, 84, 0.35);
-      border: 3px solid var(--bg-card);
-    }
+    .dock-share-center { margin-top: -22px; display: flex; flex-direction: column; align-items: center; gap: 3px; background: none; border: none; color: var(--navy); font-size: 11px; font-weight: 800; cursor: pointer; }
+    body[data-tone="dark"] .dock-share-center { color: #60a5fa; }
+    .dock-share-circle { width: 50px; height: 50px; border-radius: 50%; background: var(--navy); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 20px; box-shadow: 0 6px 18px rgba(23,37,84,0.35); border: 3px solid var(--bg-card); }
 
-    /* 모달 공통 */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.58);
-      backdrop-filter: blur(4px);
-      z-index: 100;
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-    }
+    /* 모달 */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.62); backdrop-filter: blur(4px); z-index: 100; display: none; align-items: flex-end; justify-content: center; }
     .modal-backdrop.open { display: flex; }
-    @media (min-width: 520px) {
-      .modal-backdrop { align-items: center; padding: 16px; }
-    }
+    @media (min-width: 520px) { .modal-backdrop { align-items: center; padding: 16px; } }
     .modal-sheet {
-      width: 100%;
-      max-width: 440px;
-      max-height: 90vh;
-      background: var(--bg-card);
-      color: var(--text-main);
-      border-radius: 24px 24px 0 0;
-      overflow-y: auto;
-      padding: 20px 18px 24px;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
-      animation: slideUp 0.22s ease;
+      width: 100%; max-width: 440px; max-height: 90vh; background: var(--bg-card); color: var(--text-main);
+      border-radius: 24px 24px 0 0; overflow-y: auto; padding: 20px 18px 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.35);
     }
-    @media (min-width: 520px) {
-      .modal-sheet { border-radius: 24px; }
-    }
-    @keyframes slideUp {
-      from { transform: translateY(30px); opacity: 0; }
-      to { transform: translateY(0); opacity: 1; }
-    }
-    .modal-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-    }
+    @media (min-width: 520px) { .modal-sheet { border-radius: 24px; } }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
     .modal-title { font-size: 18px; font-weight: 800; }
-    .close-x {
-      width: 34px; height: 34px; border-radius: 50%; border: none;
-      background: var(--bg-pill); color: var(--text-main); font-size: 18px; cursor: pointer;
-    }
+    .close-x { width: 34px; height: 34px; border-radius: 50%; border: none; background: var(--bg-pill); color: var(--text-main); font-size: 18px; cursor: pointer; }
 
-    /* 폼 요소 */
     .form-group { margin-bottom: 12px; }
     .form-label { display: block; font-size: 12.5px; font-weight: 700; color: var(--text-sub); margin-bottom: 5px; }
     .form-input, .form-textarea, .form-select {
-      width: 100%;
-      padding: 11px 12px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--bg-soft);
-      color: var(--text-main);
-      font-size: 14px;
-      font-family: inherit;
+      width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--bg-soft); color: var(--text-main); font-size: 13.5px; font-family: inherit;
     }
-    .form-textarea { min-height: 80px; resize: vertical; }
-    .full-btn {
-      width: 100%;
-      padding: 13px;
-      border-radius: 14px;
-      border: none;
-      background: var(--primary);
-      color: #fff;
-      font-size: 15px;
-      font-weight: 800;
-      cursor: pointer;
-      margin-top: 6px;
-    }
+    .form-textarea { min-height: 75px; resize: vertical; }
+    .full-btn { width: 100%; padding: 12px; border-radius: 14px; border: none; background: var(--primary); color: #fff; font-size: 14.5px; font-weight: 800; cursor: pointer; margin-top: 6px; }
 
-    /* 공유 팝업 (이미지 4 스타일) */
-    .kakao-preview-box {
-      background: #bacee0;
-      border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 16px;
-      display: flex;
-      justify-content: flex-end;
-      align-items: flex-end;
-      gap: 8px;
+    /* 톤 선택 카드 */
+    .tone-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .tone-chip {
+      padding: 12px; border-radius: 14px; border: 2px solid var(--border); cursor: pointer;
+      display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; background: var(--bg-soft); color: var(--text-main);
     }
-    .kakao-preview-time { font-size: 11px; color: #334155; }
-    .kakao-card {
-      width: 220px;
-      background: #fff;
-      border-radius: 12px;
-      overflow: hidden;
-      color: #111827;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-    }
-    .kakao-card-img {
-      height: 110px;
-      background: linear-gradient(135deg, #14532d, #0f766e);
-      color: #fff;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-    .kakao-card-body { padding: 10px 12px; font-size: 12px; }
-    .share-channels {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin-bottom: 16px;
-      text-align: center;
-    }
-    .share-ch-btn {
-      background: none; border: none; color: var(--text-main); cursor: pointer; font-size: 12px; font-weight: 600;
-      display: flex; flex-direction: column; align-items: center; gap: 6px;
-    }
-    .share-ch-ico {
-      width: 48px; height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800;
-    }
-    .qr-box {
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 12px;
-    }
-    #qrcode { background: #fff; padding: 6px; border-radius: 8px; flex-shrink: 0; }
+    .tone-chip.active { border-color: var(--primary); }
+    .tone-swatch { width: 22px; height: 22px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.15); flex-shrink: 0; }
 
-    /* 언어 선택 팝업 (이미지 5 스타일) */
-    .lang-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-    .lang-option {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 11px 12px;
-      border-radius: 14px;
-      background: var(--bg-soft);
-      border: 2px solid transparent;
-      cursor: pointer;
-      font-weight: 700;
-      color: var(--text-main);
-    }
+    /* 탭 / 게시판 / 달력 */
+    .tab-row { display: flex; gap: 6px; margin-bottom: 14px; overflow-x: auto; padding-bottom: 2px; }
+    .tab-chip { padding: 7px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg-soft); color: var(--text-sub); font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .tab-chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .post-card { background: var(--bg-soft); border: 1px solid var(--border); border-radius: 14px; padding: 12px; margin-bottom: 10px; }
+    .post-title { font-size: 14px; font-weight: 800; cursor: pointer; margin-bottom: 4px; }
+    .post-meta { font-size: 11.5px; color: var(--text-muted); display: flex; justify-content: space-between; margin-bottom: 8px; }
+    .post-summary { display: none; font-size: 13px; color: var(--text-sub); line-height: 1.5; padding: 10px; background: var(--bg-card); border-radius: 10px; margin-bottom: 8px; border: 1px solid var(--border); }
+    .post-summary.open { display: block; }
+    .post-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .post-btn { padding: 5px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-card); color: var(--text-sub); font-size: 11.5px; font-weight: 700; cursor: pointer; text-decoration: none; }
+    .pagination { display: flex; justify-content: center; gap: 6px; margin-top: 12px; }
+    .page-btn { width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-soft); color: var(--text-main); font-weight: 700; cursor: pointer; }
+    .page-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    /* 공유 & 언어 & 달력 */
+    .kakao-preview-box { background: #bacee0; border-radius: 16px; padding: 14px; margin-bottom: 16px; display: flex; justify-content: flex-end; align-items: flex-end; gap: 8px; }
+    .kakao-card { width: 220px; background: #fff; border-radius: 12px; overflow: hidden; color: #111827; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+    .kakao-card-img { height: 105px; background: linear-gradient(135deg, #14532d, #0f766e); color: #fff; padding: 12px; display: flex; flex-direction: column; justify-content: center; }
+    .share-channels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px; text-align: center; }
+    .share-ch-btn { background: none; border: none; color: var(--text-main); cursor: pointer; font-size: 12px; font-weight: 600; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .share-ch-ico { width: 48px; height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800; }
+    .qr-box { background: var(--bg-soft); border: 1px solid var(--border); border-radius: 16px; padding: 14px; display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+    #qrcode, #adminCreatedQr { background: #fff; padding: 6px; border-radius: 8px; display: inline-block; }
+
+    .lang-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
+    .lang-option { display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-radius: 14px; background: var(--bg-soft); border: 2px solid transparent; cursor: pointer; font-weight: 700; color: var(--text-main); }
     .lang-option.active { border-color: var(--primary); background: var(--primary-soft); }
-    .lang-badge {
-      width: 30px; height: 30px; border-radius: 9px; color: #fff; font-weight: 800; font-size: 13px;
-      display: inline-flex; align-items: center; justify-content: center;
-    }
+    .lang-badge { width: 30px; height: 30px; border-radius: 9px; color: #fff; font-weight: 800; font-size: 13px; display: inline-flex; align-items: center; justify-content: center; }
 
-    /* 달력 팝업 (이미지 2, 3 스타일) */
     .cal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
     .cal-nav { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 800; }
     .cal-nav button { background: none; border: none; color: var(--text-main); font-size: 18px; cursor: pointer; padding: 4px 8px; }
@@ -866,122 +395,52 @@
     .cal-dow { font-size: 12px; font-weight: 700; color: var(--text-muted); padding: 6px 0; }
     .cal-dow.sun { color: #ef4444; }
     .cal-dow.sat { color: #3b82f6; }
-    .cal-day {
-      min-height: 52px;
-      border-radius: 12px;
-      padding: 5px 2px;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-      border: 2px solid transparent;
-      font-size: 13px;
-      font-weight: 600;
-    }
+    .cal-day { min-height: 50px; border-radius: 12px; padding: 4px 2px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; border: 2px solid transparent; font-size: 13px; font-weight: 600; }
     .cal-day.other { opacity: 0.35; }
     .cal-day.selected { border-color: var(--primary); background: var(--primary-soft); }
     .cal-day .num { width: 24px; height: 24px; border-radius: 7px; display: flex; align-items: center; justify-content: center; }
     .cal-day.has-ev .num { background: var(--primary); color: #fff; }
     .cal-mini-tag { font-size: 9px; background: #fef3c7; color: #92400e; border-radius: 4px; padding: 1px 3px; max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-    .cal-detail-box {
-      margin-top: 14px;
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
-    }
-    .cal-action-links { display: flex; gap: 14px; margin-top: 10px; font-size: 12.5px; font-weight: 700; }
-    .cal-action-links button, .cal-action-links a {
-      background: none; border: none; color: var(--primary-light); cursor: pointer; text-decoration: none; padding: 0; font-size: 12.5px; font-weight: 700;
-    }
+    .cal-detail-box { margin-top: 14px; background: var(--bg-soft); border: 1px solid var(--border); border-radius: 16px; padding: 14px; }
 
-    /* 탭 & 게시판 */
-    .tab-row { display: flex; gap: 6px; margin-bottom: 14px; overflow-x: auto; padding-bottom: 2px; }
-    .tab-chip {
-      padding: 7px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg-soft);
-      color: var(--text-sub); font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
-    }
-    .tab-chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .post-card {
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 13px;
-      margin-bottom: 10px;
-    }
-    .post-title { font-size: 14.5px; font-weight: 800; cursor: pointer; color: var(--text-main); margin-bottom: 4px; }
-    .post-meta { font-size: 11.5px; color: var(--text-muted); display: flex; justify-content: space-between; margin-bottom: 8px; }
-    .post-summary {
-      display: none;
-      font-size: 13px;
-      color: var(--text-sub);
-      line-height: 1.55;
-      padding: 10px;
-      background: var(--bg-card);
-      border-radius: 10px;
-      margin-bottom: 8px;
-      border: 1px solid var(--border);
-    }
-    .post-summary.open { display: block; }
-    .post-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .post-btn {
-      padding: 5px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-card);
-      color: var(--text-sub); font-size: 11.5px; font-weight: 700; cursor: pointer; text-decoration: none;
-    }
-    .pagination { display: flex; justify-content: center; gap: 6px; margin-top: 12px; }
-    .page-btn {
-      width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--border);
-      background: var(--bg-soft); color: var(--text-main); font-weight: 700; cursor: pointer;
-    }
-    .page-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-
-    /* AI 비서 */
+    .toggle-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; background: var(--bg-soft); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 8px; font-size: 13.5px; font-weight: 700; }
     .ai-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0; }
-    .ai-btn {
-      padding: 10px 6px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg-soft);
-      color: var(--text-main); font-size: 12px; font-weight: 700; cursor: pointer; text-align: center;
-      text-decoration: none;
-    }
-    .toast {
-      position: fixed;
-      top: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: rgba(15, 23, 42, 0.92);
-      color: #fff;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      z-index: 200;
-      display: none;
-    }
+    .ai-btn { padding: 10px 6px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg-soft); color: var(--text-main); font-size: 12px; font-weight: 700; cursor: pointer; text-align: center; text-decoration: none; }
+
+    .toast { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); background: rgba(15,23,42,0.92); color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 700; z-index: 200; display: none; white-space: nowrap; max-width: 92vw; overflow: hidden; text-overflow: ellipsis; }
     .toast.show { display: block; }
   </style>
 </head>
-<body>
-  <!-- PC 뒷배경 장식 (0번 요구사항) -->
+<body data-tone="light">
   <div class="pc-backdrop-decor">
     <div class="pc-orb one"></div>
     <div class="pc-orb two"></div>
   </div>
   <div class="pc-side-info">
-    <strong>🌿 친환경 터치명함</strong>
-    PC에서도 모바일과 동일한 감성으로 명함을 확인하고 QR코드로 즉시 전달할 수 있습니다.<br><br>
-    <span id="pcModeLabel">☀️ 깔끔한 라이트 모드</span>
+    <strong data-i18n="pcSideTitle">🌿 친환경 터치명함</strong>
+    <span data-i18n="pcSideDesc">PC에서도 뒷배경과 함께 명함을 확인하고 QR코드로 즉시 전달할 수 있습니다.</span>
   </div>
 
   <div class="toast" id="toast"></div>
 
   <main class="app-shell">
-    <!-- 상단 친환경 배너 & 테마/언어/포인트 -->
+    <!-- 로그인한 본인 또는 관리자에게만 보이는 전용 바 (자기 영역만 표시) -->
+    <div class="owner-bar" id="ownerBar">
+      <span id="ownerBarLabel">⚙️ 내 명함 모드</span>
+      <div class="owner-bar-btns">
+        <button id="btnMyEditor" onclick="openMyStudio()" style="display:none">내 명함 편집</button>
+        <button id="btnAdminCenter" onclick="openAdminCenter()" style="display:none">👑 관리자 센터</button>
+        <button onclick="doLogout()">로그아웃</button>
+      </div>
+    </div>
+
+    <!-- 상단 헤더 -->
     <header class="top-banner">
       <div class="eco-row">
         <span data-i18n="ecoMsg">🌿 종이명함은 만들 때 자연훼손! 나눌 때 환경오염!</span>
         <div class="top-controls">
-          <button class="icon-btn" id="themeToggleBtn" title="라이트/다크 테마 전환">🌙</button>
-          <button class="icon-btn" onclick="openLangModal()" title="언어 변환">🌐</button>
+          <button class="icon-btn" onclick="openToneModal()" title="배경톤 선택">🎨</button>
+          <button class="icon-btn" onclick="openModal('langModal')" title="언어 변환">🌐</button>
         </div>
       </div>
       <div class="sub-promo-row">
@@ -996,7 +455,7 @@
       </div>
     </header>
 
-    <!-- 1. 중앙 이미지 슬라이드 & 좋아요/공유 & 프로필 & 2. 연락처 -->
+    <!-- 1. 히어로 카드 (이미지 & 영상 임베드 슬라이드 + 연락처) -->
     <section class="hero-card">
       <div class="slider-wrap" id="sliderWrap">
         <button class="floating-stat like" id="likeBtn" onclick="toggleLike()">
@@ -1005,23 +464,21 @@
         <button class="floating-stat share" onclick="openShareModal()">
           <span>🔗</span> <span id="shareCount">36</span>
         </button>
-
         <div class="slides-track" id="slidesTrack"></div>
-
         <button class="slide-arrow prev" onclick="moveSlide(-1)">‹</button>
         <button class="slide-arrow next" onclick="moveSlide(1)">›</button>
       </div>
 
       <div class="slogan-bar">
-        <div class="slogan-text" id="cardSlogan">세상을 비추는 등대가 되겠습니다!</div>
+        <div class="slogan-text" id="cardSlogan"></div>
         <div class="slide-dots" id="slideDots"></div>
       </div>
 
       <div class="profile-head">
         <div>
-          <div class="profile-org" id="cardCompany">Weekly아시아경제</div>
-          <div class="profile-role" id="cardRole">대표이사 / 발행인</div>
-          <div class="profile-name" id="cardName">오성령</div>
+          <div class="profile-org" id="cardCompany"></div>
+          <div class="profile-role" id="cardRole"></div>
+          <div class="profile-name" id="cardName"></div>
         </div>
         <div class="profile-actions">
           <button class="btn-primary" onclick="openShareModal()" data-i18n="sendCard">✈️ 명함 보내기</button>
@@ -1030,23 +487,23 @@
       </div>
 
       <div class="contact-list">
-        <a class="contact-row" id="phoneLink" href="tel:01030898859">
+        <a class="contact-row" id="phoneLink" href="#">
           <div class="contact-left">
             <div class="contact-ico">📞</div>
             <div>
               <div class="contact-label" data-i18n="phoneLabel">전화번호</div>
-              <div class="contact-val" id="cardPhone">010-3089-8859</div>
+              <div class="contact-val" id="cardPhone"></div>
             </div>
           </div>
           <span class="call-chip" data-i18n="callNow">전화 걸기</span>
         </a>
 
-        <a class="contact-row" id="emailLink" href="mailto:osr@weeklyasia.kr">
+        <a class="contact-row" id="emailLink" href="#">
           <div class="contact-left">
             <div class="contact-ico">✉️</div>
             <div>
               <div class="contact-label" data-i18n="emailLabel">이메일</div>
-              <div class="contact-val" id="cardEmail">osr@weeklyasia.kr</div>
+              <div class="contact-val" id="cardEmail"></div>
             </div>
           </div>
           <span style="color:var(--text-muted)">›</span>
@@ -1057,7 +514,7 @@
             <div class="contact-ico">📍</div>
             <div>
               <div class="contact-label" data-i18n="addrLabel">주소 (네이버 지도 연결)</div>
-              <div class="contact-val" id="cardAddress">서울시 구로구 구로디지털단지 에이스타워1차 409호</div>
+              <div class="contact-val" id="cardAddress"></div>
             </div>
           </div>
           <span style="color:var(--text-muted)">›</span>
@@ -1065,33 +522,33 @@
       </div>
     </section>
 
-    <!-- 3. 주요 알림 (기존 주요 약력 -> 주요 알림) -->
-    <section class="section-card">
+    <!-- 3. 주요 알림 (섹션 ON/OFF 가능) -->
+    <section class="section-card" id="sec-notice">
       <div class="section-head">
         <div class="section-title">
           <span class="section-badge">🔔</span>
           <span data-i18n="noticeTitle">주요 알림</span>
         </div>
-        <button class="mini-btn admin-only" style="display:none" onclick="openEditNotices()">편집</button>
+        <button class="mini-btn owner-only" style="display:none" onclick="openMyStudio('notice')" data-i18n="btnEdit">수정</button>
       </div>
       <ul class="notice-list" id="noticeList"></ul>
     </section>
 
-    <!-- 4. 네이버페이 연결하기 -->
-    <div class="npay-bar">
+    <!-- 4. 네이버페이 연결 -->
+    <div class="npay-bar" id="sec-npay">
       <div class="npay-left" onclick="openNaverPayAction('connect')">
         <span class="npay-logo">N pay</span>
         <span id="npayStatusText" data-i18n="npayConnect">연결하기</span>
       </div>
       <div class="npay-actions">
-        <button onclick="openNaverPayAction('송금')" data-i18n="npaySend">송금</button>
-        <button onclick="openNaverPayAction('내역')" data-i18n="npayHistory">내역</button>
-        <button onclick="openNaverPayAction('결제')" data-i18n="npayPay">결제</button>
+        <button onclick="openNaverPayAction('send')" data-i18n="npaySend">송금</button>
+        <button onclick="openNaverPayAction('history')" data-i18n="npayHistory">내역</button>
+        <button onclick="openNaverPayAction('pay')" data-i18n="npayPay">결제</button>
       </div>
     </div>
 
     <!-- 5. 주요 서비스 -->
-    <section class="section-card">
+    <section class="section-card" id="sec-service">
       <div class="section-head">
         <div class="section-title">
           <span class="section-badge">🎛️</span>
@@ -1100,288 +557,246 @@
         <span style="font-size:11.5px; color:var(--text-muted)" data-i18n="touchToUse">터치해서 바로 이용</span>
       </div>
       <div class="service-grid">
-        <button class="service-item" onclick="doAttendance()">
-          <div class="service-ico">📅</div>
-          <span class="service-label" data-i18n="srvCheckin">출석체크</span>
-        </button>
-        <button class="service-item" onclick="openCardBook()">
-          <div class="service-ico">📒</div>
-          <span class="service-label" data-i18n="srvCardbook">내 명함첩</span>
-        </button>
-        <button class="service-item" onclick="openCreateCard()">
-          <span class="admin-tag">관리자</span>
-          <div class="service-ico">✏️</div>
-          <span class="service-label" data-i18n="srvCreate">명함 만들기</span>
-        </button>
-        <button class="service-item" onclick="openGiftModal()">
-          <div class="service-ico">🎁</div>
-          <span class="service-label" data-i18n="srvGift">톡선물하기</span>
-        </button>
-        <button class="service-item" onclick="openAiModal()">
-          <div class="service-ico">🤖</div>
-          <span class="service-label" data-i18n="srvAi">AI 비서</span>
-        </button>
-        <button class="service-item" onclick="openVideoModal()">
-          <div class="service-ico">🎬</div>
-          <span class="service-label" data-i18n="srvVideo">홍보영상</span>
-        </button>
-        <button class="service-item" onclick="openAdModal()">
-          <div class="service-ico">📺</div>
-          <span class="service-label" data-i18n="srvAd">광고보기</span>
-        </button>
-        <button class="service-item" onclick="openOpenTalk()">
-          <div class="service-ico">💬</div>
-          <span class="service-label" data-i18n="srvTalk">오픈톡가기</span>
-        </button>
+        <button class="service-item" onclick="doAttendance()"><div class="service-ico">📅</div><span class="service-label" data-i18n="srvCheckin">출석체크</span></button>
+        <button class="service-item" onclick="openCardBook()"><div class="service-ico">📒</div><span class="service-label" data-i18n="srvCardbook">내 명함첩</span></button>
+        <button class="service-item" onclick="openAdminCreateTrigger()"><div class="service-ico">✏️</div><span class="service-label" data-i18n="srvCreate">명함 만들기</span></button>
+        <button class="service-item" onclick="openGiftModal()"><div class="service-ico">🎁</div><span class="service-label" data-i18n="srvGift">톡선물하기</span></button>
+        <button class="service-item" onclick="openModal('aiModal')"><div class="service-ico">🤖</div><span class="service-label" data-i18n="srvAi">AI 비서</span></button>
+        <button class="service-item" onclick="openVideoModal()"><div class="service-ico">🎬</div><span class="service-label" data-i18n="srvVideo">홍보영상</span></button>
+        <button class="service-item" onclick="openAdModal()"><div class="service-ico">📺</div><span class="service-label" data-i18n="srvAd">광고보기</span></button>
+        <button class="service-item" onclick="openOpenTalk()"><div class="service-ico">💬</div><span class="service-label" data-i18n="srvTalk">오픈톡가기</span></button>
       </div>
     </section>
 
-    <!-- 6. 주요 플랫폼 바로가기 (관리자에서 수정 가능) -->
-    <section class="section-card">
+    <!-- 6. 주요 플랫폼 바로가기 (추가/삭제 프리셋 지원) -->
+    <section class="section-card" id="sec-platform">
       <div class="section-head">
         <div class="section-title">
           <span class="section-badge">🌐</span>
           <span data-i18n="platformTitle">주요 플랫폼 바로가기</span>
         </div>
-        <button class="mini-btn admin-only" style="display:none" onclick="openEditPlatforms()">관리자 수정</button>
+        <button class="mini-btn owner-only" style="display:none" onclick="openMyStudio('platform')" data-i18n="btnManage">추가/삭제</button>
       </div>
       <div class="platform-grid" id="platformGrid"></div>
     </section>
 
-    <!-- 6-1. 꿀팁정보 / 꿀템정보 / 핫이슈 / 사는이야기 -->
-    <section class="section-card">
+    <!-- 6-1. 커뮤니티 & 정보 매거진 (본인 글만 표시 및 작성) -->
+    <section class="section-card" id="sec-magazine">
       <div class="section-head">
         <div class="section-title">
           <span class="section-badge">📰</span>
           <span data-i18n="magazineTitle">커뮤니티 & 정보 매거진</span>
         </div>
-        <button class="mini-btn admin-only" style="display:none" onclick="openAddPostModal()">+ 글 등록</button>
+        <button class="mini-btn owner-only" style="display:none" onclick="openAddPostModal()" data-i18n="btnWritePost">+ 글 등록</button>
       </div>
       <div class="board-grid" id="boardCategoryGrid"></div>
     </section>
 
-    <!-- 7. 다가오는 일정 (메인 3개 + 일정표 보기 달력 팝업) -->
-    <section class="section-card">
+    <!-- 7. 다가오는 일정 -->
+    <section class="section-card" id="sec-schedule">
       <div class="section-head">
         <div class="section-title">
           <span class="section-badge">📆</span>
           <span data-i18n="scheduleTitle">다가오는 일정</span>
         </div>
-        <button class="mini-btn" onclick="openCalendarModal()" data-i18n="viewCalendar">일정표 보기</button>
+        <div style="display:flex; gap:6px">
+          <button class="mini-btn owner-only" style="display:none" onclick="openMyStudio('schedule')" data-i18n="btnEdit">수정</button>
+          <button class="mini-btn" onclick="openCalendarModal()" data-i18n="viewCalendar">일정표 보기</button>
+        </div>
       </div>
       <div class="event-list" id="mainEventList"></div>
     </section>
 
-    <!-- 하단 배너 -->
-    <section class="promo-footer-banner">
-      <h3>종이 대신, 나도 이런 명함</h3>
-      <p>모바일로 바로 전달하고 광고·정보·일정까지 한 번에 홍보하는 나만의 스마트 전자명함을 만들어 보세요.</p>
-      <button class="promo-footer-btn" onclick="openCreateCard()">스마트 명함 제작 문의 / 만들기</button>
+    <!-- 하단 홍보 배너 -->
+    <section class="promo-footer-banner" id="sec-footerBanner">
+      <h3 data-i18n="bannerTitle">종이 대신, 나도 이런 명함</h3>
+      <p data-i18n="bannerDesc">모바일로 바로 전달하고 광고·정보·일정까지 한 번에 홍보하는 나만의 스마트 전자명함을 만들어 보세요.</p>
+      <button class="promo-footer-btn" onclick="openAdminCreateTrigger()" data-i18n="bannerBtn">스마트 명함 제작 / 문의하기</button>
     </section>
 
-    <!-- 8. 하단 개인정보보호, 로그인 기능 -->
+    <!-- 8. 하단 개인정보 & 로그인 -->
     <footer class="app-footer">
-      <div>종이명함은 만들 때 자연훼손! 종이명함은 나눌 때 환경오염!</div>
-      <strong>친환경 전자명함 플랫폼 / 터치명함 스튜디오</strong><br>
-      <button style="background:none;border:none;color:var(--text-sub);cursor:pointer;font-size:12px;margin-top:4px" onclick="document.getElementById('companyDetail').classList.toggle('open')">회사 정보 ▾</button>
-      <div class="company-detail" id="companyDetail">
-        상호: Weekly아시아경제 | 대표: 오성령<br>
-        주소: 서울시 구로구 구로디지털단지 에이스타워1차 409호<br>
-        문의: 010-3089-8859 / osr@weeklyasia.kr
-      </div>
+      <div data-i18n="footerEco">종이명함은 만들 때 자연훼손! 종이명함은 나눌 때 환경오염!</div>
+      <strong data-i18n="footerBrand">친환경 전자명함 플랫폼 / 터치명함 스튜디오</strong><br>
       <div class="footer-links">
-        <button onclick="openPrivacyModal()">개인정보 처리방침</button>
-        <button id="loginFooterBtn" onclick="openAuthModal('login')">로그인 / 관리자</button>
+        <button onclick="openPrivacyModal()" data-i18n="privacyPolicy">개인정보 처리방침</button>
+        <button id="loginFooterBtn" onclick="openAuthModal('login')" data-i18n="loginMenu">로그인 / 내 명함 관리</button>
       </div>
-      <div id="loggedUserStatus" style="margin-top:6px; font-weight:700; color:var(--primary-light)"></div>
     </footer>
   </main>
 
-  <!-- 9. 제일 하단 공유 + 메뉴 나열 -->
+  <!-- 9. 하단 고정 메뉴 -->
   <nav class="bottom-dock">
-    <button class="dock-item" onclick="window.scrollTo({top:0, behavior:'smooth'})">
-      <span class="ico">🪪</span>
-      <span data-i18n="dockHome">명함홈</span>
-    </button>
-    <button class="dock-item" onclick="openAiModal()">
-      <span class="ico">🤖</span>
-      <span data-i18n="dockAi">AI비서</span>
-    </button>
-    <button class="dock-share-center" onclick="openShareModal()">
-      <div class="dock-share-circle">🔗</div>
-      <span data-i18n="dockShare">공유</span>
-    </button>
-    <button class="dock-item" onclick="openCardBook()">
-      <span class="ico">📒</span>
-      <span data-i18n="dockBook">내 명함첩</span>
-    </button>
-    <button class="dock-item" onclick="openBoardModal('꿀팁정보')">
-      <span class="ico">📰</span>
-      <span data-i18n="dockBoard">정보마당</span>
-    </button>
+    <button class="dock-item" onclick="window.scrollTo({top:0, behavior:'smooth'})"><span class="ico">🪪</span><span data-i18n="dockHome">명함홈</span></button>
+    <button class="dock-item" onclick="openModal('aiModal')"><span class="ico">🤖</span><span data-i18n="dockAi">AI비서</span></button>
+    <button class="dock-share-center" onclick="openShareModal()"><div class="dock-share-circle">🔗</div><span data-i18n="dockShare">공유</span></button>
+    <button class="dock-item" onclick="openCardBook()"><span class="ico">📒</span><span data-i18n="dockBook">내 명함첩</span></button>
+    <button class="dock-item" onclick="openBoardModal('꿀팁정보')"><span class="ico">📰</span><span data-i18n="dockBoard">정보마당</span></button>
   </nav>
 
   <!-- ================= 모달 영역 ================= -->
 
-  <!-- 공유 모달 (이미지 4 스타일) -->
+  <!-- 배경톤 선택 모달 (6번) -->
+  <div class="modal-backdrop" id="toneModal">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div class="modal-title" data-i18n="toneTitle">🎨 배경 톤 선택</div>
+        <button class="close-x" onclick="closeModal('toneModal')">✕</button>
+      </div>
+      <div class="tone-grid" id="toneGrid"></div>
+    </div>
+  </div>
+
+  <!-- 언어 선택 모달 -->
+  <div class="modal-backdrop" id="langModal">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div class="modal-title" data-i18n="langTitle">언어 고르기</div>
+        <button class="close-x" onclick="closeModal('langModal')">✕</button>
+      </div>
+      <div class="lang-grid">
+        <button class="lang-option active" data-lang="ko" onclick="setLang('ko')"><span class="lang-badge" style="background:#14532d">한</span> 한국어</button>
+        <button class="lang-option" data-lang="en" onclick="setLang('en')"><span class="lang-badge" style="background:#2563eb">A</span> English</button>
+        <button class="lang-option" data-lang="ja" onclick="setLang('ja')"><span class="lang-badge" style="background:#db2777">あ</span> 日本語</button>
+        <button class="lang-option" data-lang="zh" onclick="setLang('zh')"><span class="lang-badge" style="background:#c2410c">中</span> 中文</button>
+        <button class="lang-option" data-lang="es" onclick="setLang('es')"><span class="lang-badge" style="background:#a16207">Ñ</span> Español</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 공유 모달 -->
   <div class="modal-backdrop" id="shareModal">
     <div class="modal-sheet">
       <div class="modal-head">
         <div>
-          <div class="modal-title" id="shareModalTitle">오성령 님 명함 보내기</div>
-          <div style="font-size:12.5px; color:var(--text-muted)">이 명함을 다른 분에게 전해 주세요.</div>
+          <div class="modal-title" id="shareModalTitle">명함 보내기</div>
+          <div style="font-size:12.5px; color:var(--text-muted)" data-i18n="shareSub">이 명함을 다른 분에게 전해 주세요.</div>
         </div>
         <button class="close-x" onclick="closeModal('shareModal')">✕</button>
       </div>
-
       <div class="kakao-preview-box">
-        <span class="kakao-preview-time" id="previewTime">오후 2:00</span>
         <div class="kakao-card">
           <div class="kakao-card-img">
-            <span style="font-size:10px; opacity:0.85" id="shareCardRole">대표이사/발행인</span>
-            <strong style="font-size:18px; margin:2px 0" id="shareCardName">오성령</strong>
-            <span style="font-size:11px; opacity:0.9" id="shareCardComp">Weekly아시아경제</span>
-            <span style="font-size:9.5px; margin-top:8px; opacity:0.8">모바일 명함이 도착했어요</span>
+            <span style="font-size:10px; opacity:0.85" id="shareCardRole"></span>
+            <strong style="font-size:18px; margin:2px 0" id="shareCardName"></strong>
+            <span style="font-size:11px; opacity:0.9" id="shareCardComp"></span>
           </div>
-          <div class="kakao-card-body">
-            <strong id="shareCardFull">오성령 · Weekly아시아경제</strong>
-            <div style="color:#6b7280; margin-top:2px" id="shareCardSub">대표이사/발행인</div>
+          <div style="padding:10px 12px; font-size:12px">
+            <strong id="shareCardFull"></strong>
+            <div style="color:#6b7280; margin-top:2px" id="shareCardSub"></div>
           </div>
         </div>
       </div>
-
       <div class="share-channels">
-        <button class="share-ch-btn" onclick="shareVia('kakao')">
-          <div class="share-ch-ico" style="background:#fee500; color:#3c1e1e">TALK</div>
-          <span>카카오톡</span>
-        </button>
-        <button class="share-ch-btn" onclick="shareVia('sms')">
-          <div class="share-ch-ico" style="background:#22c55e; color:#fff">💬</div>
-          <span>문자</span>
-        </button>
-        <button class="share-ch-btn" onclick="shareVia('copy')">
-          <div class="share-ch-ico" style="background:#334155; color:#fff">❐</div>
-          <span>링크 복사</span>
-        </button>
-        <button class="share-ch-btn" onclick="shareVia('native')">
-          <div class="share-ch-ico" style="background:var(--bg-pill); color:var(--text-main)">📤</div>
-          <span>더 보기</span>
-        </button>
+        <button class="share-ch-btn" onclick="shareVia('kakao')"><div class="share-ch-ico" style="background:#fee500; color:#3c1e1e">TALK</div><span data-i18n="shKakao">카카오톡</span></button>
+        <button class="share-ch-btn" onclick="shareVia('sms')"><div class="share-ch-ico" style="background:#22c55e; color:#fff">💬</div><span data-i18n="shSms">문자</span></button>
+        <button class="share-ch-btn" onclick="shareVia('copy')"><div class="share-ch-ico" style="background:#334155; color:#fff">❐</div><span data-i18n="shCopy">링크 복사</span></button>
+        <button class="share-ch-btn" onclick="shareVia('native')"><div class="share-ch-ico" style="background:var(--bg-pill); color:var(--text-main)">📤</div><span data-i18n="shMore">더 보기</span></button>
       </div>
-
       <div class="qr-box">
         <div id="qrcode"></div>
         <div>
-          <strong style="font-size:14px">만나서 바로 전할 때</strong>
-          <p style="font-size:12px; color:var(--text-muted); margin-top:4px; line-height:1.45">
-            상대방 휴대전화 카메라로 비추면 명함이 바로 열립니다.
-          </p>
+          <strong style="font-size:14px" data-i18n="qrTitle">만나서 바로 전할 때</strong>
+          <p style="font-size:12px; color:var(--text-muted); margin-top:4px; line-height:1.45" data-i18n="qrDesc">상대방 휴대전화 카메라로 비추면 명함이 바로 열립니다.</p>
         </div>
       </div>
-      <button class="btn-outline" style="width:100%; padding:12px" onclick="closeModal('shareModal')">닫기</button>
     </div>
   </div>
 
-  <!-- 언어 선택 모달 (이미지 5 스타일) -->
-  <div class="modal-backdrop" id="langModal">
-    <div class="modal-sheet">
-      <div class="modal-head">
-        <div class="modal-title">언어 고르기</div>
-        <button class="close-x" onclick="closeModal('langModal')">✕</button>
-      </div>
-      <div class="lang-grid">
-        <button class="lang-option active" data-lang="ko" onclick="setLang('ko')">
-          <span class="lang-badge" style="background:#14532d">한</span> 한국어
-        </button>
-        <button class="lang-option" data-lang="en" onclick="setLang('en')">
-          <span class="lang-badge" style="background:#2563eb">A</span> English
-        </button>
-        <button class="lang-option" data-lang="ja" onclick="setLang('ja')">
-          <span class="lang-badge" style="background:#db2777">あ</span> 日本語
-        </button>
-        <button class="lang-option" data-lang="zh" onclick="setLang('zh')">
-          <span class="lang-badge" style="background:#c2410c">中</span> 中文
-        </button>
-        <button class="lang-option" data-lang="es" onclick="setLang('es')">
-          <span class="lang-badge" style="background:#a16207">Ñ</span> Español
-        </button>
-      </div>
-      <p style="font-size:12px; color:var(--text-muted)">
-        안내 메뉴와 버튼이 선택한 언어로 즉시 바뀝니다. (사용자가 직접 작성한 본문은 원문 유지)
-      </p>
-    </div>
-  </div>
-
-  <!-- 간편 가입 / 로그인 모달 (이미지 6 스타일) -->
+  <!-- 간편 가입 / 로그인 모달 -->
   <div class="modal-backdrop" id="authModal">
     <div class="modal-sheet">
       <div class="modal-head">
-        <div class="modal-title" id="authModalTitle">간단 가입</div>
+        <div class="modal-title" id="authModalTitle">로그인 / 가입</div>
         <button class="close-x" onclick="closeModal('authModal')">✕</button>
       </div>
       <div class="tab-row" style="background:var(--bg-soft); padding:4px; border-radius:14px">
-        <button class="tab-chip active" id="tabSignupBtn" style="flex:1; text-align:center" onclick="switchAuthTab('signup')">가입</button>
-        <button class="tab-chip" id="tabLoginBtn" style="flex:1; text-align:center" onclick="switchAuthTab('login')">로그인</button>
+        <button class="tab-chip active" id="tabLoginBtn" style="flex:1; text-align:center" onclick="switchAuthTab('login')">로그인</button>
+        <button class="tab-chip" id="tabSignupBtn" style="flex:1; text-align:center" onclick="switchAuthTab('signup')">회원 가입</button>
       </div>
 
-      <div id="signupPane">
-        <p style="font-size:13px; color:var(--text-sub); margin-bottom:12px">세 가지만 넣으면 내 명함과 네이버페이 연동이 시작돼요.</p>
+      <div id="loginPane">
         <div class="form-group">
-          <label class="form-label">휴대전화 번호</label>
-          <input class="form-input" id="regPhone" placeholder="010 0000 0000" />
-        </div>
-        <div class="form-group">
-          <label class="form-label">이름</label>
-          <input class="form-input" id="regName" placeholder="명함에 들어갈 이름" />
+          <label class="form-label">아이디 또는 휴대전화 번호</label>
+          <input class="form-input" id="loginId" placeholder="고객 ID / 010-0000-0000 / 관리자ID" />
         </div>
         <div class="form-group">
           <label class="form-label">비밀번호</label>
-          <input class="form-input" id="regPw" type="password" placeholder="8자 이상" />
-        </div>
-        <label style="display:flex; align-items:flex-start; gap:8px; font-size:13px; margin:10px 0; cursor:pointer">
-          <input type="checkbox" id="regAgree" style="margin-top:3px; width:16px; height:16px" />
-          <span><strong>개인정보 수집에 동의해요 (필수)</strong><br>
-          <span style="font-size:11.5px; color:var(--text-muted)">전화번호와 이름은 로그인과 명함·페이 연동에 쓰며, 탈퇴 시 즉시 삭제합니다.</span></span>
-        </label>
-        <button class="full-btn" onclick="submitSignup()">가입하기</button>
-      </div>
-
-      <div id="loginPane" style="display:none">
-        <div class="form-group">
-          <label class="form-label">휴대전화 번호 또는 관리자 아이디(admin)</label>
-          <input class="form-input" id="loginId" placeholder="010 0000 0000 또는 admin" />
-        </div>
-        <div class="form-group">
-          <label class="form-label">비밀번호 (관리자 기본: admin1234)</label>
           <input class="form-input" id="loginPw" type="password" placeholder="비밀번호 입력" />
         </div>
-        <button class="full-btn" onclick="submitLogin()">로그인하기</button>
-        <button class="btn-outline" id="logoutBtn" style="width:100%; margin-top:8px; display:none" onclick="doLogout()">로그아웃</button>
+        <button class="full-btn" onclick="submitLogin()">로그인</button>
+      </div>
+
+      <div id="signupPane" style="display:none">
+        <div class="form-group"><label class="form-label">휴대전화 번호</label><input class="form-input" id="regPhone" placeholder="010-0000-0000" /></div>
+        <div class="form-group"><label class="form-label">이름</label><input class="form-input" id="regName" placeholder="명함에 들어갈 이름" /></div>
+        <div class="form-group"><label class="form-label">비밀번호</label><input class="form-input" id="regPw" type="password" placeholder="4자 이상" /></div>
+        <label style="display:flex; align-items:flex-start; gap:8px; font-size:12.5px; margin:10px 0; cursor:pointer">
+          <input type="checkbox" id="regAgree" style="margin-top:3px" />
+          <span><strong>개인정보 수집 동의 (필수)</strong><br><span style="color:var(--text-muted)">탈퇴 시 회원 정보는 즉시 삭제됩니다.</span></span>
+        </label>
+        <button class="full-btn" onclick="submitSignup()">가입하기</button>
       </div>
     </div>
   </div>
 
-  <!-- 일정표 달력 모달 (이미지 2, 3 스타일) -->
+  <!-- 본인 명함 전용 스튜디오 모달 (로그인한 본인 영역만 편집!) -->
+  <div class="modal-backdrop" id="myStudioModal">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div class="modal-title" id="studioTitle">⚙️ 내 명함 관리</div>
+        <button class="close-x" onclick="closeModal('myStudioModal')">✕</button>
+      </div>
+      <div class="tab-row" id="studioTabs">
+        <button class="tab-chip active" onclick="renderStudioTab('profile', this)">기본정보</button>
+        <button class="tab-chip" onclick="renderStudioTab('banner', this)">배너/영상</button>
+        <button class="tab-chip" onclick="renderStudioTab('platform', this)">플랫폼</button>
+        <button class="tab-chip" onclick="renderStudioTab('sections', this)">분류숨김</button>
+        <button class="tab-chip" onclick="renderStudioTab('schedule', this)">일정</button>
+        <button class="tab-chip" onclick="renderStudioTab('security', this)">비번/백업</button>
+      </div>
+      <div id="studioBody"></div>
+    </div>
+  </div>
+
+  <!-- 관리자 총괄 센터 모달 (관리자만 접근 가능) -->
+  <div class="modal-backdrop" id="adminCenterModal">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div class="modal-title">👑 관리자 총괄 센터</div>
+        <button class="close-x" onclick="closeModal('adminCenterModal')">✕</button>
+      </div>
+      <div class="tab-row" id="adminTabs">
+        <button class="tab-chip active" onclick="renderAdminTab('create', this)">명함 만들기</button>
+        <button class="tab-chip" onclick="renderAdminTab('cards', this)">고객명함 관리</button>
+        <button class="tab-chip" onclick="renderAdminTab('members', this)">가입회원 목록</button>
+        <button class="tab-chip" onclick="renderAdminTab('security', this)">관리자 비번</button>
+      </div>
+      <div id="adminBody"></div>
+    </div>
+  </div>
+
+  <!-- 달력 모달 -->
   <div class="modal-backdrop" id="calendarModal">
     <div class="modal-sheet">
       <div class="modal-head">
-        <div class="modal-title" id="calOwnerTitle">오성령 님 일정표</div>
+        <div class="modal-title" id="calOwnerTitle">일정표</div>
         <button class="close-x" onclick="closeModal('calendarModal')">✕</button>
       </div>
       <div class="cal-header">
         <div class="cal-nav">
           <button onclick="changeMonth(-1)">‹</button>
-          <span id="calMonthLabel">2026년 12월</span>
+          <span id="calMonthLabel"></span>
           <button onclick="changeMonth(1)">›</button>
         </div>
-        <button class="cal-today-btn" onclick="goCalToday()">오늘</button>
+        <button class="cal-today-btn" onclick="goCalToday()" data-i18n="calToday">오늘</button>
       </div>
       <div class="cal-grid" id="calGrid"></div>
       <div class="cal-detail-box" id="calDetailBox"></div>
     </div>
   </div>
 
-  <!-- 매거진 게시판 모달 (6-1 요구사항: 10개 단위 페이지네이션, 요약, 임베드, 원문링크, 좋아요/공유/댓글) -->
+  <!-- 매거진 게시판 모달 -->
   <div class="modal-backdrop" id="boardModal">
     <div class="modal-sheet">
       <div class="modal-head">
@@ -1389,19 +804,19 @@
         <button class="close-x" onclick="closeModal('boardModal')">✕</button>
       </div>
       <div class="tab-row" id="boardCatTabs"></div>
-      <div id="boardAdminBar" style="margin-bottom:10px; display:none">
-        <button class="btn-primary" style="width:100%" onclick="openAddPostModal()">+ 현재 카테고리에 새 글 등록 (관리자)</button>
+      <div id="boardOwnerBar" style="margin-bottom:10px; display:none">
+        <button class="btn-primary" style="width:100%" onclick="openAddPostModal()">+ 내 명함에 새 글 등록</button>
       </div>
       <div id="boardPostList"></div>
       <div class="pagination" id="boardPagination"></div>
     </div>
   </div>
 
-  <!-- 관리자 글 등록 모달 -->
+  <!-- 글 등록 모달 -->
   <div class="modal-backdrop" id="addPostModal">
     <div class="modal-sheet">
       <div class="modal-head">
-        <div class="modal-title">매거진 글 등록 (관리자)</div>
+        <div class="modal-title">새 글 등록</div>
         <button class="close-x" onclick="closeModal('addPostModal')">✕</button>
       </div>
       <div class="form-group">
@@ -1413,22 +828,10 @@
           <option value="사는이야기">사는이야기</option>
         </select>
       </div>
-      <div class="form-group">
-        <label class="form-label">제목</label>
-        <input class="form-input" id="newPostTitle" placeholder="글 제목을 입력하세요" />
-      </div>
-      <div class="form-group">
-        <label class="form-label">요약 내용 (제목 클릭 시 표시)</label>
-        <textarea class="form-textarea" id="newPostSummary" placeholder="핵심 요약글을 입력하세요"></textarea>
-      </div>
-      <div class="form-group">
-        <label class="form-label">원문 URL (블로그, 뉴스, 유튜브 링크)</label>
-        <input class="form-input" id="newPostUrl" placeholder="https://blog.naver.com/... 또는 https://youtu.be/..." />
-      </div>
-      <div class="form-group">
-        <label class="form-label">임베드 이미지 또는 유튜브 주소 (선택)</label>
-        <input class="form-input" id="newPostEmbed" placeholder="유튜브 링크 또는 카드뉴스 이미지 URL" />
-      </div>
+      <div class="form-group"><label class="form-label">제목</label><input class="form-input" id="newPostTitle" /></div>
+      <div class="form-group"><label class="form-label">요약 내용</label><textarea class="form-textarea" id="newPostSummary"></textarea></div>
+      <div class="form-group"><label class="form-label">원문 URL</label><input class="form-input" id="newPostUrl" placeholder="https://..." /></div>
+      <div class="form-group"><label class="form-label">이미지 또는 유튜브 주소 (임베드용)</label><input class="form-input" id="newPostEmbed" placeholder="https://..." /></div>
       <button class="full-btn" onclick="saveNewPost()">등록하기</button>
     </div>
   </div>
@@ -1437,102 +840,51 @@
   <div class="modal-backdrop" id="aiModal">
     <div class="modal-sheet">
       <div class="modal-head">
-        <div class="modal-title">🤖 스마트 명함 AI 비서</div>
+        <div class="modal-title" data-i18n="aiModalTitle">🤖 스마트 명함 AI 비서</div>
         <button class="close-x" onclick="closeModal('aiModal')">✕</button>
       </div>
-      <div style="background:var(--primary-soft); color:var(--primary); padding:13px; border-radius:14px; font-size:13.5px; font-weight:700; line-height:1.5">
+      <div style="background:var(--primary-soft); color:var(--primary); padding:13px; border-radius:14px; font-size:13.5px; font-weight:700; line-height:1.5" data-i18n="aiGreeting">
         "안녕하세요! 명함 비서예요. 전화·문자·일정·LTE를 말로 시켜 보세요."
       </div>
-
       <div class="ai-grid">
         <a class="ai-btn" href="https://gemini.google.com" target="_blank">✨ 제미나이</a>
         <a class="ai-btn" href="https://chatgpt.com" target="_blank">💬 챗지피티</a>
         <a class="ai-btn" href="https://claude.ai" target="_blank">🧠 클로드</a>
-        <a class="ai-btn" href="https://peekle.ai" target="_blank" onclick="showToast('피클 AI로 이동합니다')">🥒 피클</a>
-        <a class="ai-btn" href="https://www.muse.ai" target="_blank" onclick="showToast('뮤즈 AI로 이동합니다')">🎵 뮤즈</a>
+        <a class="ai-btn" href="https://peekle.ai" target="_blank">🥒 피클</a>
+        <a class="ai-btn" href="https://www.muse.ai" target="_blank">🎵 뮤즈</a>
         <button class="ai-btn" onclick="startVoiceCommand()">🎙️ 음성 명령</button>
       </div>
-
-      <div class="form-group">
-        <label class="form-label">비서에게 바로 시키기 (예: "전화", "문자", "일정", "포인트")</label>
-        <div style="display:flex; gap:6px">
-          <input class="form-input" id="aiCmdInput" placeholder="명령을 입력하거나 말해보세요" />
-          <button class="btn-primary" style="white-space:nowrap" onclick="runAiCommand()">실행</button>
-        </div>
+      <div style="display:flex; gap:6px; margin-bottom:8px">
+        <input class="form-input" id="aiCmdInput" placeholder="예: 전화, 문자, 일정, 포인트" />
+        <button class="btn-primary" style="white-space:nowrap" onclick="runAiCommand()">실행</button>
       </div>
-      <div id="aiReplyBox" style="font-size:13px; color:var(--text-sub); min-height:24px"></div>
+      <div id="aiReplyBox" style="font-size:13px; color:var(--text-sub)"></div>
     </div>
   </div>
 
-  <!-- 광고보기 & 네이버페이 지급 모달 -->
+  <!-- 광고 보기 모달 -->
   <div class="modal-backdrop" id="adModal">
     <div class="modal-sheet">
       <div class="modal-head">
-        <div class="modal-title">📺 광고 보고 포인트 받기</div>
+        <div class="modal-title" data-i18n="adModalTitle">📺 광고 보고 포인트 받기</div>
         <button class="close-x" onclick="closeModal('adModal')">✕</button>
       </div>
       <div style="background:var(--bg-soft); border:1px solid var(--border); padding:14px; border-radius:14px; margin-bottom:14px; display:flex; justify-content:space-between; align-items:center">
         <div>
-          <div style="font-size:12px; color:var(--text-muted)">내 적립 포인트</div>
-          <div style="font-size:22px; font-weight:800; color:var(--primary-light)" id="adModalPoints">1,250 P</div>
+          <div style="font-size:12px; color:var(--text-muted)">적립 포인트</div>
+          <div style="font-size:22px; font-weight:800; color:var(--primary-light)" id="adModalPoints"></div>
         </div>
         <button class="btn-primary" style="background:var(--naver)" onclick="requestNpayPayout()">네이버페이 지급받기</button>
       </div>
-      <p style="font-size:12px; color:var(--text-muted); margin-bottom:12px">
-        ※ 내 블로그·영상 광고를 시청하면 수익금 공유 포인트(+300P)가 적립되며, 5,000P 이상부터 네이버페이로 지급 신청할 수 있습니다.
-      </p>
       <div id="adList"></div>
     </div>
   </div>
 
-  <!-- 명함 만들기 (관리자 전용) 모달 -->
-  <div class="modal-backdrop" id="createCardModal">
-    <div class="modal-sheet">
-      <div class="modal-head">
-        <div class="modal-title">✏️ 명함 만들기 (관리자 전용)</div>
-        <button class="close-x" onclick="closeModal('createCardModal')">✕</button>
-      </div>
-      <div id="createCardLockMsg" style="display:none; background:#fef2f2; color:#b91c1c; padding:12px; border-radius:12px; font-size:13px; margin-bottom:12px">
-        🔒 다른 사람 명함 제작은 <strong>관리자 로그인</strong> 후 이용할 수 있습니다.
-        <button class="btn-primary" style="width:100%; margin-top:8px" onclick="closeModal('createCardModal'); openAuthModal('login')">관리자 로그인 하기</button>
-      </div>
-      <div id="createCardFormWrap">
-        <div class="form-group">
-          <label class="form-label">이름</label>
-          <input class="form-input" id="mkName" placeholder="예: 홍길동" />
-        </div>
-        <div class="form-group">
-          <label class="form-label">전화번호</label>
-          <input class="form-input" id="mkPhone" placeholder="010-1234-5678" />
-        </div>
-        <div class="form-group">
-          <label class="form-label">소속 / 직책</label>
-          <input class="form-input" id="mkRole" placeholder="예: OO기업 / 대표이사" />
-        </div>
-        <div class="form-group">
-          <label class="form-label">이메일</label>
-          <input class="form-input" id="mkEmail" placeholder="name@company.com" />
-        </div>
-        <div class="form-group">
-          <label class="form-label">포함할 플랫폼 선택</label>
-          <div style="display:flex; gap:10px; flex-wrap:wrap; font-size:13px">
-            <label><input type="checkbox" class="mk-plat" value="홈페이지" checked /> 홈페이지</label>
-            <label><input type="checkbox" class="mk-plat" value="네이버 블로그" checked /> 네이버 블로그</label>
-            <label><input type="checkbox" class="mk-plat" value="유튜브" /> 유튜브</label>
-            <label><input type="checkbox" class="mk-plat" value="인스타그램" /> 인스타그램</label>
-          </div>
-        </div>
-        <button class="full-btn" onclick="generateCustomCardUrl()">고유 전자명함 링크 생성</button>
-        <div id="generatedUrlBox" style="display:none; margin-top:12px; background:var(--bg-soft); padding:12px; border-radius:12px; font-size:12px; word-break:break-all"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- 내 명함첩 / 범용 모달 -->
+  <!-- 범용 모달 -->
   <div class="modal-backdrop" id="genericModal">
     <div class="modal-sheet">
       <div class="modal-head">
-        <div class="modal-title" id="genericModalTitle">알림</div>
+        <div class="modal-title" id="genericModalTitle"></div>
         <button class="close-x" onclick="closeModal('genericModal')">✕</button>
       </div>
       <div id="genericModalBody"></div>
@@ -1541,13 +893,74 @@
 
   <script>
     /* =====================================================================
-       1. 기본 설정 및 데이터 (GitHub에 올릴 때 여기를 수정하면 기본값이 됩니다)
+       1. 보안 차단 (우클릭 / F12 / Ctrl+U / Ctrl+Shift+I / Ctrl+S 방지)
        ===================================================================== */
-    const ADMIN_ID = 'admin';
-    const ADMIN_PW = 'admin1234'; // 깃허브 업로드 전 원하는 비밀번호로 변경하세요
+    document.addEventListener('contextmenu', e => {
+      if (!['INPUT', 'TEXTAREA'].includes(e.target.tagName)) {
+        e.preventDefault();
+        showToast('🔒 보안상 우클릭이 제한되어 있습니다.');
+      }
+    });
+    document.addEventListener('keydown', e => {
+      const k = e.key.toLowerCase();
+      if (
+        e.key === 'F12' ||
+        (e.ctrlKey && (k === 'u' || k === 's')) ||
+        (e.ctrlKey && e.shiftKey && (k === 'i' || k === 'j' || k === 'c'))
+      ) {
+        e.preventDefault();
+        showToast('🔒 소스 보기 및 개발자 도구 단축키가 제한되었습니다.');
+      }
+    });
 
-    const DEFAULT_STATE = {
-      card: {
+    /* 비밀번호 해시 함수 (소스코드에 평문 비밀번호가 노출되지 않도록 SHA-256 사용) */
+    async function hashPw(str) {
+      if (window.crypto && window.crypto.subtle) {
+        const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+      }
+      // file:// 환경용 간단 폴백 해시
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h += (h << 1) + (h << 4) + (h << 7) + (h << 8) + (h << 24);
+      }
+      return 'fb_' + (h >>> 0).toString(16);
+    }
+
+    // 초기 관리자 비밀번호('admin1234')의 SHA-256 해시값 (평문 비노출)
+    const DEFAULT_ADMIN_HASH = 'ac9689e2272427085e35b9d3e3e8bed88cb3434828b43b86fc0596cad4c6e270';
+
+    /* =====================================================================
+       2. 플랫폼 프리셋 & 기본 카드 템플릿
+       ===================================================================== */
+    const PLATFORM_PRESETS = [
+      { name: '홈페이지', icon: '🏠', url: 'https://www.naver.com' },
+      { name: '블로그', icon: '📝', url: 'https://blog.naver.com' },
+      { name: '카페', icon: '☕', url: 'https://cafe.naver.com' },
+      { name: '인스타그램', icon: '📸', url: 'https://www.instagram.com' },
+      { name: '스레드', icon: '🧵', url: 'https://www.threads.net' },
+      { name: '틱톡', icon: '🎵', url: 'https://www.tiktok.com' },
+      { name: '페이스북', icon: '📘', url: 'https://www.facebook.com' },
+      { name: '밴드', icon: '🟢', url: 'https://band.us' },
+      { name: '유튜브', icon: '▶️', url: 'https://www.youtube.com' },
+      { name: '오픈채팅', icon: '💬', url: 'https://open.kakao.com' }
+    ];
+
+    const TONES = [
+      { id: 'light', name: '깔끔한 라이트', color: '#f3f6f9' },
+      { id: 'dark', name: '어두운 다크', color: '#0b1120' },
+      { id: 'emerald', name: '에메랄드 그린', color: '#059669' },
+      { id: 'navy', name: '로얄 네이비', color: '#1e3a8a' },
+      { id: 'gold', name: '클래식 골드', color: '#b45309' },
+      { id: 'purple', name: '모던 퍼플', color: '#7e22ce' }
+    ];
+
+    function makeDefaultCard(id = 'owner', overrides = {}) {
+      return {
+        id,
+        pwHash: '', // 고객 전용 비밀번호 해시
+        tone: 'light',
         name: '오성령',
         company: 'Weekly아시아경제',
         role: '대표이사 / 발행인',
@@ -1556,1018 +969,1075 @@
         email: 'osr@weeklyasia.kr',
         address: '서울시 구로구 구로디지털단지 에이스타워1차 409호',
         openTalkUrl: 'https://open.kakao.com',
-        promoVideoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ'
-      },
-      slides: [
-        {
-          img: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=900&q=80',
-          caption: 'Weekly아시아경제 발행인 오성령입니다.'
+        promoVideoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
+        slides: [
+          { type: 'image', url: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=900&q=80', caption: '스마트 터치명함에 오신 것을 환영합니다.' },
+          { type: 'image', url: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=900&q=80', caption: '종이 명함 대신 친환경 디지털 명함 🌿' }
+        ],
+        notices: [
+          '[알림] 친환경 디지털 전자명함 시연 안내',
+          '[알림] 블로그·SNS 통합 홍보 문의 상시 접수'
+        ],
+        platforms: [
+          { name: '홈페이지', icon: '🏠', url: 'https://www.naver.com' },
+          { name: '블로그', icon: '📝', url: 'https://blog.naver.com' },
+          { name: '카페', icon: '☕', url: 'https://cafe.naver.com' },
+          { name: '인스타그램', icon: '📸', url: 'https://www.instagram.com' }
+        ],
+        sections: {
+          notice: true, npay: true, service: true, platform: true, magazine: true, schedule: true, footerBanner: true
         },
-        {
-          img: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=900&q=80',
-          caption: '종이 명함 대신 친환경 디지털 명함으로 지구를 지켜요 🌿'
-        },
-        {
-          img: 'https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=900&q=80',
-          caption: '비즈니스 파트너와 1초 만에 연결되는 스마트 터치명함'
-        }
-      ],
-      notices: [
-        '[알림] 친환경 디지털 전자명함 무료 시연회 안내 (매주 목요일)',
-        '[알림] Weekly아시아경제 신년 특집 경제 분석 리포트 발행',
-        '[알림] 안전관리실천국민운동본부 생활안전 캠페인 참여 모집',
-        '[공지] 블로그·유튜브 제휴 홍보 및 광고 문의 상시 접수'
-      ],
-      platforms: [
-        { name: '공식 홈페이지', icon: '🏠', url: 'https://www.naver.com' },
-        { name: '네이버 블로그', icon: '📝', url: 'https://blog.naver.com' },
-        { name: '유튜브 채널', icon: '▶️', url: 'https://www.youtube.com' },
-        { name: '오픈채팅방', icon: '💬', url: 'https://open.kakao.com' }
-      ],
-      events: [
-        { date: '2026-12-31', time: '14:00', place: '온라인', title: '디지털 명함 만들기 교실', sample: true },
-        { date: '2027-01-07', time: '19:00', place: '장소는 정해지면 알려드려요', title: "영화 '피렌체' 함께 보기", sample: true },
-        { date: '2027-01-21', time: '11:00', place: '구로디지털단지 에이스타워', title: '홍보대사 만남의 날', sample: true }
-      ],
-      posts: [
-        {
-          id: 101, category: '꿀팁정보', date: '2026-12-20',
-          title: '스마트폰으로 1초 만에 종이명함 대신 내 명함 보내는 법',
-          summary: '카카오톡, 문자, QR코드를 활용해 상대방 휴대폰 연락처에 바로 저장시키는 터치명함 200% 활용 팁입니다.',
-          url: 'https://blog.naver.com',
-          embed: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80',
-          likes: 42, comments: ['정말 유용한 정보네요!']
-        },
-        {
-          id: 102, category: '꿀팁정보', date: '2026-12-18',
-          title: '연말정산 & 중소기업 세금 절약 핵심 체크리스트 5가지',
-          summary: '개인사업자와 직장인이 놓치기 쉬운 공제 항목을 3분 만에 정리해 드립니다.',
-          url: 'https://blog.naver.com',
-          embed: '',
-          likes: 29, comments: []
-        },
-        {
-          id: 103, category: '꿀템정보', date: '2026-12-19',
-          title: '사무실·차량 필수템! 초고속 무선충전 거치대 실사용 후기',
-          summary: '복잡한 선 없이 거치만 해도 15W 고속충전되는 가성비 추천 아이템을 소개합니다.',
-          url: 'https://shopping.naver.com',
-          embed: 'https://images.unsplash.com/photo-1586953208448-b95a79798f07?auto=format&fit=crop&w=800&q=80',
-          likes: 53, comments: []
-        },
-        {
-          id: 104, category: '핫이슈', date: '2026-12-21',
-          title: '2027년 경제 전망과 소상공인 AI 활용 트렌드 요약',
-          summary: 'AI 비서와 디지털 명함을 활용해 마케팅 비용을 80% 줄인 실제 사례를 살펴봅니다.',
-          url: 'https://www.youtube.com',
-          embed: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
-          likes: 64, comments: []
-        },
-        {
-          id: 105, category: '사는이야기', date: '2026-12-15',
-          title: '구로디지털단지에서 만난 따뜻한 겨울 커피 한 잔의 여유',
-          summary: '바쁜 하루 속에서도 서로 안부를 묻고 명함을 나누는 소중한 만남의 기록입니다.',
-          url: 'https://blog.naver.com',
-          embed: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80',
-          likes: 37, comments: []
-        }
-      ],
-      ads: [
-        { id: 1, title: '[블로그] 친환경 전자명함 도입 기업 인터뷰 보기', reward: 300, url: 'https://blog.naver.com' },
-        { id: 2, title: '[영상] AI 시대 1인 미디어 수익화 전략', reward: 500, url: 'https://www.youtube.com' },
-        { id: 3, title: '[꿀템] 기업 판촉물 친환경 에코세트 안내', reward: 300, url: 'https://shopping.naver.com' }
-      ],
-      likeCount: 148,
-      liked: false,
-      shareCount: 36,
-      points: 1250,
-      lastCheckin: '',
-      cardBook: [
-        { name: '김민수 대표', phone: '010-2233-4455', company: '그린테크' },
-        { name: '이서연 팀장', phone: '010-8877-6655', company: '에코미디어' }
-      ],
-      user: null, // { name, phone, isAdmin }
-      npayConnected: false
-    };
-
-    const STORAGE_KEY = 'touch_bizcard_v1';
-    let state = loadState();
-    let slideIndex = 0;
-    let currentLang = 'ko';
-    let calYear = 2026, calMonth = 11; // 11 = 12월
-    let selectedCalDate = '2026-12-31';
-    let currentBoardCat = '꿀팁정보';
-    let currentBoardPage = 1;
-
-    function loadState() {
-      try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        const base = saved ? { ...structuredClone(DEFAULT_STATE), ...JSON.parse(saved) } : structuredClone(DEFAULT_STATE);
-        // URL 파라미터로 전달된 명함(?c=base64)이 있으면 즉시 적용 (관리자 명함 만들기 결과용)
-        const params = new URLSearchParams(location.search);
-        const customParam = params.get('c');
-        if (customParam) {
-          const decoded = JSON.parse(decodeURIComponent(escape(atob(customParam))));
-          base.card = { ...base.card, ...decoded.card };
-          if (decoded.platforms) base.platforms = decoded.platforms;
-        }
-        return base;
-      } catch (e) {
-        return structuredClone(DEFAULT_STATE);
-      }
+        events: [
+          { date: '2026-12-31', time: '14:00', place: '온라인', title: '디지털 명함 만들기 교실' },
+          { date: '2027-01-07', time: '19:00', place: '서울 구로구', title: '신년 네트워킹 모임' },
+          { date: '2027-01-21', time: '11:00', place: '에이스타워', title: '파트너 미팅' }
+        ],
+        posts: [
+          {
+            id: 1, category: '꿀팁정보', date: '2026-12-20',
+            title: '스마트폰 터치명함 1초 전달 노하우',
+            summary: 'QR코드와 링크 복사로 누구에게나 내 명함을 즉시 전달할 수 있습니다.',
+            url: 'https://blog.naver.com',
+            embed: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80',
+            likes: 42, comments: []
+          },
+          {
+            id: 2, category: '꿀템정보', date: '2026-12-19',
+            title: '비즈니스 필수템 무선충전 거치대 추천',
+            summary: '사무실과 차량에서 편리하게 사용하는 추천 아이템입니다.',
+            url: 'https://shopping.naver.com',
+            embed: '',
+            likes: 31, comments: []
+          },
+          {
+            id: 3, category: '핫이슈', date: '2026-12-21',
+            title: 'AI 시대 개인 브랜딩 영상 트렌드',
+            summary: '짧은 소개 영상과 전자명함을 결합한 최신 홍보 전략입니다.',
+            url: 'https://www.youtube.com',
+            embed: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+            likes: 58, comments: []
+          },
+          {
+            id: 4, category: '사는이야기', date: '2026-12-15',
+            title: '따뜻한 연말 안부 인사를 나눕니다',
+            summary: '올 한 해 함께해 주신 모든 분들께 감사드립니다.',
+            url: 'https://blog.naver.com',
+            embed: '',
+            likes: 27, comments: []
+          }
+        ],
+        likeCount: 148,
+        liked: false,
+        shareCount: 36,
+        ...overrides
+      };
     }
 
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    const DB_KEY = 'touch_platform_db_v2';
+    let db = loadDB();
+    let activeCardId = getActiveCardIdFromUrl();
+    let slideIndex = 0;
+    let currentLang = 'ko';
+    let calYear = 2026, calMonth = 11, selectedCalDate = '2026-12-31';
+    let currentBoardCat = '꿀팁정보', currentBoardPage = 1;
+
+    function loadDB() {
+      try {
+        const raw = localStorage.getItem(DB_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return {
+        adminHash: DEFAULT_ADMIN_HASH,
+        cards: { owner: makeDefaultCard('owner') },
+        members: [], // { phone, name, pwHash, joinedAt }
+        ads: [
+          { id: 1, title: '[블로그] 친환경 전자명함 활용 사례 보기', reward: 300, url: 'https://blog.naver.com' },
+          { id: 2, title: '[영상] 스마트 비즈니스 홍보 전략', reward: 500, url: 'https://www.youtube.com' }
+        ],
+        points: 1250,
+        lastCheckin: '',
+        cardBook: [{ name: '김민수 대표', phone: '010-2233-4455', company: '그린테크' }],
+        session: null // { role: 'admin' | 'customer' | 'member', cardId?, name, phone }
+      };
+    }
+    function saveDB() { localStorage.setItem(DB_KEY, JSON.stringify(db)); }
+
+    function getActiveCardIdFromUrl() {
+      const id = new URLSearchParams(location.search).get('id');
+      return id || 'owner';
+    }
+
+    function getCard() {
+      if (!db.cards[activeCardId]) {
+        // 깃허브에 cards/아이디.json 이 올라와 있으면 불러오기 시도
+        tryFetchRemoteCard(activeCardId);
+        return db.cards.owner;
+      }
+      return db.cards[activeCardId];
+    }
+
+    async function tryFetchRemoteCard(cardId) {
+      try {
+        const res = await fetch(`./cards/${encodeURIComponent(cardId)}.json`);
+        if (res.ok) {
+          const data = await res.json();
+          db.cards[cardId] = data;
+          saveDB();
+          renderAll();
+        }
+      } catch (e) {}
+    }
+
+    /* 현재 로그인한 사용자가 이 명함의 주인(또는 관리자)인지 판별 -> 자기 영역만 보이게! */
+    function canEditActiveCard() {
+      if (!db.session) return false;
+      if (db.session.role === 'admin') return true;
+      return db.session.role === 'customer' && db.session.cardId === activeCardId;
     }
 
     /* =====================================================================
-       2. 다국어 사전 (언어 변환 기능)
+       3. 전체 다국어 사전 (페이지 내 모든 텍스트 100% 변환)
        ===================================================================== */
     const I18N = {
       ko: {
+        pcSideTitle: '🌿 친환경 터치명함',
+        pcSideDesc: 'PC에서도 뒷배경과 함께 명함을 확인하고 QR코드로 즉시 전달할 수 있습니다.',
         ecoMsg: '🌿 종이명함은 만들 때 자연훼손! 나눌 때 환경오염!',
-        promoLine1: '터치명함 1장 전달하면',
-        promoLine2: '에코포인트(LTE) 자동 적립',
+        promoLine1: '터치명함 1장 전달하면', promoLine2: '에코포인트(LTE) 자동 적립',
         sendCard: '✈️ 명함 보내기', saveCard: '🔖 명함 저장',
         phoneLabel: '전화번호', callNow: '전화 걸기', emailLabel: '이메일', addrLabel: '주소 (네이버 지도 연결)',
-        noticeTitle: '주요 알림', npayConnect: '연결하기', npaySend: '송금', npayHistory: '내역', npayPay: '결제',
+        noticeTitle: '주요 알림', btnEdit: '수정', btnManage: '추가/삭제', btnWritePost: '+ 글 등록',
+        npayConnect: '연결하기', npayConnected: '연결완료 ✓', npaySend: '송금', npayHistory: '내역', npayPay: '결제',
         serviceTitle: '주요 서비스', touchToUse: '터치해서 바로 이용',
         srvCheckin: '출석체크', srvCardbook: '내 명함첩', srvCreate: '명함 만들기', srvGift: '톡선물하기',
         srvAi: 'AI 비서', srvVideo: '홍보영상', srvAd: '광고보기', srvTalk: '오픈톡가기',
         platformTitle: '주요 플랫폼 바로가기', magazineTitle: '커뮤니티 & 정보 매거진',
-        scheduleTitle: '다가오는 일정', viewCalendar: '일정표 보기',
-        dockHome: '명함홈', dockAi: 'AI비서', dockShare: '공유', dockBook: '내 명함첩', dockBoard: '정보마당'
+        catTips: '꿀팁정보', catTipsDesc: '생활·비즈니스 유용한 팁',
+        catItems: '꿀템정보', catItemsDesc: '검증된 추천 아이템 모음',
+        catIssue: '핫이슈', catIssueDesc: '놓치면 안 될 최신 이슈',
+        catLife: '사는이야기', catLifeDesc: '따뜻한 일상과 소통 기록',
+        scheduleTitle: '다가오는 일정', viewCalendar: '일정표 보기', calToday: '오늘',
+        bannerTitle: '종이 대신, 나도 이런 명함',
+        bannerDesc: '모바일로 바로 전달하고 광고·정보·일정까지 한 번에 홍보하는 나만의 스마트 전자명함을 만들어 보세요.',
+        bannerBtn: '스마트 명함 제작 / 문의하기',
+        footerEco: '종이명함은 만들 때 자연훼손! 종이명함은 나눌 때 환경오염!',
+        footerBrand: '친환경 전자명함 플랫폼 / 터치명함 스튜디오',
+        privacyPolicy: '개인정보 처리방침', loginMenu: '로그인 / 내 명함 관리',
+        dockHome: '명함홈', dockAi: 'AI비서', dockShare: '공유', dockBook: '내 명함첩', dockBoard: '정보마당',
+        toneTitle: '🎨 배경 톤 선택', langTitle: '언어 고르기',
+        shareSub: '이 명함을 다른 분에게 전해 주세요.', shKakao: '카카오톡', shSms: '문자', shCopy: '링크 복사', shMore: '더 보기',
+        qrTitle: '만나서 바로 전할 때', qrDesc: '상대방 휴대전화 카메라로 비추면 명함이 바로 열립니다.',
+        aiModalTitle: '🤖 스마트 명함 AI 비서',
+        aiGreeting: '"안녕하세요! 명함 비서예요. 전화·문자·일정·LTE를 말로 시켜 보세요."',
+        adModalTitle: '📺 광고 보고 포인트 받기'
       },
       en: {
-        ecoMsg: '🌿 Paper cards harm nature! Go digital & eco-friendly!',
-        promoLine1: 'Share 1 Touch Card',
-        promoLine2: 'Earn Eco Points Automatically',
+        pcSideTitle: '🌿 Eco Touch Card',
+        pcSideDesc: 'View this digital business card with full backdrop on PC and share instantly via QR code.',
+        ecoMsg: '🌿 Save trees! Use eco-friendly digital business cards!',
+        promoLine1: 'Share 1 Touch Card', promoLine2: 'Earn Eco Points (LTE) Auto',
         sendCard: '✈️ Send Card', saveCard: '🔖 Save Contact',
-        phoneLabel: 'Phone', callNow: 'Call Now', emailLabel: 'Email', addrLabel: 'Address (Naver Map)',
-        noticeTitle: 'Key Notices', npayConnect: 'Connect', npaySend: 'Send', npayHistory: 'History', npayPay: 'Pay',
+        phoneLabel: 'Phone Number', callNow: 'Call Now', emailLabel: 'Email', addrLabel: 'Address (Map)',
+        noticeTitle: 'Key Notices', btnEdit: 'Edit', btnManage: 'Add/Del', btnWritePost: '+ New Post',
+        npayConnect: 'Connect', npayConnected: 'Connected ✓', npaySend: 'Send', npayHistory: 'History', npayPay: 'Pay',
         serviceTitle: 'Main Services', touchToUse: 'Tap to use',
         srvCheckin: 'Check-in', srvCardbook: 'Card Wallet', srvCreate: 'Create Card', srvGift: 'Send Gift',
-        srvAi: 'AI Assistant', srvVideo: 'Promo Video', srvAd: 'Watch Ads', srvTalk: 'Open Talk',
-        platformTitle: 'Main Platforms', magazineTitle: 'Tips & Magazine',
-        scheduleTitle: 'Upcoming Schedule', viewCalendar: 'Calendar',
-        dockHome: 'Home', dockAi: 'AI', dockShare: 'Share', dockBook: 'Wallet', dockBoard: 'Magazine'
+        srvAi: 'AI Assistant', srvVideo: 'Promo Video', srvAd: 'Watch Ads', srvTalk: 'Open Chat',
+        platformTitle: 'Platforms & Links', magazineTitle: 'Community & Magazine',
+        catTips: 'Useful Tips', catTipsDesc: 'Life & business know-how',
+        catItems: 'Best Items', catItemsDesc: 'Recommended picks',
+        catIssue: 'Hot Issues', catIssueDesc: 'Trending updates',
+        catLife: 'Daily Stories', catLifeDesc: 'Warm daily life & talk',
+        scheduleTitle: 'Upcoming Schedule', viewCalendar: 'Calendar', calToday: 'Today',
+        bannerTitle: 'Go Paperless with Your Own Card',
+        bannerDesc: 'Share instantly on mobile and promote your links, news, and schedule in one smart card.',
+        bannerBtn: 'Create / Inquire Smart Card',
+        footerEco: 'Paper cards harm nature! Eco digital cards save the planet!',
+        footerBrand: 'Eco Digital Card Platform / TouchCard Studio',
+        privacyPolicy: 'Privacy Policy', loginMenu: 'Login / My Card',
+        dockHome: 'Home', dockAi: 'AI', dockShare: 'Share', dockBook: 'Wallet', dockBoard: 'Magazine',
+        toneTitle: '🎨 Select Background Tone', langTitle: 'Choose Language',
+        shareSub: 'Share this business card with others.', shKakao: 'KakaoTalk', shSms: 'SMS', shCopy: 'Copy Link', shMore: 'More',
+        qrTitle: 'Share Face-to-Face', qrDesc: 'Scan with a smartphone camera to open immediately.',
+        aiModalTitle: '🤖 Smart Card AI Assistant',
+        aiGreeting: '"Hello! I am your card assistant. Try asking for call, SMS, schedule, or points."',
+        adModalTitle: '📺 Watch Ads & Earn Points'
       },
       ja: {
+        pcSideTitle: '🌿 エコ・タッチ名刺',
+        pcSideDesc: 'PCでも背景付きで名刺を表示し、QRコードですぐに共有できます。',
         ecoMsg: '🌿 紙の名刺は自然破壊！エコなデジタル名刺を！',
-        promoLine1: 'タッチ名刺を1枚送ると',
-        promoLine2: 'エコポイント自動付与',
+        promoLine1: 'タッチ名刺を1枚送ると', promoLine2: 'エコポイント自動付与',
         sendCard: '✈️ 名刺を送る', saveCard: '🔖 名刺を保存',
         phoneLabel: '電話番号', callNow: '電話する', emailLabel: 'メール', addrLabel: '住所 (地図)',
-        noticeTitle: '主なお知らせ', npayConnect: '連携する', npaySend: '送金', npayHistory: '履歴', npayPay: '決済',
+        noticeTitle: '主なお知らせ', btnEdit: '編集', btnManage: '追加/削除', btnWritePost: '+ 投稿',
+        npayConnect: '連携する', npayConnected: '連携済み ✓', npaySend: '送金', npayHistory: '履歴', npayPay: '決済',
         serviceTitle: '主なサービス', touchToUse: 'タッチして利用',
         srvCheckin: '出席チェック', srvCardbook: '名刺帳', srvCreate: '名刺作成', srvGift: 'ギフト',
         srvAi: 'AI秘書', srvVideo: '紹介動画', srvAd: '広告を見る', srvTalk: 'オープンチャット',
-        platformTitle: '主要プラットフォーム', magazineTitle: 'お役立ち情報',
-        scheduleTitle: '今後の予定', viewCalendar: 'カレンダー',
-        dockHome: 'ホーム', dockAi: 'AI秘書', dockShare: '共有', dockBook: '名刺帳', dockBoard: '情報'
+        platformTitle: '主要プラットフォーム', magazineTitle: 'コミュニティ＆情報誌',
+        catTips: 'お役立ち情報', catTipsDesc: '生活・ビジネスのヒント',
+        catItems: 'おすすめ商品', catItemsDesc: '厳選アイテム特集',
+        catIssue: '話題のニュース', catIssueDesc: '最新トレンド情報',
+        catLife: '日々の暮らし', catLifeDesc: '日常のストーリー',
+        scheduleTitle: '今後の予定', viewCalendar: 'カレンダー', calToday: '今日',
+        bannerTitle: '紙の代わりに、あなただけの名刺を',
+        bannerDesc: 'スマホですぐ共有でき、宣伝・情報・予定もひとつにまとめられます。',
+        bannerBtn: 'スマート名刺の作成・お問い合わせ',
+        footerEco: '紙の名刺を減らして地球環境を守りましょう！',
+        footerBrand: 'エコ電子名刺プラットフォーム / タッチ名刺スタジオ',
+        privacyPolicy: 'プライバシーポリシー', loginMenu: 'ログイン / マイ名刺',
+        dockHome: 'ホーム', dockAi: 'AI秘書', dockShare: '共有', dockBook: '名刺帳', dockBoard: '情報誌',
+        toneTitle: '🎨 背景トーン選択', langTitle: '言語を選択',
+        shareSub: 'この名刺を他の人に共有しましょう。', shKakao: 'カカオ', shSms: 'SMS', shCopy: 'リンクコピー', shMore: 'その他',
+        qrTitle: '対面ですぐ渡すとき', qrDesc: '相手のスマホカメラで読み取るとすぐに開きます。',
+        aiModalTitle: '🤖 スマート名刺 AI秘書',
+        aiGreeting: '「こんにちは！名刺秘書です。電話・SMS・予定・ポイントをお任せください。」',
+        adModalTitle: '📺 広告を見てポイント獲得'
       },
       zh: {
-        ecoMsg: '🌿 纸质名片破坏自然！环保电子名片！',
-        promoLine1: '每分享1张电子名片',
-        promoLine2: '自动获得环保积分',
+        pcSideTitle: '🌿 环保电子名片',
+        pcSideDesc: '在电脑端也能查看背景样式，并通过二维码快速分享名片。',
+        ecoMsg: '🌿 纸质名片破坏自然！环保电子名片保护地球！',
+        promoLine1: '每分享1张电子名片', promoLine2: '自动累计环保积分',
         sendCard: '✈️ 发送名片', saveCard: '🔖 保存名片',
-        phoneLabel: '电话号码', callNow: '拨打电话', emailLabel: '电子邮箱', addrLabel: '地址 (导航)',
-        noticeTitle: '重要通知', npayConnect: '绑定支付', npaySend: '转账', npayHistory: '明细', npayPay: '付款',
-        serviceTitle: '主要服务', touchToUse: '点击使用',
+        phoneLabel: '电话号码', callNow: '拨打电话', emailLabel: '电子邮箱', addrLabel: '地址 (地图导航)',
+        noticeTitle: '重要通知', btnEdit: '编辑', btnManage: '增删', btnWritePost: '+ 发布',
+        npayConnect: '绑定支付', npayConnected: '已绑定 ✓', npaySend: '转账', npayHistory: '明细', npayPay: '付款',
+        serviceTitle: '主要服务', touchToUse: '点击即可使用',
         srvCheckin: '每日签到', srvCardbook: '名片夹', srvCreate: '制作名片', srvGift: '送礼物',
         srvAi: 'AI助手', srvVideo: '宣传视频', srvAd: '看广告赚积分', srvTalk: '交流群',
-        platformTitle: '主要平台直达', magazineTitle: '精选资讯',
-        scheduleTitle: '近期日程', viewCalendar: '查看日历',
-        dockHome: '首页', dockAi: 'AI助手', dockShare: '分享', dockBook: '名片夹', dockBoard: '资讯'
+        platformTitle: '主要平台直达', magazineTitle: '社区与精选资讯',
+        catTips: '实用技巧', catTipsDesc: '生活与商务实用贴士',
+        catItems: '好物推荐', catItemsDesc: '精选优质好物',
+        catIssue: '热门话题', catIssueDesc: '不可错过的最新资讯',
+        catLife: '生活故事', catLifeDesc: '温暖日常与交流记录',
+        scheduleTitle: '近期日程', viewCalendar: '查看日历', calToday: '今天',
+        bannerTitle: '告别纸质名片，拥有专属智能名片',
+        bannerDesc: '手机一键发送，集推广、资讯与日程于一体。',
+        bannerBtn: '制作或咨询智能名片',
+        footerEco: '减少纸质名片，共同守护绿色地球！',
+        footerBrand: '环保电子名片平台 / 触碰名片工作室',
+        privacyPolicy: '隐私政策', loginMenu: '登录 / 管理名片',
+        dockHome: '首页', dockAi: 'AI助手', dockShare: '分享', dockBook: '名片夹', dockBoard: '资讯',
+        toneTitle: '🎨 选择背景色调', langTitle: '选择语言',
+        shareSub: '将这张名片分享给他人。', shKakao: 'Kakao', shSms: '短信', shCopy: '复制链接', shMore: '更多',
+        qrTitle: '面对面快速分享', qrDesc: '用对方手机相机扫描即可立即打开。',
+        aiModalTitle: '🤖 智能名片 AI助手',
+        aiGreeting: '“您好！我是名片助手。请让我帮您拨打电话、发短信、查日程或积分。”',
+        adModalTitle: '📺 看广告领积分'
       },
       es: {
-        ecoMsg: '🌿 ¡Tarjeta digital ecológica sin papel!',
-        promoLine1: 'Comparte 1 tarjeta',
-        promoLine2: 'Gana puntos ecológicos',
+        pcSideTitle: '🌿 Tarjeta Eco Digital',
+        pcSideDesc: 'Visualiza tu tarjeta en PC con fondo completo y compártela al instante con QR.',
+        ecoMsg: '🌿 ¡Sin papel! Tarjeta digital ecológica para cuidar el planeta.',
+        promoLine1: 'Comparte 1 Tarjeta', promoLine2: 'Gana Puntos Eco Automáticos',
         sendCard: '✈️ Enviar', saveCard: '🔖 Guardar',
         phoneLabel: 'Teléfono', callNow: 'Llamar', emailLabel: 'Correo', addrLabel: 'Dirección (Mapa)',
-        noticeTitle: 'Avisos Importantes', npayConnect: 'Conectar', npaySend: 'Enviar', npayHistory: 'Historial', npayPay: 'Pagar',
+        noticeTitle: 'Avisos Importantes', btnEdit: 'Editar', btnManage: 'Gestionar', btnWritePost: '+ Nuevo',
+        npayConnect: 'Conectar', npayConnected: 'Conectado ✓', npaySend: 'Enviar', npayHistory: 'Historial', npayPay: 'Pagar',
         serviceTitle: 'Servicios', touchToUse: 'Toca para usar',
         srvCheckin: 'Asistencia', srvCardbook: 'Cartera', srvCreate: 'Crear', srvGift: 'Regalo',
-        srvAi: 'Asistente AI', srvVideo: 'Video', srvAd: 'Ver Anuncios', srvTalk: 'Chat',
-        platformTitle: 'Plataformas', magazineTitle: 'Revista & Tips',
-        scheduleTitle: 'Próximos Eventos', viewCalendar: 'Calendario',
-        dockHome: 'Inicio', dockAi: 'AI', dockShare: 'Compartir', dockBook: 'Cartera', dockBoard: 'Revista'
+        srvAi: 'Asistente AI', srvVideo: 'Video', srvAd: 'Anuncios', srvTalk: 'Chat',
+        platformTitle: 'Plataformas', magazineTitle: 'Comunidad y Revista',
+        catTips: 'Consejos', catTipsDesc: 'Tips útiles de negocio y vida',
+        catItems: 'Recomendados', catItemsDesc: 'Artículos seleccionados',
+        catIssue: 'Tendencias', catIssueDesc: 'Últimas noticias',
+        catLife: 'Historias', catLifeDesc: 'Vida diaria y comunicación',
+        scheduleTitle: 'Próximos Eventos', viewCalendar: 'Calendario', calToday: 'Hoy',
+        bannerTitle: 'Tu propia tarjeta inteligente sin papel',
+        bannerDesc: 'Comparte por móvil y promociona tus enlaces, noticias y agenda en un solo lugar.',
+        bannerBtn: 'Crear / Consultar Tarjeta',
+        footerEco: '¡Cuidemos el medio ambiente usando tarjetas digitales!',
+        footerBrand: 'Plataforma Eco Digital / TouchCard Studio',
+        privacyPolicy: 'Privacidad', loginMenu: 'Acceso / Mi Tarjeta',
+        dockHome: 'Inicio', dockAi: 'AI', dockShare: 'Compartir', dockBook: 'Cartera', dockBoard: 'Revista',
+        toneTitle: '🎨 Elegir Tono de Fondo', langTitle: 'Elegir Idioma',
+        shareSub: 'Comparte esta tarjeta con otras personas.', shKakao: 'Kakao', shSms: 'SMS', shCopy: 'Copiar', shMore: 'Más',
+        qrTitle: 'Compartir en Persona', qrDesc: 'Escanea con la cámara para abrir al instante.',
+        aiModalTitle: '🤖 Asistente AI',
+        aiGreeting: '"¡Hola! Soy tu asistente. Pídeme llamar, enviar mensaje, ver agenda o puntos."',
+        adModalTitle: '📺 Ver Anuncios y Ganar Puntos'
       }
     };
 
     /* =====================================================================
-       3. 초기 렌더링 함수들
+       4. 렌더링 엔진
        ===================================================================== */
     function renderAll() {
-      // 프로필
-      const c = state.card;
-      document.getElementById('cardSlogan').textContent = c.slogan;
-      document.getElementById('cardCompany').textContent = c.company;
-      document.getElementById('cardRole').textContent = c.role;
-      document.getElementById('cardName').textContent = c.name;
-      document.getElementById('cardPhone').textContent = c.phone;
-      document.getElementById('phoneLink').href = 'tel:' + c.phone.replace(/[^0-9+]/g, '');
-      document.getElementById('cardEmail').textContent = c.email;
-      document.getElementById('emailLink').href = 'mailto:' + c.email;
-      document.getElementById('cardAddress').textContent = c.address;
-      document.getElementById('addressLink').href = 'https://map.naver.com/v5/search/' + encodeURIComponent(c.address);
+      const card = getCard();
+      const dict = I18N[currentLang] || I18N.ko;
 
-      // 좋아요 & 공유 & 포인트
-      document.getElementById('likeCount').textContent = state.likeCount.toLocaleString();
-      document.getElementById('likeBtn').classList.toggle('liked', state.liked);
-      document.getElementById('shareCount').textContent = state.shareCount.toLocaleString();
-      document.getElementById('pointDisplay').textContent = state.points.toLocaleString() + ' P';
+      // 배경톤 적용
+      document.body.setAttribute('data-tone', card.tone || 'light');
 
-      // 네이버페이 연결 상태
-      document.getElementById('npayStatusText').textContent = state.npayConnected ? '연결완료 ✓' : I18N[currentLang].npayConnect;
+      // 로그인 바 (관리자 또는 해당 고객 본인에게만 노출)
+      const isAdmin = db.session?.role === 'admin';
+      const isOwner = canEditActiveCard();
+      document.getElementById('ownerBar').classList.toggle('show', !!db.session);
+      document.getElementById('btnAdminCenter').style.display = isAdmin ? 'inline-block' : 'none';
+      document.getElementById('btnMyEditor').style.display = isOwner ? 'inline-block' : 'none';
+      document.getElementById('ownerBarLabel').textContent = isAdmin
+        ? `👑 관리자 (${card.name} 명함 보기중)`
+        : isOwner
+          ? `⚙️ ${card.name} 님 본인 명함`
+          : `👤 ${db.session?.name || ''} 님 로그인`;
 
-      // 슬라이드
+      document.querySelectorAll('.owner-only').forEach(el => {
+        el.style.display = isOwner ? 'inline-block' : 'none';
+      });
+
+      // 기본 정보
+      document.getElementById('cardSlogan').textContent = card.slogan;
+      document.getElementById('cardCompany').textContent = card.company;
+      document.getElementById('cardRole').textContent = card.role;
+      document.getElementById('cardName').textContent = card.name;
+      document.getElementById('cardPhone').textContent = card.phone;
+      document.getElementById('phoneLink').href = 'tel:' + card.phone.replace(/[^0-9+]/g, '');
+      document.getElementById('cardEmail').textContent = card.email;
+      document.getElementById('emailLink').href = 'mailto:' + card.email;
+      document.getElementById('cardAddress').textContent = card.address;
+      document.getElementById('addressLink').href = 'https://map.naver.com/v5/search/' + encodeURIComponent(card.address);
+
+      document.getElementById('likeCount').textContent = (card.likeCount || 0).toLocaleString();
+      document.getElementById('likeBtn').classList.toggle('liked', !!card.liked);
+      document.getElementById('shareCount').textContent = (card.shareCount || 0).toLocaleString();
+      document.getElementById('pointDisplay').textContent = db.points.toLocaleString() + ' P';
+
+      // 섹션 ON/OFF 적용 (4번 요구사항)
+      const secs = card.sections || {};
+      ['notice', 'npay', 'service', 'platform', 'magazine', 'schedule', 'footerBanner'].forEach(key => {
+        const el = document.getElementById('sec-' + key);
+        if (el) el.style.display = secs[key] === false ? 'none' : '';
+      });
+
+      // 슬라이드 (이미지 + 영상 임베드)
       const track = document.getElementById('slidesTrack');
       const dots = document.getElementById('slideDots');
-      track.innerHTML = state.slides.map(s => `
-        <div class="slide-item">
-          <img src="${s.img}" alt="프로필 슬라이드" onerror="this.src='https://via.placeholder.com/600x550/14532d/ffffff?text=Touch+Card'"/>
-          <div class="slide-caption-overlay">${s.caption}</div>
-        </div>
-      `).join('');
-      dots.innerHTML = state.slides.map((_, i) => `<span class="slide-dot ${i===slideIndex?'active':''}" onclick="goSlide(${i})"></span>`).join('');
+      const slides = card.slides?.length ? card.slides : [{ type: 'image', url: 'https://via.placeholder.com/600x500/14532d/ffffff?text=Touch+Card', caption: card.name }];
+      if (slideIndex >= slides.length) slideIndex = 0;
+
+      track.innerHTML = slides.map(s => {
+        if (s.type === 'video') {
+          const embedUrl = toEmbedUrl(s.url);
+          return `<div class="slide-item"><iframe src="${embedUrl}" allowfullscreen></iframe>${s.caption ? `<div class="slide-caption-overlay">${s.caption}</div>` : ''}</div>`;
+        }
+        return `<div class="slide-item"><img src="${s.url}" alt="배너" onerror="this.src='https://via.placeholder.com/600x500/14532d/ffffff?text=Image'"/><div class="slide-caption-overlay">${s.caption || ''}</div></div>`;
+      }).join('');
+      dots.innerHTML = slides.map((_, i) => `<span class="slide-dot ${i===slideIndex?'active':''}" onclick="goSlide(${i})"></span>`).join('');
       updateSlidePosition();
 
       // 주요 알림
-      document.getElementById('noticeList').innerHTML = state.notices.map(n => `
+      document.getElementById('noticeList').innerHTML = (card.notices || []).map(n => `
         <li class="notice-item"><span class="notice-dot">•</span><span>${n}</span></li>
       `).join('');
 
       // 주요 플랫폼
-      document.getElementById('platformGrid').innerHTML = state.platforms.map(p => `
+      document.getElementById('platformGrid').innerHTML = (card.platforms || []).map(p => `
         <a class="platform-btn" href="${p.url}" target="_blank" rel="noopener">
-          <span class="platform-ico">${p.icon || '🔗'}</span>
+          <span style="font-size:18px">${p.icon || '🔗'}</span>
           <span>${p.name}</span>
         </a>
       `).join('');
 
-      // 매거진 카테고리 4개
+      // 매거진 카테고리 4개 (해당 고객 본인 글만 카운트/표시!)
       const cats = [
-        { name: '꿀팁정보', icon: '💡', desc: '생활·비즈니스 유용한 팁' },
-        { name: '꿀템정보', icon: '🛍️', desc: '검증된 추천 아이템 모음' },
-        { name: '핫이슈', icon: '🔥', desc: '놓치면 안 될 최신 이슈' },
-        { name: '사는이야기', icon: '☕', desc: '따뜻한 일상과 소통 기록' }
+        { key: '꿀팁정보', title: dict.catTips, desc: dict.catTipsDesc, icon: '💡' },
+        { key: '꿀템정보', title: dict.catItems, desc: dict.catItemsDesc, icon: '🛍️' },
+        { key: '핫이슈', title: dict.catIssue, desc: dict.catIssueDesc, icon: '🔥' },
+        { key: '사는이야기', title: dict.catLife, desc: dict.catLifeDesc, icon: '☕' }
       ];
       document.getElementById('boardCategoryGrid').innerHTML = cats.map(cat => {
-        const cnt = state.posts.filter(p => p.category === cat.name).length;
+        const cnt = (card.posts || []).filter(p => p.category === cat.key).length;
         return `
-          <button class="board-cat-card" onclick="openBoardModal('${cat.name}')">
-            <div class="board-cat-top"><span>${cat.icon}</span><span class="board-cat-count">${cnt}건</span></div>
-            <div class="board-cat-name">${cat.name}</div>
+          <button class="board-cat-card" onclick="openBoardModal('${cat.key}')">
+            <div class="board-cat-top"><span>${cat.icon}</span><span class="board-cat-count">${cnt}</span></div>
+            <div class="board-cat-name">${cat.title}</div>
             <div class="board-cat-desc">${cat.desc}</div>
           </button>
         `;
       }).join('');
 
       // 다가오는 일정 3개
-      const sortedEvents = [...state.events].sort((a, b) => a.date.localeCompare(b.date)).slice(0, 3);
-      document.getElementById('mainEventList').innerHTML = sortedEvents.map(ev => {
-        const parts = ev.date.split('-');
+      const evs = [...(card.events || [])].sort((a, b) => a.date.localeCompare(b.date)).slice(0, 3);
+      document.getElementById('mainEventList').innerHTML = evs.length ? evs.map(ev => {
+        const p = ev.date.split('-');
         return `
           <div class="event-row" onclick="openCalendarForDate('${ev.date}')">
-            <div class="date-badge">
-              <span class="m">${parseInt(parts[1], 10)}월</span>
-              <span class="d">${parseInt(parts[2], 10)}</span>
-            </div>
+            <div class="date-badge"><span class="m">${parseInt(p[1],10)}월</span><span class="d">${parseInt(p[2],10)}</span></div>
             <div class="event-info">
-              <div class="event-title">${ev.title} ${ev.sample ? '<span class="tag-sample">견본</span>' : ''}</div>
+              <div class="event-title">${ev.title}</div>
               <div class="event-meta">${ev.time} · ${ev.place}</div>
             </div>
             <span style="color:var(--text-muted)">›</span>
           </div>
         `;
-      }).join('');
+      }).join('') : `<p style="font-size:13px; color:var(--text-muted)">등록된 일정이 없습니다.</p>`;
 
-      // 관리자 UI 표시 여부
-      const isAdmin = !!(state.user && state.user.isAdmin);
-      document.querySelectorAll('.admin-only').forEach(el => {
-        el.style.display = isAdmin ? 'inline-block' : 'none';
+      // 다국어 텍스트 반영
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (dict[k]) el.textContent = dict[k];
       });
-      const statusEl = document.getElementById('loggedUserStatus');
-      if (state.user) {
-        statusEl.textContent = isAdmin ? `👑 관리자 로그인 중 (${state.user.name})` : `👤 ${state.user.name} 님 로그인 중`;
-        document.getElementById('loginFooterBtn').textContent = '계정 / 로그아웃';
-      } else {
-        statusEl.textContent = '';
-        document.getElementById('loginFooterBtn').textContent = '로그인 / 관리자';
-      }
+      document.getElementById('npayStatusText').textContent = db.session ? dict.npayConnected : dict.npayConnect;
+    }
+
+    function toEmbedUrl(url) {
+      if (!url) return '';
+      if (url.includes('youtube.com/embed/')) return url;
+      if (url.includes('watch?v=')) return 'https://www.youtube.com/embed/' + url.split('watch?v=')[1].split('&')[0];
+      if (url.includes('youtu.be/')) return 'https://www.youtube.com/embed/' + url.split('youtu.be/')[1].split('?')[0];
+      return url;
     }
 
     /* =====================================================================
-       4. 테마(라이트/다크), 슬라이드, 좋아요, 명함저장(.vcf)
+       5. 슬라이드, 좋아요, vCard, 공유, 언어, 배경톤
        ===================================================================== */
-    document.getElementById('themeToggleBtn').addEventListener('click', () => {
-      document.body.classList.toggle('dark');
-      const isDark = document.body.classList.contains('dark');
-      document.getElementById('themeToggleBtn').textContent = isDark ? '☀️' : '🌙';
-      document.getElementById('pcModeLabel').textContent = isDark ? '🌙 어두운 다크 모드' : '☀️ 깔끔한 라이트 모드';
-      localStorage.setItem('touch_theme', isDark ? 'dark' : 'light');
-    });
-    if (localStorage.getItem('touch_theme') === 'dark') {
-      document.body.classList.add('dark');
-      document.getElementById('themeToggleBtn').textContent = '☀️';
-      document.getElementById('pcModeLabel').textContent = '🌙 어두운 다크 모드';
-    }
-
     function moveSlide(dir) {
-      slideIndex = (slideIndex + dir + state.slides.length) % state.slides.length;
+      const len = Math.max(1, (getCard().slides || []).length);
+      slideIndex = (slideIndex + dir + len) % len;
       updateSlidePosition();
     }
-    function goSlide(i) {
-      slideIndex = i;
-      updateSlidePosition();
-    }
+    function goSlide(i) { slideIndex = i; updateSlidePosition(); }
     function updateSlidePosition() {
       document.getElementById('slidesTrack').style.transform = `translateX(-${slideIndex * 100}%)`;
-      document.querySelectorAll('.slide-dot').forEach((d, idx) => d.classList.toggle('active', idx === slideIndex));
+      document.querySelectorAll('.slide-dot').forEach((d, i) => d.classList.toggle('active', i === slideIndex));
     }
-    // 모바일 터치 스와이프
-    let touchStartX = 0;
-    const sliderWrap = document.getElementById('sliderWrap');
-    sliderWrap.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
-    sliderWrap.addEventListener('touchend', e => {
-      const diff = touchStartX - e.changedTouches[0].clientX;
-      if (Math.abs(diff) > 40) moveSlide(diff > 0 ? 1 : -1);
-    });
 
     function toggleLike() {
-      state.liked = !state.liked;
-      state.likeCount += state.liked ? 1 : -1;
-      saveState();
+      const card = getCard();
+      card.liked = !card.liked;
+      card.likeCount = (card.likeCount || 0) + (card.liked ? 1 : -1);
+      saveDB();
       renderAll();
-      if (state.liked) showToast('❤️ 좋아요를 눌렀습니다!');
     }
 
     function downloadVCard() {
-      const c = state.card;
-      const vcf = [
-        'BEGIN:VCARD',
-        'VERSION:3.0',
-        `FN:${c.name}`,
-        `ORG:${c.company}`,
-        `TITLE:${c.role}`,
-        `TEL;TYPE=CELL:${c.phone}`,
-        `EMAIL:${c.email}`,
-        `ADR;TYPE=WORK:;;${c.address}`,
-        `URL:${location.href}`,
-        'END:VCARD'
-      ].join('\n');
-      const blob = new Blob([vcf], { type: 'text/vcard;charset=utf-8' });
+      const c = getCard();
+      const vcf = `BEGIN:VCARD\nVERSION:3.0\nFN:${c.name}\nORG:${c.company}\nTITLE:${c.role}\nTEL;TYPE=CELL:${c.phone}\nEMAIL:${c.email}\nADR;TYPE=WORK:;;${c.address}\nURL:${location.href}\nEND:VCARD`;
       const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = `${c.name}_전자명함.vcf`;
+      a.href = URL.createObjectURL(new Blob([vcf], { type: 'text/vcard;charset=utf-8' }));
+      a.download = `${c.name}_명함.vcf`;
       a.click();
-      showToast('📇 연락처 파일(.vcf)이 저장되었습니다!');
+      showToast('📇 연락처가 저장되었습니다.');
     }
 
-    /* =====================================================================
-       5. 공유 기능 + QR코드 + 언어 변환
-       ===================================================================== */
     function openShareModal() {
-      const c = state.card;
+      const c = getCard();
       document.getElementById('shareModalTitle').textContent = `${c.name} 님 명함 보내기`;
       document.getElementById('shareCardRole').textContent = c.role;
       document.getElementById('shareCardName').textContent = c.name;
       document.getElementById('shareCardComp').textContent = c.company;
       document.getElementById('shareCardFull').textContent = `${c.name} · ${c.company}`;
       document.getElementById('shareCardSub').textContent = c.role;
-
       const qrEl = document.getElementById('qrcode');
       qrEl.innerHTML = '';
-      if (window.QRCode) {
-        new QRCode(qrEl, { text: location.href, width: 88, height: 88, colorDark: '#111827', colorLight: '#ffffff' });
-      }
+      if (window.QRCode) new QRCode(qrEl, { text: location.href, width: 88, height: 88 });
       openModal('shareModal');
     }
 
     function shareVia(type) {
-      state.shareCount += 1;
-      state.points += 100;
-      saveState();
+      const c = getCard();
+      c.shareCount = (c.shareCount || 0) + 1;
+      db.points += 100;
+      saveDB();
       renderAll();
-      const shareText = `[터치명함] ${state.card.name} (${state.card.company} ${state.card.role})\n${location.href}`;
-
-      if (type === 'copy') {
-        navigator.clipboard?.writeText(location.href);
-        showToast('🔗 명함 링크가 복사되었습니다! (+100P 적립)');
-      } else if (type === 'sms') {
-        location.href = `sms:?body=${encodeURIComponent(shareText)}`;
-      } else if (type === 'kakao') {
-        navigator.clipboard?.writeText(shareText);
-        showToast('💬 카톡 전송용 명함 문구가 복사되었습니다! 채팅방에 붙여넣기 하세요.');
-      } else if (type === 'native') {
-        if (navigator.share) {
-          navigator.share({ title: `${state.card.name} 전자명함`, text: shareText, url: location.href }).catch(() => {});
-        } else {
-          navigator.clipboard?.writeText(location.href);
-          showToast('🔗 링크가 복사되었습니다!');
-        }
-      }
+      const txt = `[터치명함] ${c.name} (${c.company} ${c.role})\n${location.href}`;
+      if (type === 'copy') { navigator.clipboard?.writeText(location.href); showToast('🔗 링크 복사 완료 (+100P)'); }
+      else if (type === 'sms') location.href = `sms:?body=${encodeURIComponent(txt)}`;
+      else if (type === 'kakao') { navigator.clipboard?.writeText(txt); showToast('💬 카톡 전달용 문구가 복사되었습니다.'); }
+      else if (navigator.share) navigator.share({ title: c.name, text: txt, url: location.href }).catch(() => {});
     }
 
-    function openLangModal() { openModal('langModal'); }
     function setLang(lang) {
       currentLang = lang;
-      const dict = I18N[lang] || I18N.ko;
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        if (dict[key]) el.textContent = dict[key];
-      });
       document.querySelectorAll('.lang-option').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
       renderAll();
       closeModal('langModal');
-      showToast('🌐 언어가 변경되었습니다.');
+      showToast('🌐 언어가 전체 적용되었습니다.');
+    }
+
+    function openToneModal() {
+      const curTone = getCard().tone || 'light';
+      document.getElementById('toneGrid').innerHTML = TONES.map(t => `
+        <button class="tone-chip ${t.id===curTone?'active':''}" onclick="selectTone('${t.id}')">
+          <span class="tone-swatch" style="background:${t.color}"></span>
+          <span>${t.name}</span>
+        </button>
+      `).join('');
+      openModal('toneModal');
+    }
+    function selectTone(toneId) {
+      const card = getCard();
+      card.tone = toneId;
+      saveDB();
+      renderAll();
+      closeModal('toneModal');
+      showToast('🎨 배경 톤이 변경되었습니다.');
     }
 
     /* =====================================================================
-       6. 네이버페이 & 가입/로그인
+       6. 인증 (관리자 / 고객 명함주인 / 일반회원)
        ===================================================================== */
-    function openNaverPayAction(action) {
-      if (!state.user || !state.npayConnected) {
-        openAuthModal('signup');
-        showToast('💚 간편 가입 후 네이버페이가 연결됩니다!');
-        return;
-      }
-      openGenericModal(`N pay ${action}`, `
-        <div style="background:#03c75a; color:#fff; padding:16px; border-radius:16px; margin-bottom:14px">
-          <div style="font-size:12px; opacity:0.9">연결된 계정: ${state.user.name} (${state.user.phone})</div>
-          <div style="font-size:20px; font-weight:800; margin-top:4px">네이버페이 ${action} 준비 완료</div>
-        </div>
-        <p style="font-size:13px; color:var(--text-sub); line-height:1.5; margin-bottom:12px">
-          전환 가능한 에코 포인트: <strong>${state.points.toLocaleString()} P</strong>
-        </p>
-        <a class="full-btn" style="display:block; text-align:center; text-decoration:none; background:#03c75a" href="https://new-m.pay.naver.com" target="_blank">네이버페이 앱/웹으로 바로 이동</a>
-      `);
-    }
-
-    function openAuthModal(tab) {
+    function openAuthModal(tab = 'login') {
       switchAuthTab(tab);
-      document.getElementById('logoutBtn').style.display = state.user ? 'block' : 'none';
       openModal('authModal');
     }
-
     function switchAuthTab(tab) {
-      document.getElementById('signupPane').style.display = tab === 'signup' ? 'block' : 'none';
       document.getElementById('loginPane').style.display = tab === 'login' ? 'block' : 'none';
-      document.getElementById('tabSignupBtn').classList.toggle('active', tab === 'signup');
+      document.getElementById('signupPane').style.display = tab === 'signup' ? 'block' : 'none';
       document.getElementById('tabLoginBtn').classList.toggle('active', tab === 'login');
-      document.getElementById('authModalTitle').textContent = tab === 'signup' ? '간단 가입' : '로그인';
+      document.getElementById('tabSignupBtn').classList.toggle('active', tab === 'signup');
     }
 
-    function submitSignup() {
+    async function submitLogin() {
+      const id = document.getElementById('loginId').value.trim();
+      const pw = document.getElementById('loginPw').value.trim();
+      if (!id || !pw) return showToast('아이디와 비밀번호를 입력하세요.');
+      const pwH = await hashPw(pw);
+
+      // 1) 관리자 로그인 체크
+      if (id === 'admin' && pwH === (db.adminHash || DEFAULT_ADMIN_HASH)) {
+        db.session = { role: 'admin', name: '관리자' };
+        saveDB();
+        renderAll();
+        closeModal('authModal');
+        return showToast('👑 관리자 모드로 로그인했습니다.');
+      }
+
+      // 2) 고객 전용 명함 로그인 체크 (고객 ID 또는 전화번호)
+      const matchedCard = Object.values(db.cards).find(c =>
+        (c.id === id || c.phone.replace(/[^0-9]/g, '') === id.replace(/[^0-9]/g, '')) && c.pwHash === pwH
+      );
+      if (matchedCard) {
+        db.session = { role: 'customer', cardId: matchedCard.id, name: matchedCard.name, phone: matchedCard.phone };
+        activeCardId = matchedCard.id;
+        history.replaceState(null, '', '?id=' + encodeURIComponent(matchedCard.id));
+        saveDB();
+        renderAll();
+        closeModal('authModal');
+        return showToast(`⚙️ ${matchedCard.name} 님 전용 명함으로 로그인했습니다.`);
+      }
+
+      // 3) 일반 가입 회원 체크
+      const mem = db.members.find(m => m.phone.replace(/[^0-9]/g,'') === id.replace(/[^0-9]/g,'') && m.pwHash === pwH);
+      if (mem) {
+        db.session = { role: 'member', name: mem.name, phone: mem.phone };
+        saveDB();
+        renderAll();
+        closeModal('authModal');
+        return showToast(`✅ ${mem.name} 님 환영합니다.`);
+      }
+      showToast('❌ 아이디 또는 비밀번호가 일치하지 않습니다.');
+    }
+
+    async function submitSignup() {
       const phone = document.getElementById('regPhone').value.trim();
       const name = document.getElementById('regName').value.trim();
       const pw = document.getElementById('regPw').value.trim();
-      const agree = document.getElementById('regAgree').checked;
-      if (!phone || !name || pw.length < 4) return showToast('전화번호, 이름, 비밀번호를 입력해 주세요.');
-      if (!agree) return showToast('개인정보 수집 동의(필수)에 체크해 주세요.');
-      state.user = { name, phone, isAdmin: false };
-      state.npayConnected = true;
-      saveState();
+      if (!phone || !name || pw.length < 4) return showToast('모든 항목(비번 4자 이상)을 입력하세요.');
+      if (!document.getElementById('regAgree').checked) return showToast('개인정보 수집에 동의해 주세요.');
+      const pwH = await hashPw(pw);
+      db.members = db.members.filter(m => m.phone !== phone);
+      db.members.unshift({ phone, name, pwHash: pwH, joinedAt: new Date().toISOString().slice(0,10) });
+      db.session = { role: 'member', name, phone };
+      saveDB();
       renderAll();
       closeModal('authModal');
-      showToast(`🎉 ${name} 님 가입 및 네이버페이 연결 완료!`);
-    }
-
-    function submitLogin() {
-      const id = document.getElementById('loginId').value.trim();
-      const pw = document.getElementById('loginPw').value.trim();
-      if (id === ADMIN_ID && pw === ADMIN_PW) {
-        state.user = { name: state.card.name, phone: state.card.phone, isAdmin: true };
-        state.npayConnected = true;
-        saveState();
-        renderAll();
-        closeModal('authModal');
-        showToast('👑 관리자 모드로 로그인했습니다!');
-        return;
-      }
-      if (!id || !pw) return showToast('아이디와 비밀번호를 입력하세요.');
-      state.user = { name: '회원', phone: id, isAdmin: false };
-      state.npayConnected = true;
-      saveState();
-      renderAll();
-      closeModal('authModal');
-      showToast('✅ 로그인되었습니다.');
+      showToast(`🎉 ${name} 님 가입이 완료되었습니다.`);
     }
 
     function doLogout() {
-      state.user = null;
-      saveState();
+      db.session = null;
+      saveDB();
       renderAll();
-      closeModal('authModal');
       showToast('로그아웃되었습니다.');
     }
 
     /* =====================================================================
-       7. 주요 서비스 (출석체크, 명함첩, 명함만들기[관리자], 선물, AI비서, 영상, 광고, 오픈톡)
+       7. 본인 전용 명함 스튜디오 (사진/영상/플랫폼/섹션숨김/일정/비번변경)
        ===================================================================== */
-    function doAttendance() {
-      const today = new Date().toISOString().slice(0, 10);
-      if (state.lastCheckin === today) {
-        return showToast('📅 오늘 이미 출석체크를 완료했습니다! (+100P 적립됨)');
-      }
-      state.lastCheckin = today;
-      state.points += 100;
-      saveState();
-      renderAll();
-      showToast('🎉 출석체크 완료! +100 포인트가 적립되었습니다.');
+    function openMyStudio(startTab = 'profile') {
+      if (!canEditActiveCard()) return openAuthModal('login');
+      document.getElementById('studioTitle').textContent = `⚙️ ${getCard().name} 님 명함 관리`;
+      openModal('myStudioModal');
+      const btns = document.querySelectorAll('#studioTabs .tab-chip');
+      const map = { profile: 0, banner: 1, platform: 2, sections: 3, schedule: 4, security: 5 };
+      renderStudioTab(startTab, btns[map[startTab] || 0]);
     }
 
-    function openCardBook() {
-      const renderList = () => state.cardBook.map((item, idx) => `
-        <div class="post-card" style="display:flex; justify-content:space-between; align-items:center">
-          <div>
-            <strong>${item.name}</strong> <span style="font-size:12px; color:var(--text-muted)">${item.company}</span>
-            <div style="font-size:12.5px; color:var(--text-sub); margin-top:2px">${item.phone}</div>
+    function renderStudioTab(tab, btnEl) {
+      document.querySelectorAll('#studioTabs .tab-chip').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      const card = getCard();
+      const body = document.getElementById('studioBody');
+
+      if (tab === 'profile') {
+        body.innerHTML = `
+          <div class="form-group"><label class="form-label">이름</label><input class="form-input" id="edName" value="${card.name}"/></div>
+          <div class="form-group"><label class="form-label">소속 / 회사</label><input class="form-input" id="edComp" value="${card.company}"/></div>
+          <div class="form-group"><label class="form-label">직책</label><input class="form-input" id="edRole" value="${card.role}"/></div>
+          <div class="form-group"><label class="form-label">슬로건</label><input class="form-input" id="edSlogan" value="${card.slogan}"/></div>
+          <div class="form-group"><label class="form-label">전화번호</label><input class="form-input" id="edPhone" value="${card.phone}"/></div>
+          <div class="form-group"><label class="form-label">이메일</label><input class="form-input" id="edEmail" value="${card.email}"/></div>
+          <div class="form-group"><label class="form-label">주소</label><input class="form-input" id="edAddr" value="${card.address}"/></div>
+          <div class="form-group"><label class="form-label">오픈채팅방 URL</label><input class="form-input" id="edTalk" value="${card.openTalkUrl}"/></div>
+          <div class="form-group"><label class="form-label">주요 알림 (줄바꿈으로 구분)</label><textarea class="form-textarea" id="edNotices">${(card.notices||[]).join('\n')}</textarea></div>
+          <button class="full-btn" onclick="saveStudioProfile()">기본정보 저장</button>
+        `;
+      } else if (tab === 'banner') {
+        const list = (card.slides || []).map((s, i) => `
+          <div class="post-card" style="display:flex; justify-content:space-between; align-items:center; gap:8px">
+            <div style="min-width:0; flex:1">
+              <strong style="font-size:12px">${s.type==='video'?'🎬 영상 임베드':'🖼️ 이미지'}</strong>
+              <div style="font-size:11.5px; color:var(--text-muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap">${s.url}</div>
+            </div>
+            <button class="post-btn" style="color:#ef4444" onclick="removeSlide(${i})">삭제</button>
           </div>
-          <a class="call-chip" style="text-decoration:none" href="tel:${item.phone.replace(/[^0-9]/g,'')}">통화</a>
-        </div>
-      `).join('');
-
-      openGenericModal('📒 내 명함첩', `
-        <div id="cardBookWrap">${renderList()}</div>
-        <div style="margin-top:12px; border-top:1px solid var(--border); padding-top:12px">
-          <strong style="font-size:13px; display:block; margin-bottom:8px">+ 새 명함 저장</strong>
-          <input class="form-input" id="cbName" placeholder="이름" style="margin-bottom:6px" />
-          <input class="form-input" id="cbComp" placeholder="회사/직책" style="margin-bottom:6px" />
-          <input class="form-input" id="cbPhone" placeholder="전화번호" style="margin-bottom:8px" />
-          <button class="full-btn" onclick="addCardBookItem()">명함첩에 추가</button>
-        </div>
-      `);
+        `).join('');
+        body.innerHTML = `
+          ${list}
+          <div style="border-top:1px solid var(--border); padding-top:12px; margin-top:8px">
+            <div class="form-group"><label class="form-label">유형 선택</label>
+              <select class="form-select" id="newSlideType">
+                <option value="image">🖼️ 이미지 URL / 파일</option>
+                <option value="video">🎬 영상 임베드 (유튜브 주소)</option>
+              </select>
+            </div>
+            <div class="form-group"><label class="form-label">이미지 URL 또는 유튜브 주소</label><input class="form-input" id="newSlideUrl" placeholder="https://..." /></div>
+            <div class="form-group"><label class="form-label">내 휴대폰/PC 사진 바로 업로드 (선택)</label><input type="file" accept="image/*" onchange="uploadLocalSlideImg(this)" /></div>
+            <div class="form-group"><label class="form-label">배너 설명 문구</label><input class="form-input" id="newSlideCap" placeholder="예: 인사말 또는 영상 설명" /></div>
+            <button class="full-btn" onclick="addSlideItem()">메인 배너에 추가</button>
+          </div>
+        `;
+      } else if (tab === 'platform') {
+        const curList = (card.platforms || []).map((p, i) => `
+          <div style="display:grid; grid-template-columns:42px 95px 1fr 48px; gap:6px; margin-bottom:8px; align-items:center">
+            <input class="form-input st-p-ico" value="${p.icon}" style="padding:8px; text-align:center"/>
+            <input class="form-input st-p-name" value="${p.name}" style="padding:8px"/>
+            <input class="form-input st-p-url" value="${p.url}" style="padding:8px"/>
+            <button class="post-btn" style="color:#ef4444; padding:8px 4px" onclick="removePlatform(${i})">삭제</button>
+          </div>
+        `).join('');
+        const presetBtns = PLATFORM_PRESETS.map(pr => `
+          <button class="tab-chip" onclick="addPresetPlatform('${pr.name}','${pr.icon}','${pr.url}')">+ ${pr.icon} ${pr.name}</button>
+        `).join('');
+        body.innerHTML = `
+          <p style="font-size:12px; color:var(--text-muted); margin-bottom:8px">버튼을 눌러 원하는 플랫폼을 추가하고 필요 없는 건 삭제하세요.</p>
+          <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:14px">${presetBtns}</div>
+          <div id="studioPlatRows">${curList}</div>
+          <button class="full-btn" onclick="saveStudioPlatforms()">플랫폼 목록 저장</button>
+        `;
+      } else if (tab === 'sections') {
+        const labels = {
+          notice: '🔔 주요 알림', npay: '💚 네이버페이 배너', service: '🎛️ 주요 서비스',
+          platform: '🌐 주요 플랫폼 바로가기', magazine: '📰 커뮤니티 & 정보 매거진',
+          schedule: '📆 다가오는 일정', footerBanner: '🌿 하단 홍보 배너'
+        };
+        const secs = card.sections || {};
+        body.innerHTML = `
+          <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:10px">명함에서 숨기고 싶은 분류의 체크를 해제하세요.</p>
+          ${Object.keys(labels).map(k => `
+            <label class="toggle-row">
+              <span>${labels[k]}</span>
+              <input type="checkbox" ${secs[k]!==false?'checked':''} onchange="toggleSection('${k}', this.checked)" style="width:18px; height:18px" />
+            </label>
+          `).join('')}
+        `;
+      } else if (tab === 'schedule') {
+        const evHtml = (card.events || []).map((ev, i) => `
+          <div class="post-card" style="display:flex; justify-content:space-between; align-items:center">
+            <div><strong>${ev.title}</strong><div style="font-size:12px; color:var(--text-muted)">${ev.date} ${ev.time} · ${ev.place}</div></div>
+            <button class="post-btn" style="color:#ef4444" onclick="deleteEvent(${i})">삭제</button>
+          </div>
+        `).join('');
+        body.innerHTML = `
+          ${evHtml}
+          <div style="border-top:1px solid var(--border); padding-top:12px">
+            <div class="form-group"><label class="form-label">날짜</label><input class="form-input" type="date" id="evDate" value="2026-12-31"/></div>
+            <div class="form-group"><label class="form-label">시간</label><input class="form-input" id="evTime" value="14:00"/></div>
+            <div class="form-group"><label class="form-label">일정 제목</label><input class="form-input" id="evTitle" placeholder="예: 고객 미팅"/></div>
+            <div class="form-group"><label class="form-label">장소</label><input class="form-input" id="evPlace" placeholder="예: 강남역 / 온라인"/></div>
+            <button class="full-btn" onclick="addEventItem()">일정 추가</button>
+          </div>
+        `;
+      } else if (tab === 'security') {
+        body.innerHTML = `
+          <div class="form-group"><label class="form-label">내 명함 새 비밀번호 (당사자 직접 변경)</label><input class="form-input" type="password" id="myNewPw" placeholder="새 비밀번호 입력"/></div>
+          <button class="full-btn" onclick="changeMyCardPassword()">비밀번호 변경하기</button>
+          <hr style="margin:16px 0; border:none; border-top:1px solid var(--border)">
+          <p style="font-size:12px; color:var(--text-muted); margin-bottom:8px">
+            💡 <strong>깃허브 배포용 내보내기</strong>: 이 파일을 다운로드해 깃허브 <code>cards/${card.id}.json</code>에 올리면 다른 사람 폰에서도 내 최신 명함이 보입니다.
+          </p>
+          <button class="btn-outline" style="width:100%" onclick="exportCardJson('${card.id}')">📥 내 명함 JSON 다운로드</button>
+        `;
+      }
     }
-    function addCardBookItem() {
-      const name = document.getElementById('cbName').value.trim();
-      const company = document.getElementById('cbComp').value.trim();
-      const phone = document.getElementById('cbPhone').value.trim();
-      if (!name || !phone) return showToast('이름과 전화번호를 입력하세요.');
-      state.cardBook.unshift({ name, company, phone });
-      saveState();
-      openCardBook();
-      showToast('📒 명함첩에 저장되었습니다.');
+
+    function saveStudioProfile() {
+      const c = getCard();
+      c.name = document.getElementById('edName').value.trim();
+      c.company = document.getElementById('edComp').value.trim();
+      c.role = document.getElementById('edRole').value.trim();
+      c.slogan = document.getElementById('edSlogan').value.trim();
+      c.phone = document.getElementById('edPhone').value.trim();
+      c.email = document.getElementById('edEmail').value.trim();
+      c.address = document.getElementById('edAddr').value.trim();
+      c.openTalkUrl = document.getElementById('edTalk').value.trim();
+      c.notices = document.getElementById('edNotices').value.split('\n').map(s => s.trim()).filter(Boolean);
+      saveDB(); renderAll(); showToast('✅ 기본정보가 저장되었습니다.');
     }
 
-    function openCreateCard() {
-      const isAdmin = !!(state.user && state.user.isAdmin);
-      document.getElementById('createCardLockMsg').style.display = isAdmin ? 'none' : 'block';
-      document.getElementById('createCardFormWrap').style.display = isAdmin ? 'block' : 'none';
-      document.getElementById('generatedUrlBox').style.display = 'none';
-      openModal('createCardModal');
+    function uploadLocalSlideImg(input) {
+      const file = input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => { document.getElementById('newSlideUrl').value = e.target.result; showToast('📷 사진이 불러와졌습니다. [추가]를 누르세요.'); };
+      reader.readAsDataURL(file);
+    }
+    function addSlideItem() {
+      const type = document.getElementById('newSlideType').value;
+      const url = document.getElementById('newSlideUrl').value.trim();
+      const caption = document.getElementById('newSlideCap').value.trim();
+      if (!url) return showToast('이미지 또는 영상 주소를 입력하세요.');
+      getCard().slides.push({ type, url, caption });
+      saveDB(); renderAll(); renderStudioTab('banner');
+    }
+    function removeSlide(i) { getCard().slides.splice(i, 1); saveDB(); renderAll(); renderStudioTab('banner'); }
+
+    function addPresetPlatform(name, icon, url) {
+      getCard().platforms.push({ name, icon, url });
+      saveDB(); renderAll(); renderStudioTab('platform');
+    }
+    function removePlatform(i) { getCard().platforms.splice(i, 1); saveDB(); renderAll(); renderStudioTab('platform'); }
+    function saveStudioPlatforms() {
+      const icons = document.querySelectorAll('.st-p-ico');
+      const names = document.querySelectorAll('.st-p-name');
+      const urls = document.querySelectorAll('.st-p-url');
+      const next = [];
+      names.forEach((n, i) => { if (n.value.trim()) next.push({ icon: icons[i].value || '🔗', name: n.value.trim(), url: urls[i].value.trim() || '#' }); });
+      getCard().platforms = next;
+      saveDB(); renderAll(); showToast('✅ 플랫폼이 저장되었습니다.');
     }
 
-    function generateCustomCardUrl() {
+    function toggleSection(key, val) {
+      const c = getCard();
+      c.sections = c.sections || {};
+      c.sections[key] = val;
+      saveDB(); renderAll();
+    }
+
+    function addEventItem() {
+      const date = document.getElementById('evDate').value;
+      const time = document.getElementById('evTime').value.trim();
+      const title = document.getElementById('evTitle').value.trim();
+      const place = document.getElementById('evPlace').value.trim();
+      if (!date || !title) return showToast('날짜와 일정 제목을 입력하세요.');
+      getCard().events.push({ date, time, title, place });
+      saveDB(); renderAll(); renderStudioTab('schedule');
+    }
+    function deleteEvent(i) { getCard().events.splice(i, 1); saveDB(); renderAll(); renderStudioTab('schedule'); }
+
+    async function changeMyCardPassword() {
+      const np = document.getElementById('myNewPw').value.trim();
+      if (np.length < 4) return showToast('비밀번호는 4자 이상 입력하세요.');
+      getCard().pwHash = await hashPw(np);
+      saveDB(); showToast('🔐 본인 명함 비밀번호가 변경되었습니다!');
+    }
+
+    function exportCardJson(cardId) {
+      const data = JSON.stringify(db.cards[cardId], null, 2);
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([data], { type: 'application/json' }));
+      a.download = `${cardId}.json`;
+      a.click();
+    }
+
+    /* =====================================================================
+       8. 관리자 총괄 센터 (고객명함 발급/전환/회원목록/탈퇴삭제)
+       ===================================================================== */
+    function openAdminCreateTrigger() {
+      if (db.session?.role === 'admin') {
+        openAdminCenter('create');
+      } else {
+        openAuthModal('login');
+        showToast('👑 새 명함 제작은 관리자 로그인 후 이용 가능합니다.');
+      }
+    }
+
+    function openAdminCenter(startTab = 'create') {
+      if (db.session?.role !== 'admin') return openAuthModal('login');
+      openModal('adminCenterModal');
+      const btns = document.querySelectorAll('#adminTabs .tab-chip');
+      const map = { create: 0, cards: 1, members: 2, security: 3 };
+      renderAdminTab(startTab, btns[map[startTab] || 0]);
+    }
+
+    function renderAdminTab(tab, btnEl) {
+      document.querySelectorAll('#adminTabs .tab-chip').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      const body = document.getElementById('adminBody');
+
+      if (tab === 'create') {
+        const platChks = PLATFORM_PRESETS.map(p => `<label style="font-size:12.5px"><input type="checkbox" class="adm-plat" value="${p.name}" ${['홈페이지','블로그'].includes(p.name)?'checked':''}/> ${p.icon} ${p.name}</label>`).join(' ');
+        body.innerHTML = `
+          <div class="form-group"><label class="form-label">고객 고유 ID (영문/숫자, URL에 사용됨)</label><input class="form-input" id="mkId" placeholder="예: hong2027" /></div>
+          <div class="form-group"><label class="form-label">고객 초기 비밀번호</label><input class="form-input" type="password" id="mkPw" placeholder="고객 로그인용 비밀번호" /></div>
+          <div class="form-group"><label class="form-label">이름</label><input class="form-input" id="mkName" placeholder="예: 홍길동" /></div>
+          <div class="form-group"><label class="form-label">소속 / 직책</label><input class="form-input" id="mkRole" placeholder="예: (주)미래 / 대표" /></div>
+          <div class="form-group"><label class="form-label">전화번호</label><input class="form-input" id="mkPhone" placeholder="010-1234-5678" /></div>
+          <div class="form-group"><label class="form-label">이메일</label><input class="form-input" id="mkEmail" placeholder="email@domain.com" /></div>
+          <div class="form-group"><label class="form-label">초기 플랫폼 선택</label><div style="display:flex; flex-wrap:wrap; gap:8px">${platChks}</div></div>
+          <button class="full-btn" onclick="adminCreateCustomerCard()">고객 명함 발급 & QR 생성</button>
+          <div id="adminCreatedResult" style="display:none; margin-top:14px; background:var(--bg-soft); padding:12px; border-radius:14px; text-align:center"></div>
+        `;
+      } else if (tab === 'cards') {
+        body.innerHTML = Object.values(db.cards).map(c => `
+          <div class="post-card">
+            <div style="display:flex; justify-content:space-between; align-items:center">
+              <div>
+                <strong>${c.name}</strong> <span style="font-size:11.5px; color:var(--text-muted)">(ID: ${c.id})</span>
+                <div style="font-size:12px; color:var(--text-sub)">${c.company} · ${c.phone}</div>
+              </div>
+              <div style="display:flex; gap:5px">
+                <button class="post-btn" onclick="switchToCard('${c.id}')">열기/수정</button>
+                ${c.id!=='owner' ? `<button class="post-btn" style="color:#ef4444" onclick="deleteCustomerCard('${c.id}')">삭제</button>` : ''}
+              </div>
+            </div>
+          </div>
+        `).join('');
+      } else if (tab === 'members') {
+        body.innerHTML = db.members.length ? db.members.map((m, i) => `
+          <div class="post-card" style="display:flex; justify-content:space-between; align-items:center">
+            <div><strong>${m.name}</strong> <span style="font-size:12px; color:var(--text-muted)">(${m.joinedAt})</span><div style="font-size:12.5px">${m.phone}</div></div>
+            <button class="post-btn" style="color:#ef4444" onclick="deleteMember(${i})">강제탈퇴</button>
+          </div>
+        `).join('') : '<p style="text-align:center; color:var(--text-muted); padding:20px">가입한 일반 회원이 없습니다.</p>';
+      } else if (tab === 'security') {
+        body.innerHTML = `
+          <div class="form-group"><label class="form-label">관리자 새 비밀번호</label><input class="form-input" type="password" id="admNewPw" placeholder="새 관리자 비번"/></div>
+          <button class="full-btn" onclick="changeAdminPassword()">관리자 비번 변경</button>
+        `;
+      }
+    }
+
+    async function adminCreateCustomerCard() {
+      const id = document.getElementById('mkId').value.trim().replace(/[^a-zA-Z0-9_-]/g, '');
+      const pw = document.getElementById('mkPw').value.trim();
       const name = document.getElementById('mkName').value.trim();
-      const phone = document.getElementById('mkPhone').value.trim();
       const role = document.getElementById('mkRole').value.trim();
+      const phone = document.getElementById('mkPhone').value.trim();
       const email = document.getElementById('mkEmail').value.trim();
-      if (!name || !phone) return showToast('이름과 전화번호는 필수입니다.');
+      if (!id || !pw || !name || !phone) return showToast('고유 ID, 초기 비번, 이름, 전화번호는 필수입니다.');
 
       const plats = [];
-      document.querySelectorAll('.mk-plat:checked').forEach(chk => {
-        const iconMap = { '홈페이지': '🏠', '네이버 블로그': '📝', '유튜브': '▶️', '인스타그램': '📸' };
-        plats.push({ name: chk.value, icon: iconMap[chk.value] || '🔗', url: 'https://www.naver.com' });
+      document.querySelectorAll('.adm-plat:checked').forEach(chk => {
+        const pr = PLATFORM_PRESETS.find(x => x.name === chk.value);
+        if (pr) plats.push({ ...pr });
       });
 
-      const payload = {
-        card: { name, phone, role: role || '대표', company: '터치명함 회원', email: email || state.card.email },
-        platforms: plats
-      };
-      const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
-      const url = `${location.origin}${location.pathname}?c=${encoded}`;
-      const box = document.getElementById('generatedUrlBox');
-      box.style.display = 'block';
-      box.innerHTML = `
-        <strong>✅ ${name} 님 전용 명함 링크가 생성되었습니다!</strong><br><br>
-        <a href="${url}" target="_blank" style="color:var(--primary-light)">${url}</a><br><br>
-        <button class="btn-primary" onclick="navigator.clipboard?.writeText('${url}'); showToast('링크가 복사되었습니다!')">링크 복사하기</button>
+      const newCard = makeDefaultCard(id, {
+        pwHash: await hashPw(pw),
+        name,
+        company: role.split('/')[0]?.trim() || '터치명함',
+        role: role || '대표',
+        phone,
+        email: email || 'contact@example.com',
+        platforms: plats,
+        posts: [],
+        events: [],
+        notices: [`[안내] ${name} 님의 공식 전자명함입니다.`],
+        likeCount: 120,
+        shareCount: 15
+      });
+      db.cards[id] = newCard;
+      saveDB();
+
+      const targetUrl = `${location.origin}${location.pathname}?id=${encodeURIComponent(id)}`;
+      const resBox = document.getElementById('adminCreatedResult');
+      resBox.style.display = 'block';
+      resBox.innerHTML = `
+        <strong style="font-size:13.5px">✅ ${name} 님 전용 명함 생성 완료!</strong><br>
+        <div id="adminCreatedQr" style="margin:10px auto"></div>
+        <div style="font-size:11.5px; word-break:break-all; margin-bottom:8px">${targetUrl}</div>
+        <div style="display:flex; gap:6px; justify-content:center">
+          <button class="btn-primary" onclick="navigator.clipboard?.writeText('${targetUrl}'); showToast('링크 복사 완료')">링크 복사</button>
+          <button class="btn-outline" onclick="exportCardJson('${id}')">JSON 저장</button>
+          <button class="btn-outline" onclick="switchToCard('${id}')">바로 편집</button>
+        </div>
       `;
+      if (window.QRCode) new QRCode(document.getElementById('adminCreatedQr'), { text: targetUrl, width: 110, height: 110 });
     }
 
-    function openGiftModal() {
-      openGenericModal('🎁 톡 선물하기', `
-        <p style="font-size:13.5px; color:var(--text-sub); line-height:1.5; margin-bottom:14px">
-          ${state.card.name} 님에게 감사 커피·상품권을 선물하거나, 지인에게 톡 선물을 보낼 수 있습니다.
-        </p>
-        <a class="full-btn" style="display:block; text-align:center; text-decoration:none; background:#fee500; color:#3c1e1e" href="https://gift.kakao.com" target="_blank">카카오톡 선물하기 바로가기</a>
-      `);
+    function switchToCard(cardId) {
+      activeCardId = cardId;
+      history.replaceState(null, '', cardId === 'owner' ? location.pathname : '?id=' + encodeURIComponent(cardId));
+      closeModal('adminCenterModal');
+      renderAll();
+      showToast(`🪪 ${getCard().name} 명함으로 전환되었습니다.`);
+    }
+    function deleteCustomerCard(id) { delete db.cards[id]; saveDB(); renderAdminTab('cards'); showToast('고객 명함이 삭제되었습니다.'); }
+    function deleteMember(i) { db.members.splice(i, 1); saveDB(); renderAdminTab('members'); showToast('회원이 삭제되었습니다.'); }
+    async function changeAdminPassword() {
+      const np = document.getElementById('admNewPw').value.trim();
+      if (np.length < 4) return showToast('4자 이상 입력하세요.');
+      db.adminHash = await hashPw(np);
+      saveDB();
+      showToast('👑 관리자 비밀번호가 변경되었습니다!');
     }
 
-    function openAiModal() { openModal('aiModal'); }
+    /* =====================================================================
+       9. 게시판, 달력, 서비스, AI비서, 광고
+       ===================================================================== */
+    function openBoardModal(cat) { currentBoardCat = cat; currentBoardPage = 1; renderBoardModal(); openModal('boardModal'); }
+    function renderBoardModal() {
+      const card = getCard();
+      const isOwner = canEditActiveCard();
+      document.getElementById('boardModalTitle').textContent = `${card.name} · ${currentBoardCat}`;
+      document.getElementById('boardOwnerBar').style.display = isOwner ? 'block' : 'none';
+      const cats = ['꿀팁정보', '꿀템정보', '핫이슈', '사는이야기'];
+      document.getElementById('boardCatTabs').innerHTML = cats.map(c => `<button class="tab-chip ${c===currentBoardCat?'active':''}" onclick="currentBoardCat='${c}'; currentBoardPage=1; renderBoardModal()">${c}</button>`).join('');
+
+      const list = (card.posts || []).filter(p => p.category === currentBoardCat).sort((a,b) => b.date.localeCompare(a.date) || b.id - a.id);
+      const totalPages = Math.max(1, Math.ceil(list.length / 10));
+      const slice = list.slice((currentBoardPage - 1) * 10, currentBoardPage * 10);
+
+      document.getElementById('boardPostList').innerHTML = slice.length ? slice.map(p => `
+        <div class="post-card">
+          <div class="post-title" onclick="document.getElementById('sum-${p.id}').classList.toggle('open')">${p.title} <span style="font-size:11px; color:var(--primary-light)">[요약▾]</span></div>
+          <div class="post-meta"><span>${p.date}</span><span>❤️ ${p.likes} · 💬 ${(p.comments||[]).length}</span></div>
+          <div class="post-summary" id="sum-${p.id}">
+            <p>${p.summary}</p>
+            ${p.embed ? (p.embed.includes('youtu') ? `<div style="position:relative;padding-bottom:56.25%;height:0;margin-top:8px"><iframe src="${toEmbedUrl(p.embed)}" style="position:absolute;inset:0;width:100%;height:100%;border:0" allowfullscreen></iframe></div>` : `<img src="${p.embed}" style="width:100%;border-radius:10px;margin-top:8px;max-height:190px;object-fit:cover"/>`) : ''}
+            <div style="margin-top:8px">${(p.comments||[]).map(cm => `<div style="font-size:12px;padding:4px 0;border-top:1px dashed var(--border)">💬 ${cm}</div>`).join('')}</div>
+            <div style="display:flex;gap:6px;margin-top:8px"><input class="form-input" id="cm-${p.id}" placeholder="댓글 입력..." style="padding:7px;font-size:12px"/><button class="mini-btn" onclick="addPostComment(${p.id})">등록</button></div>
+          </div>
+          <div class="post-actions">
+            <a class="post-btn" href="${p.url}" target="_blank" rel="noopener">🔗 원문/영상 보기</a>
+            <button class="post-btn" onclick="likePost(${p.id})">❤️ 좋아요 (${p.likes})</button>
+            <button class="post-btn" onclick="navigator.clipboard?.writeText('${p.url}'); showToast('링크 복사됨')">📤 공유</button>
+            ${isOwner ? `<button class="post-btn" style="color:#ef4444" onclick="deletePost(${p.id})">삭제</button>` : ''}
+          </div>
+        </div>
+      `).join('') : '<p style="text-align:center; padding:26px; color:var(--text-muted)">등록된 글이 없습니다.</p>';
+
+      let pag = '';
+      for (let i = 1; i <= totalPages; i++) pag += `<button class="page-btn ${i===currentBoardPage?'active':''}" onclick="currentBoardPage=${i}; renderBoardModal()">${i}</button>`;
+      document.getElementById('boardPagination').innerHTML = pag;
+    }
+
+    function openAddPostModal() { document.getElementById('newPostCat').value = currentBoardCat; openModal('addPostModal'); }
+    function saveNewPost() {
+      const title = document.getElementById('newPostTitle').value.trim();
+      const summary = document.getElementById('newPostSummary').value.trim();
+      if (!title || !summary) return showToast('제목과 요약을 입력하세요.');
+      getCard().posts.unshift({
+        id: Date.now(), category: document.getElementById('newPostCat').value,
+        date: new Date().toISOString().slice(0,10), title, summary,
+        url: document.getElementById('newPostUrl').value.trim() || '#',
+        embed: document.getElementById('newPostEmbed').value.trim(), likes: 1, comments: []
+      });
+      saveDB(); renderAll(); closeModal('addPostModal');
+      if (document.getElementById('boardModal').classList.contains('open')) renderBoardModal();
+      showToast('✅ 글이 등록되었습니다.');
+    }
+    function likePost(id) { const p = getCard().posts.find(x => x.id === id); if (p) { p.likes++; saveDB(); renderBoardModal(); } }
+    function addPostComment(id) {
+      const inp = document.getElementById('cm-' + id);
+      if (!inp.value.trim()) return;
+      const p = getCard().posts.find(x => x.id === id);
+      if (p) { p.comments = p.comments || []; p.comments.push(inp.value.trim()); saveDB(); renderBoardModal(); document.getElementById('sum-' + id)?.classList.add('open'); }
+    }
+    function deletePost(id) { const c = getCard(); c.posts = c.posts.filter(x => x.id !== id); saveDB(); renderAll(); renderBoardModal(); }
+
+    function openCalendarModal() { document.getElementById('calOwnerTitle').textContent = `${getCard().name} 님 일정표`; renderCalendar(); openModal('calendarModal'); }
+    function openCalendarForDate(ds) { const [y,m] = ds.split('-').map(Number); calYear=y; calMonth=m-1; selectedCalDate=ds; openCalendarModal(); }
+    function changeMonth(d) { calMonth += d; if (calMonth<0){calMonth=11;calYear--;} if(calMonth>11){calMonth=0;calYear++;} renderCalendar(); }
+    function goCalToday() { const n = new Date(); calYear=n.getFullYear(); calMonth=n.getMonth(); selectedCalDate=n.toISOString().slice(0,10); renderCalendar(); }
+    function renderCalendar() {
+      document.getElementById('calMonthLabel').textContent = `${calYear}년 ${calMonth + 1}월`;
+      const evs = getCard().events || [];
+      let html = ['일','월','화','수','목','금','토'].map((d,i)=>`<div class="cal-dow ${i===0?'sun':i===6?'sat':''}">${d}</div>`).join('');
+      const first = new Date(calYear, calMonth, 1).getDay(), last = new Date(calYear, calMonth + 1, 0).getDate();
+      for (let i=0; i<first; i++) html += `<div class="cal-day other"></div>`;
+      for (let d=1; d<=last; d++) {
+        const ds = `${calYear}-${String(calMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+        const dayEvs = evs.filter(e => e.date === ds);
+        html += `<div class="cal-day ${ds===selectedCalDate?'selected':''} ${dayEvs.length?'has-ev':''}" onclick="selectedCalDate='${ds}'; renderCalendar()"><span class="num">${d}</span>${dayEvs[0]?`<span class="cal-mini-tag">${dayEvs[0].title}</span>`:''}</div>`;
+      }
+      document.getElementById('calGrid').innerHTML = html;
+      const selEvs = evs.filter(e => e.date === selectedCalDate);
+      document.getElementById('calDetailBox').innerHTML = `<strong>${selectedCalDate} (${selEvs.length}건)</strong>` + (selEvs.length ? selEvs.map(ev => `
+        <div style="margin-top:8px">
+          <div style="font-weight:700">${ev.title}</div>
+          <div style="font-size:12px; color:var(--text-muted)">${ev.time} · ${ev.place}</div>
+          <div style="display:flex; gap:12px; margin-top:6px; font-size:12px">
+            <button style="background:none;border:none;color:var(--primary-light);font-weight:700;cursor:pointer" onclick="downloadICS('${ev.date}','${ev.time}','${ev.title}','${ev.place}')">📅 달력 저장</button>
+            <a style="color:var(--primary-light);font-weight:700;text-decoration:none" target="_blank" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(ev.title)}&dates=${ev.date.replace(/-/g,'')}T090000/${ev.date.replace(/-/g,'')}T100000">+ 구글 캘린더</a>
+          </div>
+        </div>
+      `).join('') : '<p style="font-size:12.5px; color:var(--text-muted); margin-top:6px">일정이 없습니다.</p>');
+    }
+    function downloadICS(date, time, title, place) {
+      const ics = `BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nDTSTART:${date.replace(/-/g,'')}T${time.replace(':','')}00\nSUMMARY:${title}\nLOCATION:${place}\nEND:VEVENT\nEND:VCALENDAR`;
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics], {type:'text/calendar'})); a.download = `${title}.ics`; a.click();
+    }
+
+    function doAttendance() {
+      const today = new Date().toISOString().slice(0,10);
+      if (db.lastCheckin === today) return showToast('📅 오늘 이미 출석체크를 완료했습니다!');
+      db.lastCheckin = today; db.points += 100; saveDB(); renderAll(); showToast('🎉 출석체크 +100P 적립!');
+    }
+    function openCardBook() {
+      openGenericModal('📒 내 명함첩', db.cardBook.map(c => `<div class="post-card" style="display:flex;justify-content:space-between;align-items:center"><div><strong>${c.name}</strong> <span style="font-size:12px;color:var(--text-muted)">${c.company}</span><div style="font-size:12px">${c.phone}</div></div><a class="call-chip" style="text-decoration:none" href="tel:${c.phone.replace(/[^0-9]/g,'')}">통화</a></div>`).join(''));
+    }
+    function openNaverPayAction(act) {
+      if (!db.session) return openAuthModal('signup');
+      openGenericModal('N pay', `<p style="font-size:13.5px;margin-bottom:12px">보유 포인트: <strong>${db.points.toLocaleString()} P</strong></p><a class="full-btn" style="display:block;text-align:center;text-decoration:none;background:#03c75a" href="https://new-m.pay.naver.com" target="_blank">네이버페이 ${act} 바로가기</a>`);
+    }
+    function openGiftModal() { openGenericModal('🎁 톡선물하기', `<a class="full-btn" style="display:block;text-align:center;text-decoration:none;background:#fee500;color:#3c1e1e" href="https://gift.kakao.com" target="_blank">카카오톡 선물하기 이동</a>`); }
+    function openVideoModal() { openGenericModal('🎬 홍보 영상', `<div style="position:relative;padding-bottom:56.25%;height:0"><iframe src="${toEmbedUrl(getCard().promoVideoUrl)}" style="position:absolute;inset:0;width:100%;height:100%;border:0" allowfullscreen></iframe></div>`); }
+    function openOpenTalk() { window.open(getCard().openTalkUrl, '_blank'); }
+    function openAdModal() {
+      document.getElementById('adModalPoints').textContent = db.points.toLocaleString() + ' P';
+      document.getElementById('adList').innerHTML = db.ads.map(ad => `<div class="post-card" style="display:flex;justify-content:space-between;align-items:center"><div><strong>${ad.title}</strong><div style="font-size:12px;color:var(--primary-light)">+${ad.reward} P</div></div><button class="btn-primary" onclick="watchAd(${ad.id})">보기</button></div>`).join('');
+      openModal('adModal');
+    }
+    function watchAd(id) {
+      const ad = db.ads.find(a => a.id === id);
+      if (ad) { window.open(ad.url, '_blank'); db.points += ad.reward; saveDB(); renderAll(); document.getElementById('adModalPoints').textContent = db.points.toLocaleString() + ' P'; showToast(`+${ad.reward} P 적립!`); }
+    }
+    function requestNpayPayout() {
+      if (db.points < 5000) return showToast('5,000 P 이상부터 네이버페이 지급 신청이 가능합니다.');
+      db.points -= 5000; saveDB(); renderAll(); openAdModal(); showToast('✅ 네이버페이 5,000원 지급 신청 완료!');
+    }
+
     function startVoiceCommand() {
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SR) return showToast('이 브라우저는 음성 인식을 지원하지 않아 텍스트 입력을 이용해 주세요.');
-      const recog = new SR();
-      recog.lang = 'ko-KR';
-      recog.onresult = e => {
-        document.getElementById('aiCmdInput').value = e.results[0][0].transcript;
-        runAiCommand();
-      };
-      recog.start();
-      showToast('🎙️ 말씀해 주세요...');
+      if (!SR) return showToast('음성 인식을 지원하지 않는 브라우저입니다.');
+      const r = new SR(); r.lang = 'ko-KR';
+      r.onresult = e => { document.getElementById('aiCmdInput').value = e.results[0][0].transcript; runAiCommand(); };
+      r.start();
     }
     function runAiCommand() {
       const cmd = document.getElementById('aiCmdInput').value.trim();
       const box = document.getElementById('aiReplyBox');
-      if (!cmd) return;
-      if (cmd.includes('전화')) {
-        box.innerHTML = `📞 ${state.card.name} 님(${state.card.phone})에게 전화 연결을 준비합니다.`;
-        setTimeout(() => { location.href = 'tel:' + state.card.phone.replace(/[^0-9]/g, ''); }, 700);
-      } else if (cmd.includes('문자')) {
-        box.innerHTML = `💬 ${state.card.name} 님에게 문자 창을 엽니다.`;
-        setTimeout(() => { location.href = 'sms:' + state.card.phone.replace(/[^0-9]/g, ''); }, 700);
-      } else if (cmd.includes('일정')) {
-        closeModal('aiModal');
-        openCalendarModal();
-      } else if (cmd.includes('포인트') || cmd.includes('LTE')) {
-        box.innerHTML = `🪙 현재 보유 포인트는 <strong>${state.points.toLocaleString()} P</strong> 입니다.`;
-      } else {
-        box.innerHTML = `🤖 "${cmd}" 명령을 확인했습니다. 상단 AI(제미나이·챗지피티·클로드 등) 버튼을 눌러 상세 질문도 할 수 있어요!`;
-      }
+      if (cmd.includes('전화')) location.href = 'tel:' + getCard().phone.replace(/[^0-9]/g, '');
+      else if (cmd.includes('문자')) location.href = 'sms:' + getCard().phone.replace(/[^0-9]/g, '');
+      else if (cmd.includes('일정')) { closeModal('aiModal'); openCalendarModal(); }
+      else if (cmd.includes('포인트') || cmd.includes('LTE')) box.textContent = `현재 보유 포인트는 ${db.points.toLocaleString()} P 입니다.`;
+      else box.textContent = `"${cmd}" 요청을 확인했습니다. 상단 AI 서비스를 선택해 자세히 물어보세요.`;
     }
-
-    function openVideoModal() {
-      openGenericModal('🎬 홍보 영상', `
-        <div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; border-radius:14px; background:#000; margin-bottom:12px">
-          <iframe src="${state.card.promoVideoUrl}" style="position:absolute; top:0; left:0; width:100%; height:100%; border:0" allowfullscreen></iframe>
-        </div>
-        <p style="font-size:13px; color:var(--text-sub)">친환경 스마트 터치명함 홍보 영상입니다.</p>
-      `);
-    }
-
-    function openAdModal() {
-      document.getElementById('adModalPoints').textContent = state.points.toLocaleString() + ' P';
-      document.getElementById('adList').innerHTML = state.ads.map(ad => `
-        <div class="post-card" style="display:flex; justify-content:space-between; align-items:center; gap:10px">
-          <div>
-            <div style="font-size:13.5px; font-weight:700">${ad.title}</div>
-            <div style="font-size:12px; color:var(--primary-light); font-weight:700; margin-top:3px">+${ad.reward} P 적립</div>
-          </div>
-          <button class="btn-primary" onclick="watchAd(${ad.id})">보기</button>
-        </div>
-      `).join('');
-      openModal('adModal');
-    }
-
-    function watchAd(adId) {
-      const ad = state.ads.find(a => a.id === adId);
-      if (!ad) return;
-      window.open(ad.url, '_blank');
-      state.points += ad.reward;
-      saveState();
-      renderAll();
-      document.getElementById('adModalPoints').textContent = state.points.toLocaleString() + ' P';
-      showToast(`🪙 광고 시청 완료! +${ad.reward} P가 적립되었습니다.`);
-    }
-
-    function requestNpayPayout() {
-      if (state.points < 5000) {
-        return showToast(`현재 ${state.points.toLocaleString()} P 입니다. 5,000 P 이상부터 네이버페이 지급 신청이 가능합니다.`);
-      }
-      if (!state.user) {
-        closeModal('adModal');
-        return openAuthModal('signup');
-      }
-      state.points -= 5000;
-      saveState();
-      renderAll();
-      document.getElementById('adModalPoints').textContent = state.points.toLocaleString() + ' P';
-      showToast('✅ 5,000원 네이버페이 지급 신청이 접수되었습니다!');
-    }
-
-    function openOpenTalk() {
-      window.open(state.card.openTalkUrl, '_blank');
-    }
-
-    /* =====================================================================
-       8. 관리자 편집 (주요 알림, 주요 플랫폼)
-       ===================================================================== */
-    function openEditNotices() {
-      openGenericModal('🔔 주요 알림 편집 (관리자)', `
-        <p style="font-size:12px; color:var(--text-muted); margin-bottom:8px">한 줄에 하나의 알림 내용을 입력하세요.</p>
-        <textarea class="form-textarea" id="editNoticeText" style="min-height:150px">${state.notices.join('\n')}</textarea>
-        <button class="full-btn" onclick="saveNotices()">저장하기</button>
-      `);
-    }
-    function saveNotices() {
-      state.notices = document.getElementById('editNoticeText').value.split('\n').map(s => s.trim()).filter(Boolean);
-      saveState();
-      renderAll();
-      closeModal('genericModal');
-      showToast('주요 알림이 수정되었습니다.');
-    }
-
-    function openEditPlatforms() {
-      const rows = state.platforms.map((p, i) => `
-        <div style="display:grid; grid-template-columns:46px 1fr 1fr; gap:6px; margin-bottom:8px">
-          <input class="form-input p-ico" value="${p.icon}" />
-          <input class="form-input p-name" value="${p.name}" placeholder="이름" />
-          <input class="form-input p-url" value="${p.url}" placeholder="URL" />
-        </div>
-      `).join('');
-      openGenericModal('🌐 주요 플랫폼 수정 (관리자)', `
-        <div id="platEditRows">${rows}</div>
-        <button class="btn-outline" style="width:100%; margin-bottom:8px" onclick="addPlatRow()">+ 플랫폼 행 추가</button>
-        <button class="full-btn" onclick="savePlatforms()">저장하기</button>
-      `);
-    }
-    function addPlatRow() {
-      const div = document.createElement('div');
-      div.style.cssText = 'display:grid; grid-template-columns:46px 1fr 1fr; gap:6px; margin-bottom:8px';
-      div.innerHTML = `<input class="form-input p-ico" value="🔗"/><input class="form-input p-name" placeholder="이름"/><input class="form-input p-url" placeholder="https://"/>`;
-      document.getElementById('platEditRows').appendChild(div);
-    }
-    function savePlatforms() {
-      const icons = document.querySelectorAll('.p-ico');
-      const names = document.querySelectorAll('.p-name');
-      const urls = document.querySelectorAll('.p-url');
-      const next = [];
-      names.forEach((n, i) => {
-        if (n.value.trim() && urls[i].value.trim()) {
-          next.push({ icon: icons[i].value || '🔗', name: n.value.trim(), url: urls[i].value.trim() });
-        }
-      });
-      state.platforms = next;
-      saveState();
-      renderAll();
-      closeModal('genericModal');
-      showToast('플랫폼 목록이 저장되었습니다.');
-    }
-
-    /* =====================================================================
-       9. 커뮤니티 게시판 (6-1 요구사항: 10개 단위 페이지네이션, 요약, 임베드, 댓글)
-       ===================================================================== */
-    function openBoardModal(cat) {
-      currentBoardCat = cat;
-      currentBoardPage = 1;
-      renderBoardModal();
-      openModal('boardModal');
-    }
-
-    function renderBoardModal() {
-      document.getElementById('boardModalTitle').textContent = currentBoardCat;
-      const cats = ['꿀팁정보', '꿀템정보', '핫이슈', '사는이야기'];
-      document.getElementById('boardCatTabs').innerHTML = cats.map(c => `
-        <button class="tab-chip ${c===currentBoardCat?'active':''}" onclick="currentBoardCat='${c}'; currentBoardPage=1; renderBoardModal()">${c}</button>
-      `).join('');
-
-      const isAdmin = !!(state.user && state.user.isAdmin);
-      document.getElementById('boardAdminBar').style.display = isAdmin ? 'block' : 'none';
-
-      const filtered = state.posts.filter(p => p.category === currentBoardCat).sort((a, b) => b.date.localeCompare(a.date) || b.id - a.id);
-      const perPage = 10;
-      const totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
-      const slice = filtered.slice((currentBoardPage - 1) * perPage, currentBoardPage * perPage);
-
-      document.getElementById('boardPostList').innerHTML = slice.length ? slice.map(p => {
-        const embedHtml = getEmbedHtml(p.embed);
-        const commentsHtml = (p.comments || []).map(cm => `<div style="font-size:12px; padding:4px 0; border-top:1px dashed var(--border)">💬 ${cm}</div>`).join('');
-        return `
-          <div class="post-card">
-            <div class="post-title" onclick="document.getElementById('sum-${p.id}').classList.toggle('open')">
-              ${p.title} <span style="font-size:11px; color:var(--primary-light)">[요약보기 ▾]</span>
-            </div>
-            <div class="post-meta">
-              <span>${p.date}</span>
-              <span>❤️ ${p.likes} · 💬 ${(p.comments||[]).length}</span>
-            </div>
-            <div class="post-summary" id="sum-${p.id}">
-              <p>${p.summary}</p>
-              ${embedHtml}
-              <div style="margin-top:8px">${commentsHtml}</div>
-              <div style="display:flex; gap:6px; margin-top:8px">
-                <input class="form-input" id="cm-in-${p.id}" placeholder="댓글 남기기..." style="padding:7px 10px; font-size:12px" />
-                <button class="mini-btn" onclick="addPostComment(${p.id})">등록</button>
-              </div>
-            </div>
-            <div class="post-actions">
-              <a class="post-btn" href="${p.url}" target="_blank" rel="noopener">🔗 본문/영상 바로가기</a>
-              <button class="post-btn" onclick="likePost(${p.id})">❤️ 좋아요 (${p.likes})</button>
-              <button class="post-btn" onclick="sharePost('${p.title}', '${p.url}')">📤 공유</button>
-              ${isAdmin ? `<button class="post-btn" style="color:#ef4444" onclick="deletePost(${p.id})">삭제</button>` : ''}
-            </div>
-          </div>
-        `;
-      }).join('') : '<p style="text-align:center; padding:30px 0; color:var(--text-muted)">등록된 글이 없습니다.</p>';
-
-      let pagHtml = '';
-      for (let i = 1; i <= totalPages; i++) {
-        pagHtml += `<button class="page-btn ${i===currentBoardPage?'active':''}" onclick="currentBoardPage=${i}; renderBoardModal()">${i}</button>`;
-      }
-      document.getElementById('boardPagination').innerHTML = pagHtml;
-    }
-
-    function getEmbedHtml(url) {
-      if (!url) return '';
-      if (url.includes('youtube.com') || url.includes('youtu.be')) {
-        let vid = '';
-        if (url.includes('v=')) vid = url.split('v=')[1].split('&')[0];
-        else vid = url.split('/').pop();
-        return `<div style="position:relative; padding-bottom:56.25%; height:0; margin-top:8px; border-radius:10px; overflow:hidden"><iframe src="https://www.youtube.com/embed/${vid}" style="position:absolute; inset:0; width:100%; height:100%; border:0" allowfullscreen></iframe></div>`;
-      }
-      return `<img src="${url}" style="width:100%; border-radius:10px; margin-top:8px; max-height:200px; object-fit:cover" />`;
-    }
-
-    function likePost(id) {
-      const post = state.posts.find(p => p.id === id);
-      if (post) { post.likes += 1; saveState(); renderBoardModal(); }
-    }
-    function sharePost(title, url) {
-      if (navigator.share) navigator.share({ title, url }).catch(() => {});
-      else { navigator.clipboard?.writeText(`${title}\n${url}`); showToast('글 링크가 복사되었습니다!'); }
-    }
-    function addPostComment(id) {
-      const inp = document.getElementById(`cm-in-${id}`);
-      const txt = inp.value.trim();
-      if (!txt) return;
-      const post = state.posts.find(p => p.id === id);
-      if (post) {
-        post.comments = post.comments || [];
-        post.comments.push(txt);
-        saveState();
-        renderBoardModal();
-        document.getElementById(`sum-${id}`)?.classList.add('open');
-      }
-    }
-    function deletePost(id) {
-      state.posts = state.posts.filter(p => p.id !== id);
-      saveState();
-      renderBoardModal();
-      renderAll();
-    }
-
-    function openAddPostModal() {
-      document.getElementById('newPostCat').value = currentBoardCat;
-      openModal('addPostModal');
-    }
-    function saveNewPost() {
-      const category = document.getElementById('newPostCat').value;
-      const title = document.getElementById('newPostTitle').value.trim();
-      const summary = document.getElementById('newPostSummary').value.trim();
-      const url = document.getElementById('newPostUrl').value.trim() || '#';
-      const embed = document.getElementById('newPostEmbed').value.trim();
-      if (!title || !summary) return showToast('제목과 요약 내용을 입력하세요.');
-      state.posts.unshift({
-        id: Date.now(),
-        category,
-        date: new Date().toISOString().slice(0, 10),
-        title, summary, url, embed, likes: 1, comments: []
-      });
-      saveState();
-      renderAll();
-      closeModal('addPostModal');
-      if (document.getElementById('boardModal').classList.contains('open')) {
-        currentBoardCat = category;
-        renderBoardModal();
-      }
-      showToast('✅ 새 글이 등록되었습니다!');
-    }
-
-    /* =====================================================================
-       10. 달력 일정표 팝업 (이미지 2, 3 스타일 + .ics 저장 + 구글캘린더)
-       ===================================================================== */
-    function openCalendarModal() {
-      document.getElementById('calOwnerTitle').textContent = `${state.card.name} 님 일정표`;
-      renderCalendar();
-      openModal('calendarModal');
-    }
-    function openCalendarForDate(dateStr) {
-      const [y, m] = dateStr.split('-').map(Number);
-      calYear = y; calMonth = m - 1; selectedCalDate = dateStr;
-      openCalendarModal();
-    }
-    function changeMonth(delta) {
-      calMonth += delta;
-      if (calMonth < 0) { calMonth = 11; calYear--; }
-      if (calMonth > 11) { calMonth = 0; calYear++; }
-      renderCalendar();
-    }
-    function goCalToday() {
-      const now = new Date();
-      calYear = now.getFullYear(); calMonth = now.getMonth();
-      selectedCalDate = now.toISOString().slice(0, 10);
-      renderCalendar();
-    }
-
-    function renderCalendar() {
-      document.getElementById('calMonthLabel').textContent = `${calYear}년 ${calMonth + 1}월`;
-      const grid = document.getElementById('calGrid');
-      const dows = ['일','월','화','수','목','금','토'];
-      let html = dows.map((d, i) => `<div class="cal-dow ${i===0?'sun':i===6?'sat':''}">${d}</div>`).join('');
-
-      const firstDay = new Date(calYear, calMonth, 1).getDay();
-      const lastDate = new Date(calYear, calMonth + 1, 0).getDate();
-      const prevLast = new Date(calYear, calMonth, 0).getDate();
-
-      for (let i = firstDay - 1; i >= 0; i--) {
-        html += `<div class="cal-day other"><span class="num">${prevLast - i}</span></div>`;
-      }
-      for (let d = 1; d <= lastDate; d++) {
-        const ds = `${calYear}-${String(calMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
-        const dayEvs = state.events.filter(e => e.date === ds);
-        const sel = ds === selectedCalDate ? 'selected' : '';
-        const has = dayEvs.length ? 'has-ev' : '';
-        html += `
-          <div class="cal-day ${sel} ${has}" onclick="selectedCalDate='${ds}'; renderCalendar()">
-            <span class="num">${d}</span>
-            ${dayEvs[0] ? `<span class="cal-mini-tag">${dayEvs[0].title}</span>` : ''}
-          </div>
-        `;
-      }
-      grid.innerHTML = html;
-      renderSelectedDateDetail();
-    }
-
-    function renderSelectedDateDetail() {
-      const box = document.getElementById('calDetailBox');
-      const evs = state.events.filter(e => e.date === selectedCalDate);
-      const [y, m, d] = selectedCalDate.split('-').map(Number);
-      const dayNames = ['일','월','화','수','목','금','토'];
-      const dow = dayNames[new Date(y, m - 1, d).getDay()];
-
-      let content = `<div style="display:flex; justify-content:space-between; margin-bottom:10px">
-        <strong>${m}월 ${d}일 (${dow})</strong>
-        <span style="font-size:12px; color:var(--text-muted)">${evs.length}건</span>
-      </div>`;
-
-      if (evs.length) {
-        content += evs.map(ev => {
-          const gDate = ev.date.replace(/-/g, '');
-          const gUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(ev.title)}&dates=${gDate}T090000/${gDate}T100000&location=${encodeURIComponent(ev.place)}`;
-          return `
-            <div style="margin-bottom:10px">
-              <div style="font-weight:800; font-size:14.5px">${ev.title} ${ev.sample ? '<span class="tag-sample">견본</span>' : ''}</div>
-              <div style="font-size:12.5px; color:var(--text-muted); margin-top:2px">${ev.time} · ${ev.place}</div>
-              <div class="cal-action-links">
-                <button onclick="downloadICS('${ev.date}', '${ev.time}', '${ev.title}', '${ev.place}')">📅 휴대전화 달력에 저장</button>
-                <a href="${gUrl}" target="_blank">+ 구글 캘린더</a>
-              </div>
-            </div>
-          `;
-        }).join('');
-      } else {
-        content += `<p style="font-size:13px; color:var(--text-muted)">등록된 일정이 없습니다.</p>`;
-      }
-      box.innerHTML = content;
-    }
-
-    function downloadICS(date, time, title, place) {
-      const cleanDate = date.replace(/-/g, '');
-      const cleanTime = time.replace(':', '') + '00';
-      const ics = [
-        'BEGIN:VCALENDAR', 'VERSION:2.0', 'BEGIN:VEVENT',
-        `DTSTART:${cleanDate}T${cleanTime}`,
-        `SUMMARY:${title}`,
-        `LOCATION:${place}`,
-        'END:VEVENT', 'END:VCALENDAR'
-      ].join('\n');
-      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = `${title}.ics`;
-      a.click();
-      showToast('📅 달력 파일(.ics)이 저장되었습니다!');
-    }
-
-    /* =====================================================================
-       11. 개인정보처리방침 & 공통 모달/토스트 유틸
-       ===================================================================== */
-    function openPrivacyModal() {
-      openGenericModal('개인정보 처리방침', `
-        <div style="font-size:13px; color:var(--text-sub); line-height:1.65">
-          1. 수집 항목: 이름, 휴대전화 번호 (간편 가입 및 명함 생성 시)<br>
-          2. 이용 목적: 전자명함 제공, 네이버페이 연동 확인, 포인트 적립 관리<br>
-          3. 보유 기간: 브라우저 내 로컬 저장되며 회원 탈퇴(로그아웃/초기화) 시 즉시 파기됩니다.<br>
-          4. 문의처: ${state.card.email} / ${state.card.phone}
-        </div>
-      `);
-    }
+    function openPrivacyModal() { openGenericModal('개인정보 처리방침', `<p style="font-size:13px;line-height:1.6;color:var(--text-sub)">회원가입 시 수집된 전화번호·이름은 전자명함 서비스 제공에만 활용되며, 탈퇴 시 즉시 삭제됩니다.</p>`); }
 
     function openModal(id) { document.getElementById(id).classList.add('open'); }
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
-    function openGenericModal(title, bodyHtml) {
-      document.getElementById('genericModalTitle').textContent = title;
-      document.getElementById('genericModalBody').innerHTML = bodyHtml;
-      openModal('genericModal');
-    }
-    document.querySelectorAll('.modal-backdrop').forEach(m => {
-      m.addEventListener('click', e => { if (e.target === m) m.classList.remove('open'); });
-    });
+    function openGenericModal(title, html) { document.getElementById('genericModalTitle').textContent = title; document.getElementById('genericModalBody').innerHTML = html; openModal('genericModal'); }
+    document.querySelectorAll('.modal-backdrop').forEach(m => m.addEventListener('click', e => { if (e.target === m) m.classList.remove('open'); }));
 
     let toastTimer;
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
-    }
+    function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2500); }
 
-    // 초기 실행
     renderAll();
   </script>
 </body>
