@@ -452,6 +452,23 @@
     .toggle-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; background: var(--bg-soft); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 8px; font-size: 13px; font-weight: 700; }
     .toast { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); background: rgba(15,23,42,0.92); color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 700; z-index: 350; display: none; white-space: nowrap; max-width: 92vw; overflow: hidden; text-overflow: ellipsis; }
     .toast.show { display: block; }
+    /* === 모바일 팝업 상단 여백 및 닫기 버튼 개선 === */
+.modal {
+  padding-top: max(56px, calc(env(safe-area-inset-top, 0px) + 40px)) !important;
+  padding-bottom: max(14px, env(safe-area-inset-bottom, 0px)) !important;
+}
+.modal > div {
+  max-height: calc(100dvh - 82px) !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch;
+}
+@media (max-width: 520px) {
+  .modal {
+    align-items: flex-end !important;
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+  }
+}
   </style>
 </head>
 <body data-tone="light">
@@ -2809,5 +2826,151 @@
     initArrivalIntro();
     syncFromCloud();
   </script>
+  <script>
+(function () {
+  // 1) 모바일 모달 X 버튼 크기 확대, 상단 고정, 편집/관리자 하단 닫기 버튼 추가
+  function enhanceModalCloseUI() {
+    document.querySelectorAll('.modal').forEach(function (modal) {
+      var box = modal.firstElementChild;
+      if (!box) return;
+
+      box.querySelectorAll('button').forEach(function (btn) {
+        var txt = (btn.textContent || '').trim();
+        if (txt === '✕' || txt === '×' || txt === 'X') {
+          btn.style.minWidth = '42px';
+          btn.style.minHeight = '42px';
+          btn.style.fontSize = '18px';
+          btn.style.display = 'inline-flex';
+          btn.style.alignItems = 'center';
+          btn.style.justifyContent = 'center';
+          btn.style.borderRadius = '50%';
+          btn.style.cursor = 'pointer';
+
+          var head = btn.parentElement;
+          if (head && head !== box) {
+            head.style.position = 'sticky';
+            head.style.top = '0';
+            head.style.zIndex = '30';
+            var bg = getComputedStyle(head).backgroundColor;
+            if (!bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent') {
+              var boxBg = getComputedStyle(box).backgroundColor;
+              head.style.backgroundColor =
+                (!boxBg || boxBg === 'rgba(0, 0, 0, 0)' || boxBg === 'transparent')
+                  ? '#ffffff'
+                  : boxBg;
+            }
+          }
+        }
+      });
+
+      if ((modal.id === 'studioModal' || modal.id === 'adminModal') && !box.querySelector('.mobile-bottom-close-wrap')) {
+        var wrap = document.createElement('div');
+        wrap.className = 'mobile-bottom-close-wrap';
+        wrap.style.cssText = 'position:sticky;bottom:8px;z-index:25;padding:6px 0 2px;margin-top:14px;text-align:center;pointer-events:none;';
+
+        var closeBottomBtn = document.createElement('button');
+        closeBottomBtn.type = 'button';
+        closeBottomBtn.textContent = '✕ 창 닫기';
+        closeBottomBtn.style.cssText = 'width:100%;height:44px;border-radius:12px;border:1px solid #cbd5e1;background:#f8fafc;color:#1e293b;font-weight:700;font-size:14px;cursor:pointer;pointer-events:auto;box-shadow:0 4px 12px rgba(15,23,42,0.14);';
+        closeBottomBtn.addEventListener('click', function () {
+          var topX = Array.from(box.querySelectorAll('button')).find(function (b) {
+            var t = (b.textContent || '').trim();
+            return t === '✕' || t === '×' || t === 'X';
+          });
+          if (topX) {
+            topX.click();
+          } else {
+            modal.classList.remove('open');
+            if (modal.style.display && modal.style.display !== 'none') modal.style.display = '';
+          }
+        });
+
+        wrap.appendChild(closeBottomBtn);
+        box.appendChild(wrap);
+      }
+    });
+  }
+
+  // 2) 휴대폰 뒤로가기 시 사이트 종료 대신 열린 팝업창만 닫기
+  var openStack = [];
+  var pushedDepth = 0;
+
+  function isModalOpen(el) {
+    if (!el || !el.classList || !el.classList.contains('modal')) return false;
+    if (el.classList.contains('open')) return true;
+    var disp = el.style.display;
+    return !!disp && disp !== 'none';
+  }
+
+  function closeModalEl(el) {
+    if (!el) return;
+    el.classList.remove('open');
+    if (el.style.display && el.style.display !== 'none') {
+      el.style.display = '';
+    }
+    if (getComputedStyle(el).display !== 'none') {
+      el.style.display = 'none';
+    }
+  }
+
+  function syncModalsWithHistory() {
+    enhanceModalCloseUI();
+
+    document.querySelectorAll('.modal').forEach(function (m) {
+      var opened = isModalOpen(m);
+      var idx = openStack.indexOf(m);
+      if (opened && idx === -1) {
+        openStack.push(m);
+      } else if (!opened && idx !== -1) {
+        openStack.splice(idx, 1);
+      }
+    });
+
+    while (pushedDepth < openStack.length) {
+      pushedDepth++;
+      try {
+        history.pushState({ __modalDepth: pushedDepth }, '');
+      } catch (e) {}
+    }
+
+    if (pushedDepth > openStack.length) {
+      var diff = openStack.length - pushedDepth;
+      pushedDepth = openStack.length;
+      try {
+        history.go(diff);
+      } catch (e) {}
+    }
+  }
+
+  window.addEventListener('popstate', function (e) {
+    var targetDepth = (e.state && typeof e.state.__modalDepth === 'number') ? e.state.__modalDepth : 0;
+    if (targetDepth < pushedDepth) {
+      pushedDepth = targetDepth;
+      while (openStack.length > targetDepth) {
+        var topModal = openStack.pop();
+        closeModalEl(topModal);
+      }
+    }
+  });
+
+  var observer = new MutationObserver(function () {
+    syncModalsWithHistory();
+  });
+
+  function initModalFixes() {
+    enhanceModalCloseUI();
+    document.querySelectorAll('.modal').forEach(function (m) {
+      observer.observe(m, { attributes: true, attributeFilter: ['class', 'style'] });
+    });
+    syncModalsWithHistory();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initModalFixes);
+  } else {
+    initModalFixes();
+  }
+})();
+</script>
 </body>
 </html>
