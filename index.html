@@ -1601,635 +1601,686 @@
         showToast('🖼️ QR과 URL이 포함된 명함 이미지가 저장되었습니다!');
       }, 120);
     }
-        /* =====================================================================
+      /* =====================================================================
        7. 좋아요, 공유(카카오 SDK 리치카드 + 기본 공유), 언어, 톤
        ===================================================================== */
-    function toggleLike(){
-      const c = getActiveCard();
-      c.likes = (c.likes || 0) + (likedThisSession ? -1 : 1);
-      if(c.likes < 0) c.likes = 0;
-      likedThisSession = !likedThisSession;
+    function toggleLike() {
+      const c = getCard();
+      c.liked = !c.liked;
+      c.likeCount = Math.max(0, (c.likeCount || 0) + (c.liked ? 1 : -1));
       saveDB();
-      document.getElementById('likeCount').innerText = c.likes;
-      document.getElementById('likeIcon').innerText = likedThisSession ? '♥' : '♡';
-      showToast(likedThisSession ? t('좋아요를 눌렀습니다!') : t('좋아요를 취소했습니다.'));
+      renderAll();
+      showToast(c.liked ? '❤️ 좋아요를 눌렀습니다.' : '좋아요를 취소했습니다.');
     }
 
-    function getSharePreviewImg(c){
-      const firstSlideImg = (c.slides || []).find(s => s && s.img);
-      const raw = c.photo || (firstSlideImg && firstSlideImg.img) || '';
-      if(raw && /^https?:\/\//i.test(raw)) return raw;
-      return SITE_BASE_URL + 'og-card.jpg';
-    }
-
-    function openShareModal(){
-      const c = getActiveCard();
+    function openShareModal() {
+      const c = getCard();
       const url = location.href;
-      document.getElementById('shareUrlInput').value = url;
+      document.getElementById('shareModalTitle').textContent = `${c.name} 님의 명함 보내기`;
+      document.getElementById('shareCardRole').textContent = c.role || '';
+      document.getElementById('shareCardName').textContent = c.name || '';
+      document.getElementById('shareCardComp').textContent = c.company || '';
+      document.getElementById('shareCardFull').textContent = `${c.name} · ${c.company}`;
+      document.getElementById('shareCardSub').textContent = c.slogan || c.phone || '';
+      const firstImg = (c.slides || []).find(s => s.type !== 'video' && s.url)?.url || DEFAULT_OG_IMG;
+      document.getElementById('shareCardImgBox').style.backgroundImage = `url('${firstImg}')`;
 
-      const box = document.getElementById('shareCardImgBox');
-      if(c.photo){
-        box.innerHTML = `<img src="${escHtml(c.photo)}" alt="대표 프로필">`;
-      } else {
-        box.innerText = (c.name || '명함').slice(0,2);
-      }
-      document.getElementById('shareModalTitle').innerText = `${c.name} ${c.role ? '· ' + c.role : ''}`;
-      document.getElementById('shareModalDesc').innerText = `${c.company || ''} ${c.slogan ? '— ' + c.slogan : ''}`.trim() || '모바일 스마트 전자명함';
-
-      const qrBox = document.getElementById('shareQrBox');
-      qrBox.innerHTML = '';
-      if(typeof QRCode !== 'undefined'){
-        new QRCode(qrBox, { text: url, width: 120, height: 120, colorDark:'#111827', colorLight:'#ffffff', correctLevel: QRCode.CorrectLevel.M });
+      const qrEl = document.getElementById('qrcode');
+      qrEl.innerHTML = '';
+      if (typeof QRCode !== 'undefined') {
+        new QRCode(qrEl, { text: url, width: 100, height: 100, colorDark: '#111827', colorLight: '#ffffff' });
       }
       openModal('shareModal');
     }
 
-    function shareVia(type){
-      const c = getActiveCard();
+    function shareVia(type) {
+      const c = getCard();
       const url = location.href;
-      const shareTitle = `${c.name}${c.role ? ' ('+c.role+')' : ''} · 스마트 명함`;
-      const shareDesc = c.slogan || c.company || '모바일에서 바로 확인하는 스마트 전자명함';
-      const text = `[${c.name}] ${c.role || ''} 모바일 스마트 명함\n${c.slogan || ''}\n${url}`;
+      const title = `${c.name} (${c.company}) | 스마트 터치명함`;
+      const desc = c.slogan || `${c.role} · 연락처/약력/일정 바로 확인`;
+      const firstImg = (c.slides || []).find(s => s.type !== 'video' && s.url)?.url || DEFAULT_OG_IMG;
+      const imgUrl = /^https?:\/\//i.test(firstImg) ? firstImg : DEFAULT_OG_IMG;
 
-      if(type === 'kakao'){
-        if(KAKAO_JS_KEY && typeof Kakao !== 'undefined'){
-          try{
-            if(!Kakao.isInitialized()) Kakao.init(KAKAO_JS_KEY);
-            Kakao.Share.sendDefault({
+      c.shareCount = (c.shareCount || 0) + 1;
+      saveDB();
+      document.getElementById('shareCount').textContent = c.shareCount.toLocaleString();
+
+      if (type === 'kakao') {
+        if (KAKAO_JS_KEY && window.Kakao && window.Kakao.isInitialized()) {
+          try {
+            window.Kakao.Share.sendDefault({
               objectType: 'feed',
               content: {
-                title: shareTitle,
-                description: shareDesc,
-                imageUrl: getSharePreviewImg(c),
+                title,
+                description: desc,
+                imageUrl: imgUrl,
                 link: { mobileWebUrl: url, webUrl: url }
               },
-              buttons: [
-                { title: '모바일 명함 보기', link: { mobileWebUrl: url, webUrl: url } }
-              ]
+              buttons: [{ title: '모바일 명함 보기', link: { mobileWebUrl: url, webUrl: url } }]
             });
             return;
-          }catch(e){
-            console.warn('Kakao Share error:', e);
-          }
+          } catch (e) {}
         }
-        if(navigator.share){
-          navigator.share({ title: shareTitle, text: shareDesc, url }).catch(()=>{});
+        if (navigator.share) {
+          navigator.share({ title, text: desc, url }).catch(() => {});
         } else {
-          if(navigator.clipboard) navigator.clipboard.writeText(url);
-          showToast('명함 링크가 복사되었습니다! 카카오톡 채팅방에 붙여넣기 하세요.');
+          if (navigator.clipboard) navigator.clipboard.writeText(url);
+          showToast('📋 명함 주소가 복사되었습니다! 카카오톡에 붙여넣기 하세요.');
         }
-      } else if(type === 'sms'){
-        location.href = `sms:?body=${encodeURIComponent(text)}`;
-      } else if(type === 'copy'){
-        if(navigator.clipboard) navigator.clipboard.writeText(url);
-        showToast(t('명함 링크가 복사되었습니다!'));
-      } else if(type === 'native'){
-        if(navigator.share) navigator.share({ title: shareTitle, text: shareDesc, url }).catch(()=>{});
-        else {
-          if(navigator.clipboard) navigator.clipboard.writeText(url);
-          showToast(t('링크가 복사되었습니다.'));
+      } else if (type === 'sms') {
+        location.href = `sms:?body=${encodeURIComponent(`[${c.name} 님의 스마트 명함]\n${desc}\n${url}`)}`;
+      } else if (type === 'copy') {
+        if (navigator.clipboard) navigator.clipboard.writeText(url);
+        showToast('📋 명함 링크가 복사되었습니다!');
+      } else if (type === 'native') {
+        if (navigator.share) {
+          navigator.share({ title, text: desc, url }).catch(() => {});
+        } else {
+          if (navigator.clipboard) navigator.clipboard.writeText(url);
+          showToast('📋 링크가 복사되었습니다.');
         }
       }
     }
 
-    async function setLang(lang){
-      currentLang = lang;
-      localStorage.setItem('tc_lang', lang);
-      await renderAll();
-      showToast(t('언어가 변경되었습니다.'));
+    function openToneModal() {
+      const cur = getCard().tone || 'light';
+      document.getElementById('toneGrid').innerHTML = TONES.map(t => `
+        <button class="tone-chip ${cur === t.id ? 'active' : ''}" onclick="applyToneChoice('${t.id}')">
+          <span class="tone-swatch" style="background:${t.color}"></span>
+          <span>${t.name}</span>
+        </button>
+      `).join('');
+      openModal('toneModal');
     }
 
-    function openToneModal(){
-      openModal('toneModal');
+    function applyToneChoice(toneId) {
+      getCard().tone = toneId;
+      saveDB();
+      renderAll();
+      closeModal('toneModal');
+      showToast('🎨 배경 톤이 변경되었습니다.');
+    }
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.querySelectorAll('.lang-option').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+      });
+      closeModal('langModal');
+      renderAll();
+      showToast('🌐 언어가 변경되었습니다.');
     }
 
     /* =====================================================================
        8. 로그인 / 회원가입 / 비밀번호 변경 / 회원탈퇴
        ===================================================================== */
-    function openAuthModal(tab){
+    function openAuthModal(tab) {
       switchAuthTab(tab || 'login');
       openModal('authModal');
     }
-    function switchAuthTab(tab){
-      document.getElementById('authTabLogin').classList.toggle('active', tab==='login');
-      document.getElementById('authTabSignup').classList.toggle('active', tab==='signup');
-      document.getElementById('loginBox').style.display = tab==='login' ? 'block' : 'none';
-      document.getElementById('signupBox').style.display = tab==='signup' ? 'block' : 'none';
-    }
-    async function submitLogin(){
-      const id = document.getElementById('loginUser').value.trim();
-      const pw = document.getElementById('loginPw').value;
-      if(!id || !pw) return showToast('아이디와 비밀번호를 입력하세요.');
 
-      if(id === 'admin'){
-        const h = await hashPw(pw);
-        if(h === db.adminPwHash){
-          db.session = { role:'admin', userId:'admin', name:'총괄관리자', cardId:'owner' };
-          saveDB();
-          closeModal('authModal');
-          await renderAll();
-          showToast('관리자로 로그인했습니다.');
-          return;
-        }
-        return showToast('관리자 비밀번호가 올바르지 않습니다.');
-      }
+    function switchAuthTab(tab) {
+      const isLogin = tab !== 'signup';
+      document.getElementById('tabLoginBtn').classList.toggle('active', isLogin);
+      document.getElementById('tabSignupBtn').classList.toggle('active', !isLogin);
+      document.getElementById('loginPane').style.display = isLogin ? 'block' : 'none';
+      document.getElementById('signupPane').style.display = isLogin ? 'none' : 'block';
+    }
+
+    async function submitLogin() {
+      const id = document.getElementById('loginId').value.trim();
+      const pw = document.getElementById('loginPw').value;
+      if (!id || !pw) return showToast('아이디(또는 휴대전화)와 비밀번호를 입력하세요.');
 
       const h = await hashPw(pw);
-      const user = db.users.find(u => u.id === id && u.pwHash === h);
-      if(user){
-        db.session = { role: user.role || 'member', userId: user.id, name: user.name, cardId: user.cardId || null };
+      if ((id === 'admin' || id === '관리자') && h === db.adminHash) {
+        db.session = { role: 'admin', id: 'admin', name: '총괄관리자' };
         saveDB();
         closeModal('authModal');
-        if(user.cardId && db.cards[user.cardId]){
-          activeCardId = user.cardId;
-          setCardUrl(user.cardId);
-        }
-        await renderAll();
-        showToast(`${user.name}님 환영합니다!`);
+        renderAll();
+        showToast('👑 관리자로 로그인했습니다.');
         return;
       }
 
-      const card = Object.values(db.cards).find(c => (c.ownerUserId === id || c.id === id) && c.ownerPwHash === h);
-      if(card){
-        db.session = { role:'customer', userId: id, name: card.name, cardId: card.id };
-        saveDB();
+      const card = Object.values(db.cards).find(c =>
+        (c.id === id || (c.phone && c.phone.replace(/[^0-9]/g, '') === id.replace(/[^0-9]/g, ''))) &&
+        c.pwHash && c.pwHash === h
+      );
+      if (card) {
+        db.session = { role: 'customer', id: card.id, cardId: card.id, name: card.name };
         activeCardId = card.id;
         setCardUrl(card.id);
+        saveDB();
         closeModal('authModal');
-        await renderAll();
-        showToast(`${card.name} 고객님 명함으로 로그인했습니다.`);
+        renderAll();
+        showToast(`⚙️ ${card.name} 님 명함으로 로그인했습니다.`);
         return;
       }
 
-      showToast('아이디 또는 비밀번호를 확인해 주세요.');
-    }
-
-    async function submitSignup(){
-      const id = document.getElementById('signupId').value.trim();
-      const name = document.getElementById('signupName').value.trim();
-      const pw = document.getElementById('signupPw').value;
-      const pw2 = document.getElementById('signupPwConfirm').value;
-      const phone = document.getElementById('signupPhone').value.trim();
-      if(!id || !name || !pw) return showToast('아이디, 이름, 비밀번호를 모두 입력하세요.');
-      if(!/^[a-zA-Z0-9_]{3,20}$/.test(id)) return showToast('아이디는 영문·숫자·밑줄 3~20자로 입력하세요.');
-      if(pw.length < 4) return showToast('비밀번호는 4자 이상 입력하세요.');
-      if(pw !== pw2) return showToast('비밀번호 확인이 일치하지 않습니다.');
-      if(id === 'admin' || db.users.some(u=>u.id===id) || db.cards[id]) return showToast('이미 사용 중인 아이디입니다.');
-
-      const pwHash = await hashPw(pw);
-      const newUser = { id, name, phone, pwHash, role:'member', points:50, createdAt:Date.now() };
-      db.users.push(newUser);
-      db.session = { role:'member', userId:id, name, cardId:null };
-      saveDB();
-      closeModal('authModal');
-      await renderAll();
-      showToast(`${name}님 회원가입 완료! (가입 축하 +50P)`);
-    }
-
-    function openMemberPwModal(){
-      if(!db.session) return openAuthModal('login');
-      document.getElementById('memberCurPw').value = '';
-      document.getElementById('memberNewPw').value = '';
-      document.getElementById('memberNewPw2').value = '';
-      const wBar = document.getElementById('btnWithdrawBar');
-      if(wBar) wBar.style.display = (db.session.role === 'admin') ? 'none' : 'block';
-      openModal('memberPwModal');
-    }
-
-    async function changeMemberPw(){
-      const cur = document.getElementById('memberCurPw').value;
-      const nw = document.getElementById('memberNewPw').value;
-      const nw2 = document.getElementById('memberNewPw2').value;
-      if(!cur || !nw) return showToast('현재 비밀번호와 새 비밀번호를 입력하세요.');
-      if(nw.length < 4) return showToast('새 비밀번호는 4자 이상이어야 합니다.');
-      if(nw !== nw2) return showToast('새 비밀번호 확인이 일치하지 않습니다.');
-      const curH = await hashPw(cur);
-      const newH = await hashPw(nw);
-
-      if(db.session.role === 'admin'){
-        if(curH !== db.adminPwHash) return showToast('현재 비밀번호가 틀립니다.');
-        db.adminPwHash = newH;
-        saveDB(); closeModal('memberPwModal');
-        return showToast('관리자 비밀번호가 변경되었습니다.');
+      const mem = db.members.find(m =>
+        (m.id === id || (m.phone && m.phone.replace(/[^0-9]/g, '') === id.replace(/[^0-9]/g, ''))) &&
+        m.pwHash === h
+      );
+      if (mem) {
+        db.session = { role: 'member', id: mem.id, name: mem.name };
+        saveDB();
+        closeModal('authModal');
+        renderAll();
+        showToast(`👤 ${mem.name} 님 환영합니다!`);
+        return;
       }
 
-      const u = db.users.find(x => x.id === db.session.userId);
-      const card = db.session.cardId ? db.cards[db.session.cardId] : null;
-      const validUser = u && u.pwHash === curH;
-      const validCard = card && card.ownerPwHash === curH;
-      if(!validUser && !validCard) return showToast('현재 비밀번호가 일치하지 않습니다.');
-
-      if(u) u.pwHash = newH;
-      if(card) card.ownerPwHash = newH;
-      saveDB();
-      closeModal('memberPwModal');
-      showToast('비밀번호가 안전하게 변경되었습니다.');
+      showToast('아이디(휴대전화) 또는 비밀번호가 올바르지 않습니다.');
     }
 
-    async function doLogout(){
+    async function submitSignup() {
+      const id = document.getElementById('regId').value.trim();
+      const phone = document.getElementById('regPhone').value.trim();
+      const name = document.getElementById('regName').value.trim();
+      const pw = document.getElementById('regPw').value;
+      const agree = document.getElementById('regAgree').checked;
+
+      if (!id || !phone || !name || !pw) return showToast('필수 항목을 모두 입력하세요.');
+      if (!/^[a-zA-Z0-9_]{3,20}$/.test(id)) return showToast('아이디는 영문·숫자·밑줄 3~20자로 입력하세요.');
+      if (pw.length < 4) return showToast('비밀번호는 4자 이상 입력하세요.');
+      if (!agree) return showToast('개인정보 수집 동의에 체크해 주세요.');
+      if (id === 'admin' || db.cards[id] || db.members.some(m => m.id === id)) {
+        return showToast('이미 사용 중인 아이디입니다.');
+      }
+
+      const pwHash = await hashPw(pw);
+      const newMem = {
+        id, phone, name, pwHash,
+        points: 50, cardBook: [], attendanceDates: [], createdAt: Date.now()
+      };
+      db.members.push(newMem);
+      db.session = { role: 'member', id, name };
+      saveDB();
+      closeModal('authModal');
+      renderAll();
+      showToast(`🎉 ${name} 님 가입을 환영합니다!`);
+    }
+
+    function doLogout() {
       db.session = null;
       saveDB();
-      await renderAll();
+      renderAll();
       showToast('로그아웃 되었습니다.');
     }
 
-    function openWithdrawModal(){
-      if(!db.session) return openAuthModal('login');
-      if(db.session.role === 'admin'){
-        return showToast('총괄관리자 계정은 탈퇴할 수 없습니다.');
-      }
-      document.getElementById('withdrawPw').value = '';
-      document.getElementById('withdrawAgreeCheck').checked = false;
-      openModal('withdrawModal');
+    function openMemberPwModal() {
+      if (!db.session) return openAuthModal('login');
+      const isAdmin = db.session.role === 'admin';
+      openGenericModal('🔐 비밀번호 변경', `
+        <div class="form-group"><label class="form-label">현재 비밀번호</label><input class="form-input" type="password" id="mpCurPw" placeholder="현재 비밀번호"></div>
+        <div class="form-group"><label class="form-label">새 비밀번호 (4자 이상)</label><input class="form-input" type="password" id="mpNewPw" placeholder="새 비밀번호"></div>
+        <div class="form-group"><label class="form-label">새 비밀번호 확인</label><input class="form-input" type="password" id="mpNewPw2" placeholder="새 비밀번호 재입력"></div>
+        <button class="full-btn" onclick="changeMemberPw()">비밀번호 변경하기</button>
+        ${!isAdmin ? `
+          <div style="margin-top:16px;padding:12px;border:1px dashed #ef4444;border-radius:12px;background:rgba(239,68,68,0.05)">
+            <div style="font-size:12px;font-weight:700;color:#dc2626;margin-bottom:8px">⚠️ 회원 정보와 보유 데이터를 삭제하시겠습니까?</div>
+            <button type="button" class="btn-outline" style="width:100%;color:#dc2626;border-color:#fca5a5" onclick="closeModal('genericModal');openWithdrawModal()">회원탈퇴 진행</button>
+          </div>
+        ` : ''}
+      `);
     }
 
-    async function confirmWithdraw(){
-      if(!db.session || db.session.role === 'admin') return;
-      const pw = document.getElementById('withdrawPw').value;
-      const agreed = document.getElementById('withdrawAgreeCheck').checked;
-      if(!pw) return showToast('본인 확인을 위해 현재 비밀번호를 입력하세요.');
-      if(!agreed) return showToast('회원탈퇴 안내 동의 체크박스에 체크해 주세요.');
+    async function changeMemberPw() {
+      const cur = document.getElementById('mpCurPw').value;
+      const nw = document.getElementById('mpNewPw').value;
+      const nw2 = document.getElementById('mpNewPw2').value;
+      if (!cur || !nw) return showToast('현재 비밀번호와 새 비밀번호를 입력하세요.');
+      if (nw.length < 4) return showToast('새 비밀번호는 4자 이상이어야 합니다.');
+      if (nw !== nw2) return showToast('새 비밀번호 확인이 일치하지 않습니다.');
+
+      const curH = await hashPw(cur);
+      const newH = await hashPw(nw);
+
+      if (db.session.role === 'admin') {
+        if (curH !== db.adminHash) return showToast('현재 비밀번호가 틀립니다.');
+        db.adminHash = newH;
+        saveDB();
+        closeModal('genericModal');
+        return showToast('관리자 비밀번호가 변경되었습니다.');
+      }
+
+      if (db.session.role === 'customer') {
+        const card = db.cards[db.session.cardId];
+        if (!card || card.pwHash !== curH) return showToast('현재 비밀번호가 틀립니다.');
+        card.pwHash = newH;
+        saveDB();
+        closeModal('genericModal');
+        return showToast('명함 비밀번호가 변경되었습니다.');
+      }
+
+      const mem = db.members.find(m => m.id === db.session.id);
+      if (!mem || mem.pwHash !== curH) return showToast('현재 비밀번호가 틀립니다.');
+      mem.pwHash = newH;
+      saveDB();
+      closeModal('genericModal');
+      showToast('비밀번호가 변경되었습니다.');
+    }
+
+    function openWithdrawModal() {
+      if (!db.session) return openAuthModal('login');
+      if (db.session.role === 'admin') return showToast('관리자 계정은 탈퇴할 수 없습니다.');
+      openGenericModal('⚠️ 회원탈퇴', `
+        <div style="padding:12px;border-radius:12px;background:rgba(239,68,68,0.08);border:1px solid #fecaca;font-size:12.5px;line-height:1.5;margin-bottom:12px;color:#b91c1c">
+          탈퇴하시면 회원 정보${db.session.role === 'customer' && db.session.cardId !== 'owner' ? ' 및 본인 명함 데이터' : ''}가 즉시 삭제되며 복구할 수 없습니다.
+        </div>
+        <div class="form-group"><label class="form-label">본인 확인 (현재 비밀번호)</label><input class="form-input" type="password" id="wdPw" placeholder="현재 비밀번호 입력"></div>
+        <label style="display:flex;align-items:flex-start;gap:8px;font-size:12.5px;margin:10px 0;cursor:pointer">
+          <input type="checkbox" id="wdAgree" style="margin-top:3px">
+          <span>위 안내 사항을 확인하였으며 회원탈퇴에 동의합니다.</span>
+        </label>
+        <button class="full-btn" style="background:#dc2626" onclick="confirmWithdraw()">회원탈퇴 완료하기</button>
+      `);
+    }
+
+    async function confirmWithdraw() {
+      if (!db.session || db.session.role === 'admin') return;
+      const pw = document.getElementById('wdPw').value;
+      const agree = document.getElementById('wdAgree').checked;
+      if (!pw) return showToast('현재 비밀번호를 입력하세요.');
+      if (!agree) return showToast('탈퇴 동의 체크박스에 체크해 주세요.');
 
       const curH = await hashPw(pw);
-      const uid = db.session.userId;
-      const u = db.users.find(x => x.id === uid);
-      const ownedCardId = db.session.cardId || (u && u.cardId) || null;
-      const card = ownedCardId ? db.cards[ownedCardId] : null;
-
-      const validUser = u && u.pwHash === curH;
-      const validCard = card && card.ownerPwHash === curH;
-      if(!validUser && !validCard){
-        return showToast('현재 비밀번호가 일치하지 않습니다.');
-      }
-
-      db.users = (db.users || []).filter(x => x.id !== uid);
-      if(db.attendanceByUser && db.attendanceByUser[uid]) delete db.attendanceByUser[uid];
-
-      if(ownedCardId && ownedCardId !== 'owner' && db.cards[ownedCardId]){
-        const c = db.cards[ownedCardId];
-        if(c.ownerUserId === uid || c.id === uid || db.session.role === 'customer'){
-          delete db.cards[ownedCardId];
+      if (db.session.role === 'customer') {
+        const cid = db.session.cardId;
+        const card = db.cards[cid];
+        if (!card || card.pwHash !== curH) return showToast('비밀번호가 일치하지 않습니다.');
+        if (cid !== 'owner') delete db.cards[cid];
+        if (activeCardId === cid && cid !== 'owner') {
+          activeCardId = 'owner';
+          setCardUrl('owner');
         }
-      }
-
-      if(activeCardId === ownedCardId && ownedCardId !== 'owner'){
-        activeCardId = 'owner';
-        setCardUrl('owner');
+      } else {
+        const mem = db.members.find(m => m.id === db.session.id);
+        if (!mem || mem.pwHash !== curH) return showToast('비밀번호가 일치하지 않습니다.');
+        db.members = db.members.filter(m => m.id !== db.session.id);
       }
 
       db.session = null;
       saveDB();
-      closeModal('withdrawModal');
-      await renderAll();
-      showToast('회원탈퇴가 완료되었습니다. 그동안 이용해 주셔서 감사합니다.');
+      closeModal('genericModal');
+      renderAll();
+      showToast('회원탈퇴가 완료되었습니다.');
     }
 
     /* =====================================================================
-       9. 내 명함 편집 스튜디오 & 관리자 총괄 센터
+       9. 내 명함 관리 스튜디오 & 관리자 총괄 센터
        ===================================================================== */
-    let currentStudioTab = 'profile';
-    const STUDIO_TABS = [
-      { id:'profile', label:'기본프로필' },
-      { id:'banner', label:'배너·영상' },
-      { id:'portfolio', label:'포트폴리오' },
-      { id:'platforms', label:'플랫폼·약력' },
-      { id:'services', label:'주요서비스' },
-      { id:'events', label:'일정표' },
-      { id:'company', label:'회사·입금·톡' },
-      { id:'ads', label:'내광고' },
-      { id:'security', label:'비밀번호' }
-    ];
-
-    function openMyStudio(){
-      if(!canEditActiveCard()){
-        showToast('본인 명함 로그인 후 편집할 수 있습니다.');
-        return openAuthModal('login');
-      }
-      const c = getActiveCard();
-      document.getElementById('studioModalTitle').innerText = `✏️ [${c.name}] 명함 편집 스튜디오`;
-      currentStudioTab = 'profile';
-      renderStudioTab();
-      openModal('myStudioModal');
-    }
-
-    function renderStudioTab(){
-      const c = getActiveCard();
-      const tabsEl = document.getElementById('studioTabs');
-      tabsEl.innerHTML = STUDIO_TABS.map(tb =>
-        `<button class="tab-pill ${currentStudioTab===tb.id?'active':''}" onclick="currentStudioTab='${tb.id}';renderStudioTab();">${tb.label}</button>`
-      ).join('');
-
-      const body = document.getElementById('studioBody');
-
-      if(currentStudioTab === 'profile'){
-        body.innerHTML = `
-          <div class="info-banner">수정 후 하단 <b>[저장 및 즉시 반영]</b> 버튼을 누르면 클라우드 DB에도 자동 저장되어 모든 방문자에게 즉시 보입니다.</div>
-          <div class="field-group"><label class="field-label">성함 / 브랜드명</label><input class="field-input" id="st_name" value="${escHtml(c.name)}"></div>
-          <div class="field-group"><label class="field-label">직함 / 전문분야</label><input class="field-input" id="st_role" value="${escHtml(c.role)}"></div>
-          <div class="field-group"><label class="field-label">소속 / 회사명</label><input class="field-input" id="st_company" value="${escHtml(c.company)}"></div>
-          <div class="field-group"><label class="field-label">한 줄 슬로건 (상단 공지)</label><input class="field-input" id="st_slogan" value="${escHtml(c.slogan)}"></div>
-          <div class="field-group"><label class="field-label">주요 알림 문구</label><textarea class="field-textarea" id="st_notice">${escHtml(c.notice)}</textarea></div>
-          <div class="field-group"><label class="field-label">대표 전화번호</label><input class="field-input" id="st_phone" value="${escHtml(c.phone)}"></div>
-          <div class="field-group"><label class="field-label">이메일 주소</label><input class="field-input" id="st_email" value="${escHtml(c.email)}"></div>
-          <div class="field-group"><label class="field-label">구글지도 연동 주소</label><input class="field-input" id="st_address" value="${escHtml(c.address)}"></div>
-          <div class="field-group"><label class="field-label">명함 한줄 인사말 (종이명함 뒷면)</label><input class="field-input" id="st_paperIntro" value="${escHtml(c.paperIntro||'')}"></div>
-          <div class="field-group">
-            <label class="field-label">상단 헤더 로고 이미지 (URL 또는 파일업로드)</label>
-            <input class="field-input" id="st_headerLogo" value="${escHtml(c.headerLogo||'')}" placeholder="https://... 또는 아래 파일 선택">
-            <input type="file" accept="image/*" style="margin-top:6px;font-size:12px;" onchange="readImgToInput(this, 'st_headerLogo', 320)">
-          </div>
-          <div class="field-group">
-            <label class="field-label">프로필 사진 (URL 또는 파일업로드)</label>
-            <input class="field-input" id="st_photo" value="${escHtml(c.photo||'')}" placeholder="https://... 또는 아래 파일 선택">
-            <input type="file" accept="image/*" style="margin-top:6px;font-size:12px;" onchange="readImgToInput(this, 'st_photo', 500)">
-          </div>
-          <div class="field-group">
-            <label class="field-label">종이명함 디자인 템플릿</label>
-            <select class="field-select" id="st_paperTemplate">
-              <option value="classic" ${c.paperTemplate==='classic'?'selected':''}>클래식 화이트</option>
-              <option value="blackgold" ${c.paperTemplate==='blackgold'?'selected':''}>블랙 & 골드</option>
-              <option value="navy" ${c.paperTemplate==='navy'?'selected':''}>네이비 스트라이프</option>
-              <option value="ecogreen" ${c.paperTemplate==='ecogreen'?'selected':''}>에코 그린</option>
-              <option value="gradient" ${c.paperTemplate==='gradient'?'selected':''}>퍼플 그라디언트</option>
-            </select>
-          </div>
-          <button class="btn-primary" onclick="saveStudioProfile()">💾 저장 및 즉시 반영</button>
-        `;
-      } else if(currentStudioTab === 'banner'){
-        const slides = c.slides || [];
-        const videos = c.promoVideos || [];
-        body.innerHTML = `
-          <div class="info-banner">이미지·유튜브 배너는 최대 5개까지 등록할 수 있습니다. 파일 업로드 시 자동 압축되어 안정적으로 저장됩니다.</div>
-          <div style="font-size:13px;font-weight:900;margin-bottom:8px;">📸 상단 배너 슬라이드 (${slides.length}/5)</div>
-          ${slides.map((s,i)=>`
-            <div style="padding:10px;border:1px solid var(--border);border-radius:12px;margin-bottom:8px;">
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-                <b style="font-size:12px;">슬라이드 ${i+1} (${s.type==='youtube'?'유튜브':'이미지'})</b>
-                <button class="btn-sm btn-danger" onclick="removeSlideItem(${i})">삭제</button>
-              </div>
-              <div style="font-size:12px;color:var(--muted);">${escHtml(s.badge)} · ${escHtml(s.title)}</div>
-            </div>
-          `).join('')}
-          ${slides.length < 5 ? `
-            <div style="padding:12px;background:var(--surface-2);border-radius:12px;margin-bottom:14px;">
-              <div style="font-weight:800;font-size:13px;margin-bottom:8px;">+ 새 배너 추가</div>
-              <select class="field-select" id="newSlideType" style="margin-bottom:8px;">
-                <option value="image">이미지 배너</option>
-                <option value="youtube">유튜브 영상 배너</option>
-              </select>
-              <input class="field-input" id="newSlideBadge" placeholder="뱃지 (예: SMART BUSINESS)" style="margin-bottom:6px;">
-              <input class="field-input" id="newSlideTitle" placeholder="배너 제목" style="margin-bottom:6px;">
-              <input class="field-input" id="newSlideSub" placeholder="부제목 설명" style="margin-bottom:6px;">
-              <input class="field-input" id="newSlideImg" placeholder="이미지 URL 또는 파일 선택" style="margin-bottom:6px;">
-              <input type="file" accept="image/*" style="margin-bottom:8px;font-size:12px;" onchange="readImgToInput(this, 'newSlideImg', 860)">
-              <input class="field-input" id="newSlideYoutube" placeholder="유튜브 URL (유튜브 선택 시)" style="margin-bottom:8px;">
-              <button class="btn-primary" onclick="addSlideItem()">+ 배너 슬라이드 추가</button>
-            </div>
-          `:''}
-
-          <div style="font-size:13px;font-weight:900;margin:14px 0 8px;">🎬 홍보영상 피드 (${videos.length}개)</div>
-          ${videos.map((v,i)=>`
-            <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border:1px solid var(--border);border-radius:10px;margin-bottom:6px;">
-              <span style="font-size:12px;">${escHtml(v.title)}</span>
-              <button class="btn-sm btn-danger" onclick="removePromoVideo(${i})">삭제</button>
-            </div>
-          `).join('')}
-          <div style="display:grid;gap:6px;margin-top:8px;margin-bottom:12px;">
-            <input class="field-input" id="newVidTitle" placeholder="홍보영상 제목">
-            <input class="field-input" id="newVidUrl" placeholder="유튜브 링크 또는 영상 URL">
-            <button class="btn-outline" onclick="addPromoVideo()">+ 홍보영상 추가</button>
-          </div>
-          <button class="btn-primary" onclick="saveStudioBannerAll()">💾 배너·홍보영상 저장 및 즉시 반영</button>
-        `;
-      } else if(currentStudioTab === 'portfolio'){
-        const list = c.portfolios || [];
-        body.innerHTML = `
-          <div class="info-banner">포트폴리오 카드를 추가·삭제한 뒤 아래 저장 버튼을 눌러주세요.</div>
-          ${list.map((p,i)=>`
-            <div style="display:flex;justify-content:space-between;align-items:center;padding:10px;border:1px solid var(--border);border-radius:12px;margin-bottom:8px;">
-              <div>
-                <div style="font-weight:800;font-size:13px;">${escHtml(p.tag)} · ${escHtml(p.title)}</div>
-                <div style="font-size:11px;color:var(--muted);">${escHtml(p.desc)}</div>
-              </div>
-              <button class="btn-sm btn-danger" onclick="removePortfolioItem(${i})">삭제</button>
-            </div>
-          `).join('')}
-          <div style="padding:12px;background:var(--surface-2);border-radius:12px;margin-bottom:12px;">
-            <div style="font-weight:800;font-size:13px;margin-bottom:8px;">+ 새 포트폴리오 추가</div>
-            <input class="field-input" id="pf_tag" placeholder="분류 태그 (예: 프로젝트, 시공사례)" style="margin-bottom:6px;">
-            <input class="field-input" id="pf_title" placeholder="포트폴리오 제목" style="margin-bottom:6px;">
-            <input class="field-input" id="pf_desc" placeholder="간단 설명" style="margin-bottom:6px;">
-            <input class="field-input" id="pf_img" placeholder="이미지 URL 또는 파일 선택" style="margin-bottom:6px;">
-            <input type="file" accept="image/*" style="margin-bottom:6px;font-size:12px;" onchange="readImgToInput(this, 'pf_img', 860)">
-            <input class="field-input" id="pf_link" placeholder="연결 URL (선택)" style="margin-bottom:8px;">
-            <button class="btn-outline" onclick="addPortfolioItem()">+ 포트폴리오 목록에 추가</button>
-          </div>
-          <button class="btn-primary" onclick="saveAllPortfolios()">💾 포트폴리오 저장 및 즉시 반영</button>
-        `;
-      } else if(currentStudioTab === 'platforms'){
-        const plats = c.platforms || [];
-        body.innerHTML = `
-          <div class="field-group">
-            <label class="field-label">주요 약력 (줄바꿈으로 구분)</label>
-            <textarea class="field-textarea" id="st_careers" style="min-height:110px;">${escHtml((c.careers||[]).join('\n'))}</textarea>
-          </div>
-          <button class="btn-primary" style="margin-bottom:16px;" onclick="saveStudioCareers()">💾 약력 저장 및 즉시 반영</button>
-
-          <div style="font-size:13px;font-weight:900;margin-bottom:8px;">🌐 바로가기 플랫폼 (${plats.length}개)</div>
-          ${plats.map((p,i)=>`
-            <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border:1px solid var(--border);border-radius:10px;margin-bottom:6px;">
-              <span style="font-size:12px;">${escHtml(p.icon)} <b>${escHtml(p.name)}</b> <span style="color:var(--muted);">${escHtml(p.url)}</span></span>
-              <button class="btn-sm btn-danger" onclick="removePlatformItem(${i})">삭제</button>
-            </div>
-          `).join('')}
-
-          <div style="padding:12px;background:var(--surface-2);border-radius:12px;margin-top:8px;margin-bottom:10px;">
-            <div style="font-weight:800;font-size:12px;margin-bottom:6px;">+ 자주 쓰는 플랫폼 추가</div>
-            <select class="field-select" id="presetPlatType" style="margin-bottom:6px;">
-              <option value="블로그|📝">블로그 (📝)</option>
-              <option value="인스타그램|📸">인스타그램 (📸)</option>
-              <option value="유튜브|🎬">유튜브 (🎬)</option>
-              <option value="카카오채널|💬">카카오채널 (💬)</option>
-              <option value="홈페이지|🌐">홈페이지 (🌐)</option>
-              <option value="스마트스토어|🛒">스마트스토어 (🛒)</option>
-            </select>
-            <input class="field-input" id="presetPlatUrl" placeholder="https://..." style="margin-bottom:8px;">
-            <button class="btn-outline" onclick="addPresetPlatform()">+ 프리셋 플랫폼 추가</button>
-          </div>
-
-          <div style="padding:12px;background:var(--surface-2);border-radius:12px;margin-bottom:12px;">
-            <div style="font-weight:800;font-size:12px;margin-bottom:6px;">+ 나만의 커스텀 플랫폼 URL 추가</div>
-            <div class="grid-2" style="margin-bottom:6px;">
-              <input class="field-input" id="customPlatIcon" placeholder="아이콘 (예: 🔗)" value="🔗">
-              <input class="field-input" id="customPlatName" placeholder="플랫폼 이름 (예: 예약페이지)">
-            </div>
-            <input class="field-input" id="customPlatUrl" placeholder="https://..." style="margin-bottom:8px;">
-            <button class="btn-outline" onclick="addCustomPlatformUrl()">+ 커스텀 플랫폼 추가</button>
-          </div>
-
-          <button class="btn-primary" onclick="saveStudioPlatforms()">💾 플랫폼 저장 및 즉시 반영</button>
-        `;
-      } else if(currentStudioTab === 'services'){
-        const active = c.activeServices || [];
-        body.innerHTML = `
-          <div class="info-banner">명함 메인 화면에 노출할 주요 서비스 아이콘을 켜고 끌 수 있습니다.</div>
-          <div style="display:grid;gap:8px;">
-            ${SERVICE_CATALOG.map(s=>{
-              const on = active.includes(s.id);
-              return `
-                <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border:1px solid var(--border);border-radius:12px;">
-                  <div><b>${s.icon} ${escHtml(s.label)}</b> <span style="font-size:11px;color:var(--muted);">(${escHtml(s.sub)})</span></div>
-                  <button class="btn-sm ${on?'btn-success':''}" onclick="toggleServiceItem('${s.id}')">${on?'노출중 ✓':'숨김'}</button>
-                </div>
-              `;
-            }).join('')}
-          </div>
-        `;
-      } else if(currentStudioTab === 'events'){
-        const evs = c.events || [];
-        body.innerHTML = `
-          <div class="info-banner">등록된 일정은 다가오는 일정 섹션과 달력 팝업에 자동 표시됩니다.</div>
-          ${evs.map((e,i)=>`
-            <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border:1px solid var(--border);border-radius:10px;margin-bottom:6px;">
-              <span style="font-size:12px;"><b>${escHtml(e.date)} ${escHtml(e.time||'')}</b> · ${escHtml(e.title)}</span>
-              <button class="btn-sm btn-danger" onclick="removeEventItem(${i})">삭제</button>
-            </div>
-          `).join('')}
-          <div style="padding:12px;background:var(--surface-2);border-radius:12px;margin:10px 0;">
-            <div style="font-weight:800;font-size:12px;margin-bottom:6px;">+ 새 일정 추가</div>
-            <div class="grid-2" style="margin-bottom:6px;">
-              <input class="field-input" type="date" id="ev_date">
-              <input class="field-input" id="ev_time" placeholder="시간 (예: 14:00)">
-            </div>
-            <input class="field-input" id="ev_title" placeholder="일정 제목" style="margin-bottom:6px;">
-            <input class="field-input" id="ev_loc" placeholder="장소" style="margin-bottom:8px;">
-            <button class="btn-outline" onclick="addEventItem()">+ 일정 목록에 추가</button>
-          </div>
-          <button class="btn-primary" onclick="saveAllEvents()">💾 일정표 저장 및 즉시 반영</button>
-        `;
-      } else if(currentStudioTab === 'company'){
-        const co = c.companyInfo || {};
-        const pi = c.payInfo || {};
-        body.innerHTML = `
-          <div style="font-size:13px;font-weight:900;margin-bottom:8px;">🏢 하단 회사 정보 (푸터)</div>
-          <div class="field-group"><label class="field-label">상호 / 법인명</label><input class="field-input" id="co_name" value="${escHtml(co.name||'')}"></div>
-          <div class="field-group"><label class="field-label">대표자 성명</label><input class="field-input" id="co_ceo" value="${escHtml(co.ceo||'')}"></div>
-          <div class="field-group"><label class="field-label">사업자등록번호</label><input class="field-input" id="co_bizNo" value="${escHtml(co.bizNo||'')}"></div>
-          <div class="field-group"><label class="field-label">통신판매업 신고번호</label><input class="field-input" id="co_salesNo" value="${escHtml(co.salesNo||'')}"></div>
-          <div class="field-group"><label class="field-label">고객센터</label><input class="field-input" id="co_csPhone" value="${escHtml(co.csPhone||'')}"></div>
-          <div class="field-group"><label class="field-label">사업장 소재지</label><input class="field-input" id="co_address" value="${escHtml(co.address||'')}"></div>
-          <button class="btn-primary" style="margin-bottom:16px;" onclick="saveStudioCompany()">💾 회사정보 저장 및 즉시 반영</button>
-
-          <div style="font-size:13px;font-weight:900;margin-bottom:8px;">💳 N pay · 계좌입금 설정</div>
-          <div class="field-group"><label class="field-label">은행명</label><input class="field-input" id="pi_bank" value="${escHtml(pi.bankName||'')}"></div>
-          <div class="field-group"><label class="field-label">계좌번호</label><input class="field-input" id="pi_acc" value="${escHtml(pi.accountNo||'')}"></div>
-          <div class="field-group"><label class="field-label">예금주</label><input class="field-input" id="pi_holder" value="${escHtml(pi.accountHolder||'')}"></div>
-          <div class="field-group">
-            <label class="field-label">송금 QR 이미지 (선택)</label>
-            <input class="field-input" id="pi_qr" value="${escHtml(pi.payQrImg||'')}" placeholder="이미지 URL 또는 파일 선택">
-            <input type="file" accept="image/*" style="margin-top:6px;font-size:12px;" onchange="readImgToInput(this, 'pi_qr', 500)">
-          </div>
-          <div class="field-group"><label class="field-label">간편송금 링크 (토스·카카오·네이버페이)</label><input class="field-input" id="pi_sendUrl" value="${escHtml(pi.sendUrl||'')}"></div>
-          <div class="field-group"><label class="field-label">결제 페이지 링크 (스마트스토어·결제링크)</label><input class="field-input" id="pi_payUrl" value="${escHtml(pi.payUrl||'')}"></div>
-          <button class="btn-primary" style="margin-bottom:16px;" onclick="saveStudioPayInfo()">💾 입금·결제 정보 저장</button>
-
-          <div style="font-size:13px;font-weight:900;margin-bottom:8px;">💬 오픈채팅 / 상담 링크</div>
-          <div class="field-group"><input class="field-input" id="st_openTalk" value="${escHtml(c.openTalkUrl||'')}" placeholder="https://open.kakao.com/..."></div>
-          <button class="btn-outline" onclick="saveStudioOpenTalk()">💾 오픈톡 링크 저장</button>
-        `;
-      } else if(currentStudioTab === 'ads'){
-        const ads = c.ads || [];
-        body.innerHTML = `
-          <div class="info-banner">내 명함 방문자가 '광고보기' 버튼을 누르면 나타나는 광고 목록입니다.</div>
-          ${ads.map((a,i)=>`
-            <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border:1px solid var(--border);border-radius:10px;margin-bottom:6px;">
-              <span style="font-size:12px;"><b>${escHtml(a.title)}</b> (+${a.reward||10}P)</span>
-              <button class="btn-sm btn-danger" onclick="removeAdItem(${i})">삭제</button>
-            </div>
-          `).join('')}
-          <div style="padding:12px;background:var(--surface-2);border-radius:12px;margin-top:8px;">
-            <input class="field-input" id="ad_title" placeholder="광고 제목" style="margin-bottom:6px;">
-            <input class="field-input" id="ad_desc" placeholder="광고 설명" style="margin-bottom:6px;">
-            <input class="field-input" id="ad_url" placeholder="이동 URL (https://...)" style="margin-bottom:6px;">
-            <input class="field-input" id="ad_reward" type="number" min="1" max="20" value="10" placeholder="포인트 보상 (1~20)" style="margin-bottom:8px;">
-            <button class="btn-primary" onclick="addAdItem()">+ 광고 추가 및 저장</button>
-          </div>
-        `;
-      } else if(currentStudioTab === 'security'){
-        body.innerHTML = `
-          <div class="info-banner">현재 명함 편집 비밀번호를 변경하거나 회원탈퇴를 진행할 수 있습니다.</div>
-          <div class="field-group"><label class="field-label">새 비밀번호 (4자 이상)</label><input class="field-input" type="password" id="myCardNewPw"></div>
-          <div class="field-group"><label class="field-label">새 비밀번호 확인</label><input class="field-input" type="password" id="myCardNewPw2"></div>
-          <button class="btn-primary" style="margin-bottom:14px;" onclick="changeMyCardPassword()">🔐 명함 비밀번호 변경</button>
-          ${(db.session && db.session.role !== 'admin') ? `
-            <div style="padding:12px;border:1px dashed #ef4444;border-radius:12px;background:rgba(239,68,68,.04);">
-              <div style="font-size:12px;font-weight:800;color:#dc2626;margin-bottom:8px;">⚠️ 계정 및 보유 명함을 완전히 삭제하려면 아래 버튼을 누르세요.</div>
-              <button class="btn-outline" style="color:#dc2626;border-color:#fca5a5;" onclick="closeModal('myStudioModal');openWithdrawModal();">회원탈퇴 진행</button>
-            </div>
-          ` : ''}
-        `;
-      }
-    }
-
-    function readImgToInput(fileInput, targetInputId, maxW){
+    function readImgToInput(fileInput, targetId, maxW) {
       const file = fileInput.files && fileInput.files[0];
-      if(!file) return;
+      if (!file) return;
       const reader = new FileReader();
-      reader.onload = function(ev){
+      reader.onload = ev => {
         const img = new Image();
-        img.onload = function(){
+        img.onload = () => {
           const canvas = document.createElement('canvas');
           const limit = maxW || 860;
           let w = img.width, h = img.height;
-          if(w > limit){ h = Math.round(h * (limit / w)); w = limit; }
+          if (w > limit) { h = Math.round(h * (limit / w)); w = limit; }
           canvas.width = w; canvas.height = h;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, w, h);
-          const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
-          document.getElementById(targetInputId).value = dataUrl;
-          showToast('이미지가 최적화되어 입력되었습니다. 저장 버튼을 눌러 주세요!');
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          document.getElementById(targetId).value = canvas.toDataURL('image/jpeg', 0.82);
+          showToast('🖼️ 이미지가 압축되어 입력되었습니다. 저장 버튼을 눌러 주세요!');
         };
         img.src = ev.target.result;
       };
       reader.readAsDataURL(file);
     }
 
-    function saveStudioProfile(){
-      const c = getActiveCard();
+    let currentStudioTab = 'profile';
+    function openMyStudio(tab) {
+      if (!canEditActiveCard()) {
+        showToast('본인 명함 로그인 후 편집할 수 있습니다.');
+        return openAuthModal('login');
+      }
+      const c = getCard();
+      document.getElementById('studioTitle').textContent = `⚙️ ${c.name} 님 명함 관리`;
+      openModal('myStudioModal');
+      renderStudioTab(tab || 'profile');
+    }
+
+    function renderStudioTab(tab, btn) {
+      currentStudioTab = tab || 'profile';
+      document.querySelectorAll('#studioTabs .tab-chip').forEach(el => {
+        el.classList.toggle('active', el.getAttribute('data-tab') === currentStudioTab);
+      });
+      if (btn) btn.classList.add('active');
+
+      const c = getCard();
+      const body = document.getElementById('studioBody');
+
+      if (currentStudioTab === 'profile') {
+        body.innerHTML = `
+          <div class="form-group"><label class="form-label">상단 회사 표기</label><input class="form-input" id="st_hComp" value="${esc(c.headerCompany||'')}"></div>
+          <div class="form-group"><label class="form-label">상단 한줄 인사</label><input class="form-input" id="st_hIntro" value="${esc(c.headerIntro||'')}"></div>
+          <div class="form-group"><label class="form-label">상단 로고 형식</label>
+            <select class="form-select" id="st_logoType">
+              <option value="text" ${c.logoType!=='image'?'selected':''}>텍스트 배지</option>
+              <option value="image" ${c.logoType==='image'?'selected':''}>이미지 로고</option>
+            </select>
+          </div>
+          <div class="form-group"><label class="form-label">로고 텍스트 또는 이미지 URL</label>
+            <input class="form-input" id="st_logoVal" value="${esc(c.logoValue||'')}">
+            <input type="file" accept="image/*" style="margin-top:6px;font-size:12px" onchange="readImgToInput(this,'st_logoVal',320)">
+          </div>
+          <div class="form-group"><label class="form-label">도착 인트로 배경 이미지 URL</label>
+            <input class="form-input" id="st_introBg" value="${esc(c.introBgUrl||'')}">
+            <input type="file" accept="image/*" style="margin-top:6px;font-size:12px" onchange="readImgToInput(this,'st_introBg',860)">
+          </div>
+          <div class="form-group"><label class="form-label">성함</label><input class="form-input" id="st_name" value="${esc(c.name||'')}"></div>
+          <div class="form-group"><label class="form-label">소속 / 회사</label><input class="form-input" id="st_comp" value="${esc(c.company||'')}"></div>
+          <div class="form-group"><label class="form-label">직함 / 전문분야</label><input class="form-input" id="st_role" value="${esc(c.role||'')}"></div>
+          <div class="form-group"><label class="form-label">슬로건</label><input class="form-input" id="st_slogan" value="${esc(c.slogan||'')}"></div>
+          <div class="form-group"><label class="form-label">전화번호</label><input class="form-input" id="st_phone" value="${esc(c.phone||'')}"></div>
+          <div class="form-group"><label class="form-label">이메일</label><input class="form-input" id="st_email" value="${esc(c.email||'')}"></div>
+          <div class="form-group"><label class="form-label">주소 (구글지도 연동)</label><input class="form-input" id="st_addr" value="${esc(c.address||'')}"></div>
+          <button class="full-btn" onclick="saveStudioProfile()">💾 기본/로고 저장 및 즉시 반영</button>
+        `;
+      } else if (currentStudioTab === 'banner') {
+        const slides = c.slides || [];
+        const vids = c.promoVideos || [];
+        body.innerHTML = `
+          <div style="font-size:13px;font-weight:800;margin-bottom:8px">📸 상단 배너 슬라이드 (${slides.length}개)</div>
+          ${slides.map((s, i) => `
+            <div class="toggle-row">
+              <span style="font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:240px">${i+1}. [${s.type==='video'?'영상':'이미지'}] ${esc(s.caption || s.url)}</span>
+              <button class="mini-btn" style="color:#dc2626" onclick="removeStudioSlide(${i})">삭제</button>
+            </div>
+          `).join('')}
+          <div style="padding:12px;background:var(--bg-soft);border:1px solid var(--border);border-radius:14px;margin:10px 0">
+            <div class="form-group"><label class="form-label">형식</label>
+              <select class="form-select" id="ns_type"><option value="image">이미지</option><option value="video">유튜브 영상</option></select>
+            </div>
+            <div class="form-group"><label class="form-label">이미지 또는 유튜브 URL</label>
+              <input class="form-input" id="ns_url" placeholder="https://...">
+              <input type="file" accept="image/*" style="margin-top:6px;font-size:12px" onchange="readImgToInput(this,'ns_url',860)">
+            </div>
+            <div class="form-group"><label class="form-label">배너 하단 설명 문구</label><input class="form-input" id="ns_cap" placeholder="예: 친환경 스마트 명함"></div>
+            <button class="btn-outline" style="width:100%" onclick="addStudioSlide()">+ 배너 슬라이드 추가</button>
+          </div>
+          <div style="font-size:13px;font-weight:800;margin:14px 0 8px">🎬 홍보영상 피드 (${vids.length}개)</div>
+          ${vids.map((v, i) => `
+            <div class="toggle-row">
+              <span style="font-size:12px">${esc(v.title)}</span>
+              <button class="mini-btn" style="color:#dc2626" onclick="removeStudioVideo(${i})">삭제</button>
+            </div>
+          `).join('')}
+          <div style="padding:12px;background:var(--bg-soft);border:1px solid var(--border);border-radius:14px;margin:8px 0">
+            <div class="form-group"><label class="form-label">영상 제목</label><input class="form-input" id="nv_title" placeholder="홍보영상 제목"></div>
+            <div class="form-group"><label class="form-label">유튜브/영상 URL</label><input class="form-input" id="nv_url" placeholder="https://youtube.com/..."></div>
+            <button class="btn-outline" style="width:100%" onclick="addStudioVideo()">+ 홍보영상 추가</button>
+          </div>
+          <button class="full-btn" onclick="saveStudioBannerAll()">💾 배너·홍보영상 저장 및 반영</button>
+        `;
+      } else if (currentStudioTab === 'career') {
+        body.innerHTML = `
+          <div class="form-group"><label class="form-label">주요 약력 (줄바꿈으로 구분)</label>
+            <textarea class="form-textarea" id="st_careers" style="min-height:110px">${esc((c.careers||[]).join('\n'))}</textarea>
+          </div>
+          <div class="form-group"><label class="form-label">주요 알림 (줄바꿈으로 구분)</label>
+            <textarea class="form-textarea" id="st_notices" style="min-height:90px">${esc((c.notices||[]).join('\n'))}</textarea>
+          </div>
+          <button class="full-btn" onclick="saveStudioCareerNotice()">💾 약력·알림 저장 및 반영</button>
+        `;
+      } else if (currentStudioTab === 'portfolio') {
+        const list = c.portfolios || [];
+        body.innerHTML = `
+          ${list.map((pf, i) => `
+            <div class="toggle-row">
+              <span style="font-size:12px"><b>${esc(pf.title)}</b> (${esc(pf.desc||'')})</span>
+              <button class="mini-btn" style="color:#dc2626" onclick="removeStudioPortfolio(${i})">삭제</button>
+            </div>
+          `).join('')}
+          <div style="padding:12px;background:var(--bg-soft);border:1px solid var(--border);border-radius:14px;margin:10px 0">
+            <div class="form-group"><label class="form-label">포트폴리오 제목</label><input class="form-input" id="pf_title"></div>
+            <div class="form-group"><label class="form-label">간단 설명</label><input class="form-input" id="pf_desc"></div>
+            <div class="form-group"><label class="form-label">이미지 URL 또는 파일 선택</label>
+              <input class="form-input" id="pf_img" placeholder="https://...">
+              <input type="file" accept="image/*" style="margin-top:6px;font-size:12px" onchange="readImgToInput(this,'pf_img',860)">
+            </div>
+            <div class="form-group"><label class="form-label">연결 URL</label><input class="form-input" id="pf_url" placeholder="https://..."></div>
+            <button class="btn-outline" style="width:100%" onclick="addStudioPortfolio()">+ 목록에 추가</button>
+          </div>
+          <button class="full-btn" onclick="saveStudioPortfolioAll()">💾 포트폴리오 저장 및 반영</button>
+        `;
+      } else if (currentStudioTab === 'paper') {
+        body.innerHTML = `
+          <div style="display:grid;gap:8px">
+            ${PAPER_TEMPLATES.map(t => `
+              <button class="tone-chip ${c.paperTemplate===t.id?'active':''}" onclick="selectPaperTemplate('${t.id}')">
+                <span class="tone-swatch" style="background:${t.bg}"></span>
+                <span>${t.name}</span>
+              </button>
+            `).join('')}
+          </div>
+        `;
+      } else if (currentStudioTab === 'platform') {
+        const plats = c.platforms || [];
+        body.innerHTML = `
+          ${plats.map((p, i) => `
+            <div class="toggle-row">
+              <span style="font-size:12px">${esc(p.icon||'🔗')} <b>${esc(p.name)}</b></span>
+              <button class="mini-btn" style="color:#dc2626" onclick="removeStudioPlatform(${i})">삭제</button>
+            </div>
+          `).join('')}
+          <div style="padding:12px;background:var(--bg-soft);border:1px solid var(--border);border-radius:14px;margin:10px 0">
+            <div style="font-size:12.5px;font-weight:800;margin-bottom:6px">+ 기본 플랫폼 추가</div>
+            <div class="form-group"><select class="form-select" id="ps_plat">
+              ${PLATFORM_PRESETS.map((p, i) => `<option value="${i}">${p.icon} ${p.name}</option>`).join('')}
+            </select></div>
+            <div class="form-group"><input class="form-input" id="ps_platUrl" placeholder="https://..."></div>
+            <button class="btn-outline" style="width:100%" onclick="addPresetPlatform()">+ 프리셋 추가</button>
+          </div>
+          <div style="padding:12px;background:var(--bg-soft);border:1px solid var(--border);border-radius:14px;margin:10px 0">
+            <div style="font-size:12.5px;font-weight:800;margin-bottom:6px">+ 커스텀 플랫폼 URL 직접 추가</div>
+            <div style="display:grid;grid-template-columns:80px 1fr;gap:6px;margin-bottom:8px">
+              <input class="form-input" id="customPlatIcon" value="🔗" placeholder="아이콘">
+              <input class="form-input" id="customPlatName" placeholder="플랫폼 이름 (예: 예약하기)">
+            </div>
+            <div class="form-group"><input class="form-input" id="customPlatUrl" placeholder="https://..."></div>
+            <button class="btn-outline" style="width:100%" onclick="addCustomPlatformUrl()">+ 커스텀 추가</button>
+          </div>
+          <button class="full-btn" onclick="saveStudioPlatforms()">💾 플랫폼 저장 및 반영</button>
+        `;
+      } else if (currentStudioTab === 'services') {
+        const enabled = c.enabledServices || [];
+        body.innerHTML = SERVICE_DEFINITIONS.map(s => {
+          const on = enabled.includes(s.key);
+          return `
+            <div class="toggle-row">
+              <span>${s.icon} ${s.label}</span>
+              <button class="mini-btn" style="${on?'background:var(--primary);color:#fff;border-color:var(--primary)':''}" onclick="toggleStudioService('${s.key}')">${on?'노출중 ✓':'숨김'}</button>
+            </div>
+          `;
+        }).join('');
+      } else if (currentStudioTab === 'ads') {
+        const ads = c.ads || [];
+        body.innerHTML = `
+          <div class="form-group"><label class="form-label">💬 오픈톡 바로가기 URL</label><input class="form-input" id="st_openTalk" value="${esc(c.openTalkUrl||'')}" placeholder="https://open.kakao.com/..."></div>
+          <button class="btn-outline" style="width:100%;margin-bottom:14px" onclick="saveStudioOpenTalk()">오픈톡 URL 저장</button>
+          <div style="font-size:13px;font-weight:800;margin-bottom:8px">📺 내 명함 광고보기 목록 (${ads.length}개)</div>
+          ${ads.map((a, i) => `
+            <div class="toggle-row">
+              <span style="font-size:12px">${esc(a.title)} (+${a.reward||10}P)</span>
+              <button class="mini-btn" style="color:#dc2626" onclick="removeStudioAd(${i})">삭제</button>
+            </div>
+          `).join('')}
+          <div style="padding:12px;background:var(--bg-soft);border:1px solid var(--border);border-radius:14px;margin-top:8px">
+            <div class="form-group"><input class="form-input" id="sa_title" placeholder="광고 제목"></div>
+            <div class="form-group"><input class="form-input" id="sa_url" placeholder="이동 URL (https://...)"></div>
+            <div class="form-group"><input class="form-input" id="sa_reward" type="number" min="1" max="20" value="10" placeholder="보상 포인트 (1~20)"></div>
+            <button class="full-btn" onclick="addStudioAd()">+ 광고 추가 및 저장</button>
+          </div>
+        `;
+      } else if (currentStudioTab === 'pay') {
+        const pi = c.payInfo || {};
+        body.innerHTML = `
+          <div class="form-group"><label class="form-label">은행명</label><input class="form-input" id="pi_bank" value="${esc(pi.bankName||'')}" placeholder="예: 국민은행"></div>
+          <div class="form-group"><label class="form-label">계좌번호</label><input class="form-input" id="pi_acc" value="${esc(pi.accountNo||'')}" placeholder="000-000000-00-000"></div>
+          <div class="form-group"><label class="form-label">예금주</label><input class="form-input" id="pi_holder" value="${esc(pi.accountHolder||'')}"></div>
+          <div class="form-group"><label class="form-label">송금 QR 이미지 URL (선택)</label>
+            <input class="form-input" id="pi_qr" value="${esc(pi.payQrImg||'')}">
+            <input type="file" accept="image/*" style="margin-top:6px;font-size:12px" onchange="readImgToInput(this,'pi_qr',500)">
+          </div>
+          <div class="form-group"><label class="form-label">간편송금 링크 (토스·카카오·네이버페이)</label><input class="form-input" id="pi_sendUrl" value="${esc(pi.sendUrl||'')}"></div>
+          <div class="form-group"><label class="form-label">결제 페이지 링크</label><input class="form-input" id="pi_payUrl" value="${esc(pi.payUrl||'')}"></div>
+          <button class="full-btn" onclick="saveStudioPayInfo()">💾 송금·결제 정보 저장</button>
+        `;
+      } else if (currentStudioTab === 'sections') {
+        const secs = c.sections || {};
+        const names = [
+          ['career','주요 약력'],['portfolio','포트폴리오'],['notice','주요 알림'],
+          ['npay','N pay 바'],['service','주요 서비스'],['platform','플랫폼 바로가기'],
+          ['magazine','정보매거진'],['schedule','다가오는 일정'],['footerBanner','하단 신청 배너']
+        ];
+        body.innerHTML = names.map(([k, label]) => {
+          const on = secs[k] !== false;
+          return `
+            <div class="toggle-row">
+              <span>${label}</span>
+              <button class="mini-btn" style="${on?'background:var(--primary);color:#fff;border-color:var(--primary)':''}" onclick="toggleStudioSection('${k}')">${on?'표시함 ✓':'숨김'}</button>
+            </div>
+          `;
+        }).join('');
+      } else if (currentStudioTab === 'schedule') {
+        const evs = c.events || [];
+        body.innerHTML = `
+          ${evs.map((e, i) => `
+            <div class="toggle-row">
+              <span style="font-size:12px"><b>${esc(e.date)} ${esc(e.time||'')}</b> · ${esc(e.title)}</span>
+              <button class="mini-btn" style="color:#dc2626" onclick="removeStudioEvent(${i})">삭제</button>
+            </div>
+          `).join('')}
+          <div style="padding:12px;background:var(--bg-soft);border:1px solid var(--border);border-radius:14px;margin:10px 0">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px">
+              <input class="form-input" type="date" id="ev_date">
+              <input class="form-input" id="ev_time" placeholder="시간 (예: 14:00)">
+            </div>
+            <div class="form-group"><input class="form-input" id="ev_title" placeholder="일정 제목"></div>
+            <div class="form-group"><input class="form-input" id="ev_place" placeholder="장소"></div>
+            <button class="btn-outline" style="width:100%" onclick="addStudioEvent()">+ 일정 추가</button>
+          </div>
+          <button class="full-btn" onclick="saveStudioSchedule()">💾 일정 저장 및 반영</button>
+        `;
+      } else if (currentStudioTab === 'company') {
+        const ci = c.companyInfo || {};
+        body.innerHTML = `
+          <div class="form-group"><label class="form-label">하단 브랜드명</label><input class="form-input" id="ci_brand" value="${esc(ci.brand||'')}"></div>
+          <div class="form-group"><label class="form-label">사업자·회사 상세 정보</label><textarea class="form-textarea" id="ci_details" style="min-height:110px">${esc(ci.details||'')}</textarea></div>
+          <button class="full-btn" onclick="saveStudioCompany()">💾 회사정보 저장 및 반영</button>
+        `;
+      } else if (currentStudioTab === 'security') {
+        body.innerHTML = `
+          <div class="form-group"><label class="form-label">새 비밀번호 (4자 이상)</label><input class="form-input" type="password" id="st_pw1"></div>
+          <div class="form-group"><label class="form-label">새 비밀번호 확인</label><input class="form-input" type="password" id="st_pw2"></div>
+          <button class="full-btn" onclick="saveStudioPassword()">🔐 명함 비밀번호 변경</button>
+          ${db.session && db.session.role !== 'admin' ? `
+            <div style="margin-top:16px;padding:12px;border:1px dashed #ef4444;border-radius:12px;background:rgba(239,68,68,0.05)">
+              <button type="button" class="btn-outline" style="width:100%;color:#dc2626;border-color:#fca5a5" onclick="closeModal('myStudioModal');openWithdrawModal()">회원탈퇴 진행</button>
+            </div>
+          ` : ''}
+        `;
+      }
+    }
+
+    function saveStudioProfile() {
+      const c = getCard();
+      c.headerCompany = document.getElementById('st_hComp').value.trim();
+      c.headerIntro = document.getElementById('st_hIntro').value.trim();
+      c.logoType = document.getElementById('st_logoType').value;
+      c.logoValue = document.getElementById('st_logoVal').value.trim();
+      c.introBgUrl = document.getElementById('st_introBg').value.trim() || DEFAULT_INTRO_BG;
       c.name = document.getElementById('st_name').value.trim() || c.name;
+      c.company = document.getElementById('st_comp').value.trim();
       c.role = document.getElementById('st_role').value.trim();
-      c.company = document.getElementById('st_company').value.trim();
       c.slogan = document.getElementById('st_slogan').value.trim();
-      c.notice = document.getElementById('st_notice').value.trim();
       c.phone = document.getElementById('st_phone').value.trim();
       c.email = document.getElementById('st_email').value.trim();
-      c.address = document.getElementById('st_address').value.trim();
-      c.paperIntro = document.getElementById('st_paperIntro').value.trim();
-      c.headerLogo = document.getElementById('st_headerLogo').value.trim();
-      c.photo = document.getElementById('st_photo').value.trim();
-      c.paperTemplate = document.getElementById('st_paperTemplate').value;
-      saveDB(); renderAll(); showToast('프로필이 저장 및 반영되었습니다!');
+      c.address = document.getElementById('st_addr').value.trim();
+      saveDB(); renderAll(); showToast('💾 기본 정보가 저장 및 반영되었습니다!');
     }
-    function saveStudioCareers(){
-      const c = getActiveCard();
-      c.careers = document.getElementById('st_careers').value.split('\n').map(s=>s.trim()).filter(Boolean);
-      saveDB(); renderAll(); showToast('약력이 저장되었습니다!');
+    function addStudioSlide() {
+      const c = getCard();
+      const url = document.getElementById('ns_url').value.trim();
+      if (!url) return showToast('이미지 또는 유튜브 URL을 입력하세요.');
+      c.slides.push({ type: document.getElementById('ns_type').value, url, caption: document.getElementById('ns_cap').value.trim() });
+      saveDB(); renderStudioTab('banner'); renderAll(); showToast('배너가 추가되었습니다.');
     }
-    function saveStudioCompany(){
-      const c = getActiveCard();
-      c.companyInfo = {
-        name: document.getElementById('co_name').value.trim(),
-        ceo: document.getElementById('co_ceo').value.trim(),
-        bizNo: document.getElementById('co_bizNo').value.trim(),
-        salesNo: document.getElementById('co_salesNo').value.trim(),
-        csPhone: document.getElementById('co_csPhone').value.trim(),
-        address: document.getElementById('co_address').value.trim()
-      };
-      saveDB(); renderAll(); showToast('회사 정보가 저장되었습니다!');
+    function removeStudioSlide(i) { getCard().slides.splice(i, 1); saveDB(); renderStudioTab('banner'); renderAll(); }
+    function addStudioVideo() {
+      const title = document.getElementById('nv_title').value.trim();
+      const url = document.getElementById('nv_url').value.trim();
+      if (!title || !url) return showToast('제목과 URL을 입력하세요.');
+      getCard().promoVideos.push({ title, url });
+      saveDB(); renderStudioTab('banner'); showToast('홍보영상이 추가되었습니다.');
     }
-    function saveStudioPayInfo(){
-      const c = getActiveCard();
-      c.payInfo = {
+    function removeStudioVideo(i) { getCard().promoVideos.splice(i, 1); saveDB(); renderStudioTab('banner'); }
+    function saveStudioBannerAll() { saveDB(); renderAll(); showToast('💾 배너와 홍보영상이 저장되었습니다!'); }
+    function saveStudioCareerNotice() {
+      const c = getCard();
+      c.careers = document.getElementById('st_careers').value.split('\n').map(s => s.trim()).filter(Boolean);
+      c.notices = document.getElementById('st_notices').value.split('\n').map(s => s.trim()).filter(Boolean);
+      saveDB(); renderAll(); showToast('💾 약력과 알림이 저장되었습니다!');
+    }
+    function addStudioPortfolio() {
+      const title = document.getElementById('pf_title').value.trim();
+      if (!title) return showToast('포트폴리오 제목을 입력하세요.');
+      getCard().portfolios.push({
+        title,
+        desc: document.getElementById('pf_desc').value.trim(),
+        img: document.getElementById('pf_img').value.trim(),
+        url: document.getElementById('pf_url').value.trim() || '#'
+      });
+      saveDB(); renderStudioTab('portfolio'); renderAll(); showToast('포트폴리오가 추가되었습니다.');
+    }
+    function removeStudioPortfolio(i) { getCard().portfolios.splice(i, 1); saveDB(); renderStudioTab('portfolio'); renderAll(); }
+    function saveStudioPortfolioAll() { saveDB(); renderAll(); showToast('💾 포트폴리오가 저장되었습니다!'); }
+    function selectPaperTemplate(id) {
+      getCard().paperTemplate = id;
+      saveDB(); renderStudioTab('paper'); renderAll(); showToast('🪪 종이명함 양식이 변경되었습니다.');
+    }
+    function addPresetPlatform() {
+      const p = PLATFORM_PRESETS[parseInt(document.getElementById('ps_plat').value, 10)];
+      const url = document.getElementById('ps_platUrl').value.trim() || p.url;
+      getCard().platforms.push({ name: p.name, icon: p.icon, url });
+      saveDB(); renderStudioTab('platform'); renderAll(); showToast('플랫폼이 추가되었습니다.');
+    }
+    function addCustomPlatformUrl() {
+      const icon = document.getElementById('customPlatIcon').value.trim() || '🔗';
+      const name = document.getElementById('customPlatName').value.trim();
+      const url = document.getElementById('customPlatUrl').value.trim();
+      if (!name || !url) return showToast('이름과 URL을 모두 입력하세요.');
+      getCard().platforms.push({ name, icon, url });
+      saveDB(); renderStudioTab('platform'); renderAll(); showToast('커스텀 플랫폼이 추가되었습니다.');
+    }
+    function removeStudioPlatform(i) { getCard().platforms.splice(i, 1); saveDB(); renderStudioTab('platform'); renderAll(); }
+    function saveStudioPlatforms() { saveDB(); renderAll(); showToast('💾 플랫폼이 저장되었습니다!'); }
+    function toggleStudioService(key) {
+      const c = getCard();
+      const idx = c.enabledServices.indexOf(key);
+      if (idx >= 0) c.enabledServices.splice(idx, 1);
+      else c.enabledServices.push(key);
+      saveDB(); renderStudioTab('services'); renderAll();
+    }
+    function saveStudioOpenTalk() {
+      getCard().openTalkUrl = document.getElementById('st_openTalk').value.trim();
+      saveDB(); showToast('💬 오픈톡 URL이 저장되었습니다.');
+    }
+    function addStudioAd() {
+      const title = document.getElementById('sa_title').value.trim();
+      const url = document.getElementById('sa_url').value.trim();
+      const reward = Math.min(20, Math.max(1, parseInt(document.getElementById('sa_reward').value, 10) || 10));
+      if (!title || !url) return showToast('광고 제목과 URL을 입력하세요.');
+      getCard().ads.push({ id: Date.now(), title, url, reward });
+      saveDB(); renderStudioTab('ads'); showToast('광고가 등록되었습니다.');
+    }
+    function removeStudioAd(i) { getCard().ads.splice(i, 1); saveDB(); renderStudioTab('ads'); }
+    function saveStudioPayInfo() {
+      getCard().payInfo = {
         bankName: document.getElementById('pi_bank').value.trim(),
         accountNo: document.getElementById('pi_acc').value.trim(),
         accountHolder: document.getElementById('pi_holder').value.trim(),
@@ -2237,782 +2288,643 @@
         sendUrl: document.getElementById('pi_sendUrl').value.trim(),
         payUrl: document.getElementById('pi_payUrl').value.trim()
       };
-      saveDB(); renderAll(); showToast('입금·결제 정보가 저장되었습니다!');
+      saveDB(); renderAll(); showToast('💳 송금·결제 정보가 저장되었습니다!');
     }
-    function addSlideItem(){
-      const c = getActiveCard();
-      c.slides = c.slides || [];
-      if(c.slides.length >= 5) return showToast('배너는 최대 5개까지 가능합니다.');
-      const type = document.getElementById('newSlideType').value;
-      const badge = document.getElementById('newSlideBadge').value.trim() || 'BANNER';
-      const title = document.getElementById('newSlideTitle').value.trim() || '새 배너';
-      const sub = document.getElementById('newSlideSub').value.trim();
-      const img = document.getElementById('newSlideImg').value.trim();
-      const youtubeUrl = document.getElementById('newSlideYoutube').value.trim();
-      c.slides.push({ type, badge, title, sub, img, youtubeUrl });
-      saveDB(); renderStudioTab(); renderAll(); showToast('배너가 추가되었습니다.');
+    function toggleStudioSection(key) {
+      const c = getCard();
+      c.sections[key] = c.sections[key] === false;
+      saveDB(); renderStudioTab('sections'); renderAll();
     }
-    function removeSlideItem(idx){
-      const c = getActiveCard();
-      c.slides.splice(idx, 1);
-      saveDB(); renderStudioTab(); renderAll();
-    }
-    function addPromoVideo(){
-      const c = getActiveCard();
-      const title = document.getElementById('newVidTitle').value.trim();
-      const url = document.getElementById('newVidUrl').value.trim();
-      if(!title || !url) return showToast('영상 제목과 링크를 입력하세요.');
-      c.promoVideos = c.promoVideos || [];
-      c.promoVideos.push({ id:'vid_'+Date.now(), title, url });
-      saveDB(); renderStudioTab(); showToast('홍보영상이 추가되었습니다.');
-    }
-    function removePromoVideo(idx){
-      getActiveCard().promoVideos.splice(idx, 1);
-      saveDB(); renderStudioTab();
-    }
-    function saveStudioBannerAll(){
-      saveDB(); renderAll(); showToast('배너와 홍보영상이 저장 및 반영되었습니다!');
-    }
-    function addPortfolioItem(){
-      const c = getActiveCard();
-      const tag = document.getElementById('pf_tag').value.trim() || '포트폴리오';
-      const title = document.getElementById('pf_title').value.trim();
-      const desc = document.getElementById('pf_desc').value.trim();
-      const img = document.getElementById('pf_img').value.trim();
-      const link = document.getElementById('pf_link').value.trim();
-      if(!title) return showToast('포트폴리오 제목을 입력하세요.');
-      c.portfolios = c.portfolios || [];
-      c.portfolios.push({ id:'pf_'+Date.now(), tag, title, desc, img, link });
-      saveDB(); renderStudioTab(); renderAll(); showToast('포트폴리오가 추가되었습니다.');
-    }
-    function removePortfolioItem(idx){
-      getActiveCard().portfolios.splice(idx, 1);
-      saveDB(); renderStudioTab(); renderAll();
-    }
-    function saveAllPortfolios(){
-      saveDB(); renderAll(); showToast('포트폴리오가 저장되었습니다!');
-    }
-    function addPresetPlatform(){
-      const val = document.getElementById('presetPlatType').value.split('|');
-      const url = document.getElementById('presetPlatUrl').value.trim();
-      if(!url) return showToast('연결할 URL을 입력하세요.');
-      const c = getActiveCard();
-      c.platforms = c.platforms || [];
-      c.platforms.push({ name:val[0], icon:val[1], url });
-      saveDB(); renderStudioTab(); renderAll(); showToast('플랫폼이 추가되었습니다.');
-    }
-    function addCustomPlatformUrl(){
-      const icon = document.getElementById('customPlatIcon').value.trim() || '🔗';
-      const name = document.getElementById('customPlatName').value.trim();
-      const url = document.getElementById('customPlatUrl').value.trim();
-      if(!name || !url) return showToast('플랫폼 이름과 URL을 모두 입력하세요.');
-      const c = getActiveCard();
-      c.platforms = c.platforms || [];
-      c.platforms.push({ name, icon, url });
-      saveDB(); renderStudioTab(); renderAll(); showToast('커스텀 플랫폼이 추가되었습니다.');
-    }
-    function removePlatformItem(idx){
-      getActiveCard().platforms.splice(idx, 1);
-      saveDB(); renderStudioTab(); renderAll();
-    }
-    function saveStudioPlatforms(){
-      saveDB(); renderAll(); showToast('플랫폼이 저장되었습니다!');
-    }
-    function toggleServiceItem(id){
-      const c = getActiveCard();
-      c.activeServices = c.activeServices || [];
-      const idx = c.activeServices.indexOf(id);
-      if(idx >= 0) c.activeServices.splice(idx, 1);
-      else c.activeServices.push(id);
-      saveDB(); renderStudioTab(); renderAll();
-    }
-    function addEventItem(){
+    function addStudioEvent() {
       const date = document.getElementById('ev_date').value;
       const time = document.getElementById('ev_time').value.trim() || '10:00';
       const title = document.getElementById('ev_title').value.trim();
-      const location = document.getElementById('ev_loc').value.trim();
-      if(!date || !title) return showToast('날짜와 일정 제목을 입력하세요.');
-      const c = getActiveCard();
-      c.events = c.events || [];
-      c.events.push({ id:'ev_'+Date.now(), date, time, title, location });
-      c.events.sort((a,b)=>a.date.localeCompare(b.date));
-      saveDB(); renderStudioTab(); renderAll(); showToast('일정이 추가되었습니다.');
+      const place = document.getElementById('ev_place').value.trim();
+      if (!date || !title) return showToast('날짜와 일정 제목을 입력하세요.');
+      getCard().events.push({ date, time, place, title });
+      getCard().events.sort((a, b) => a.date.localeCompare(b.date));
+      saveDB(); renderStudioTab('schedule'); renderAll(); showToast('일정이 추가되었습니다.');
     }
-    function removeEventItem(idx){
-      getActiveCard().events.splice(idx, 1);
-      saveDB(); renderStudioTab(); renderAll();
+    function removeStudioEvent(i) { getCard().events.splice(i, 1); saveDB(); renderStudioTab('schedule'); renderAll(); }
+    function saveStudioSchedule() { saveDB(); renderAll(); showToast('💾 일정표가 저장되었습니다!'); }
+    function saveStudioCompany() {
+      getCard().companyInfo = {
+        brand: document.getElementById('ci_brand').value.trim(),
+        details: document.getElementById('ci_details').value.trim()
+      };
+      saveDB(); renderAll(); showToast('💾 회사정보가 저장되었습니다!');
     }
-    function saveAllEvents(){
-      saveDB(); renderAll(); showToast('일정표가 저장되었습니다!');
-    }
-    function saveStudioOpenTalk(){
-      getActiveCard().openTalkUrl = document.getElementById('st_openTalk').value.trim();
-      saveDB(); showToast('오픈톡 링크가 저장되었습니다!');
-    }
-    function addAdItem(){
-      const title = document.getElementById('ad_title').value.trim();
-      const desc = document.getElementById('ad_desc').value.trim();
-      const url = document.getElementById('ad_url').value.trim();
-      const reward = Math.min(20, Math.max(1, parseInt(document.getElementById('ad_reward').value, 10) || 10));
-      if(!title) return showToast('광고 제목을 입력하세요.');
-      const c = getActiveCard();
-      c.ads = c.ads || [];
-      c.ads.push({ id:'ad_'+Date.now(), title, desc, url, reward });
-      saveDB(); renderStudioTab(); showToast('광고가 추가되었습니다.');
-    }
-    function removeAdItem(idx){
-      getActiveCard().ads.splice(idx, 1);
-      saveDB(); renderStudioTab();
-    }
-    async function changeMyCardPassword(){
-      const p1 = document.getElementById('myCardNewPw').value;
-      const p2 = document.getElementById('myCardNewPw2').value;
-      if(p1.length < 4) return showToast('비밀번호는 4자 이상이어야 합니다.');
-      if(p1 !== p2) return showToast('비밀번호 확인이 일치하지 않습니다.');
-      const h = await hashPw(p1);
-      const c = getActiveCard();
-      c.ownerPwHash = h;
-      if(c.ownerUserId){
-        const u = db.users.find(x => x.id === c.ownerUserId);
-        if(u) u.pwHash = h;
-      }
-      saveDB(); showToast('명함 비밀번호가 변경되었습니다!');
+    async function saveStudioPassword() {
+      const p1 = document.getElementById('st_pw1').value;
+      const p2 = document.getElementById('st_pw2').value;
+      if (p1.length < 4) return showToast('비밀번호는 4자 이상이어야 합니다.');
+      if (p1 !== p2) return showToast('비밀번호 확인이 일치하지 않습니다.');
+      getCard().pwHash = await hashPw(p1);
+      saveDB(); showToast('🔐 명함 비밀번호가 변경되었습니다!');
     }
 
-    function openCardRequestOrCreate(){
-      openGenericModal('➕ 내 전자명함 만들기 / 발급 신청', `
-        <div class="info-banner">신청서를 제출하시면 관리자가 확인 후 전용 모바일 명함 ID와 고유 주소를 즉시 개설해 드립니다.</div>
-        <div class="field-group"><label class="field-label">성함 / 브랜드명</label><input class="field-input" id="req_name" placeholder="예: 홍길동"></div>
-        <div class="field-group"><label class="field-label">연락처</label><input class="field-input" id="req_phone" placeholder="010-0000-0000"></div>
-        <div class="field-group"><label class="field-label">희망 아이디 (영문·숫자)</label><input class="field-input" id="req_id" placeholder="예: hong123"></div>
-        <div class="field-group"><label class="field-label">소속 / 직함</label><input class="field-input" id="req_company" placeholder="예: ○○디자인 대표"></div>
-        <div class="field-group"><label class="field-label">요청 사항</label><textarea class="field-textarea" id="req_memo" placeholder="명함에 넣고 싶은 내용이나 요청 사항을 적어주세요."></textarea></div>
-        <button class="btn-primary" onclick="submitCardRequest()">📩 전자명함 발급 신청하기</button>
-      `);
+    /* ---------- 제작 신청서 & 관리자 총괄 센터 ---------- */
+    function openCardRequestOrCreate() {
+      ['reqName','reqPhone','reqRole','reqWishId','reqNote'].forEach(id => {
+        const el = document.getElementById(id); if (el) el.value = '';
+      });
+      openModal('requestCardModal');
     }
-    function submitCardRequest(){
-      const name = document.getElementById('req_name').value.trim();
-      const phone = document.getElementById('req_phone').value.trim();
-      const wishId = document.getElementById('req_id').value.trim();
-      const company = document.getElementById('req_company').value.trim();
-      const memo = document.getElementById('req_memo').value.trim();
-      if(!name || !phone || !wishId) return showToast('성함, 연락처, 희망 아이디를 입력하세요.');
-      db.cardRequests.unshift({ id:'req_'+Date.now(), name, phone, wishId, company, memo, status:'대기', createdAt:Date.now() });
-      saveDB(); closeModal('genericModal'); showToast('명함 발급 신청이 접수되었습니다!');
+    function submitCardRequest() {
+      const name = document.getElementById('reqName').value.trim();
+      const phone = document.getElementById('reqPhone').value.trim();
+      const role = document.getElementById('reqRole').value.trim();
+      const wishId = document.getElementById('reqWishId').value.trim();
+      const note = document.getElementById('reqNote').value.trim();
+      if (!name || !phone) return showToast('신청자 이름과 연락처를 입력하세요.');
+      db.requests.unshift({ id: 'req_' + Date.now(), name, phone, role, wishId, note, createdAt: Date.now() });
+      saveDB();
+      closeModal('requestCardModal');
+      showToast('📩 스마트 명함 제작 신청이 접수되었습니다!');
     }
 
-    let currentAdminTab = 'cards';
-    function openAdminCenter(){
-      if(!isAdmin()) return showToast('총괄 관리자 로그인 후 이용할 수 있습니다.');
-      renderAdminTab();
+    let currentAdminTab = 'create';
+    function openAdminCenter(tab) {
+      if (db.session?.role !== 'admin') return showToast('총괄 관리자 로그인 후 이용할 수 있습니다.');
       openModal('adminCenterModal');
+      renderAdminTab(tab || 'create');
     }
-    function renderAdminTab(){
-      const tabs = [
-        { id:'cards', label:'전체 명함 관리' },
-        { id:'create', label:'고객 명함 생성' },
-        { id:'requests', label:`발급신청 (${(db.cardRequests||[]).length})` },
-        { id:'users', label:`회원목록 (${(db.users||[]).length})` },
-        { id:'cloud', label:'클라우드·보안' }
-      ];
-      document.getElementById('adminTabs').innerHTML = tabs.map(t=>
-        `<button class="tab-pill ${currentAdminTab===t.id?'active':''}" onclick="currentAdminTab='${t.id}';renderAdminTab();">${t.label}</button>`
-      ).join('');
+
+    function renderAdminTab(tab, btn) {
+      currentAdminTab = tab || 'create';
+      document.querySelectorAll('#adminTabs .tab-chip').forEach(el => {
+        el.classList.toggle('active', el.getAttribute('data-tab') === currentAdminTab);
+      });
+      if (btn) btn.classList.add('active');
 
       const body = document.getElementById('adminBody');
-      if(currentAdminTab === 'cards'){
-        const list = Object.values(db.cards);
-        body.innerHTML = list.map(c=>`
-          <div style="padding:10px;border:1px solid var(--border);border-radius:12px;margin-bottom:8px;">
-            <div style="display:flex;justify-content:space-between;align-items:center;">
-              <div>
-                <b>${escHtml(c.name)}</b> <span style="font-size:11px;color:var(--muted);">(${escHtml(c.id)})</span>
-                <div style="font-size:11px;color:var(--muted);">${escHtml(c.company)} · ${escHtml(c.phone)}</div>
-              </div>
-              <div style="display:flex;gap:6px;">
-                <button class="btn-sm" onclick="switchToCard('${escHtml(c.id)}')">이동</button>
-                <button class="btn-sm" onclick="adminResetCardPw('${escHtml(c.id)}')">비번초기화</button>
-              </div>
+      if (currentAdminTab === 'create') {
+        body.innerHTML = `
+          <div class="form-group"><label class="form-label">명함 고유 ID (영문/숫자)</label><input class="form-input" id="admCardId" placeholder="예: kim2027"></div>
+          <div class="form-group"><label class="form-label">고객 성함</label><input class="form-input" id="admName"></div>
+          <div class="form-group"><label class="form-label">소속 / 회사</label><input class="form-input" id="admComp"></div>
+          <div class="form-group"><label class="form-label">직책</label><input class="form-input" id="admRole" placeholder="대표"></div>
+          <div class="form-group"><label class="form-label">전화번호</label><input class="form-input" id="admPhone"></div>
+          <div class="form-group"><label class="form-label">초기 로그인 비밀번호</label><input class="form-input" id="admPw" value="1234"></div>
+          <button class="full-btn" onclick="adminCreateCard()">➕ 고객 명함 즉시 개설</button>
+          <div id="adminCreatedResult" style="display:none;margin-top:12px;padding:12px;background:var(--bg-soft);border:1px solid var(--border);border-radius:14px;text-align:center">
+            <div id="adminCreatedQr"></div>
+            <div id="adminCreatedUrl" style="font-size:12px;margin-top:8px;word-break:break-all;font-weight:700"></div>
+          </div>
+        `;
+      } else if (currentAdminTab === 'requests') {
+        const reqs = db.requests || [];
+        body.innerHTML = reqs.length ? reqs.map((r, i) => `
+          <div class="post-card">
+            <div class="post-title">${esc(r.name)} (${esc(r.phone)})</div>
+            <div class="post-meta"><span>희망ID: ${esc(r.wishId||'-')}</span><span>${esc(r.role||'')}</span></div>
+            <div style="font-size:12px;color:var(--text-sub);margin-bottom:8px">${esc(r.note||'요청사항 없음')}</div>
+            <div class="post-actions">
+              <button class="post-btn" onclick="prefillAdminCreate(${i})">이 정보로 생성</button>
+              <button class="post-btn" style="color:#dc2626" onclick="db.requests.splice(${i},1);saveDB();renderAdminTab('requests')">삭제</button>
+            </div>
+          </div>
+        `).join('') : '<p style="text-align:center;color:var(--text-muted);padding:20px;font-size:13px">접수된 신청서가 없습니다.</p>';
+      } else if (currentAdminTab === 'cards') {
+        body.innerHTML = Object.values(db.cards).map(c => `
+          <div class="post-card">
+            <div class="post-title">${esc(c.name)} <span style="font-size:11px;color:var(--text-muted)">(${esc(c.id)})</span></div>
+            <div class="post-meta"><span>${esc(c.company)}</span><span>${esc(c.phone)}</span></div>
+            <div class="post-actions">
+              <button class="post-btn" onclick="switchToCard('${esc(c.id)}')">이동</button>
+              <button class="post-btn" onclick="adminResetCardPw('${esc(c.id)}')">비번초기화</button>
+              ${c.id !== 'owner' ? `<button class="post-btn" style="color:#dc2626" onclick="adminDeleteCard('${esc(c.id)}')">삭제</button>` : ''}
             </div>
           </div>
         `).join('');
-      } else if(currentAdminTab === 'create'){
-        body.innerHTML = `
-          <div class="field-group"><label class="field-label">명함 고유 ID (예: kim01)</label><input class="field-input" id="adm_id"></div>
-          <div class="field-group"><label class="field-label">고객 성함</label><input class="field-input" id="adm_name"></div>
-          <div class="field-group"><label class="field-label">직함</label><input class="field-input" id="adm_role"></div>
-          <div class="field-group"><label class="field-label">소속/회사</label><input class="field-input" id="adm_comp"></div>
-          <div class="field-group"><label class="field-label">연락처</label><input class="field-input" id="adm_phone"></div>
-          <div class="field-group"><label class="field-label">초기 로그인 비밀번호</label><input class="field-input" id="adm_pw" value="1234"></div>
-          <button class="btn-primary" onclick="adminCreateCustomerCard()">➕ 고객 명함 즉시 개설</button>
-        `;
-      } else if(currentAdminTab === 'requests'){
-        const reqs = db.cardRequests || [];
-        body.innerHTML = reqs.length ? reqs.map((r,i)=>`
-          <div style="padding:10px;border:1px solid var(--border);border-radius:12px;margin-bottom:8px;">
-            <div style="font-weight:800;font-size:13px;">${escHtml(r.name)} (${escHtml(r.wishId)}) · ${escHtml(r.phone)}</div>
-            <div style="font-size:12px;color:var(--muted);margin:4px 0;">${escHtml(r.company)} / ${escHtml(r.memo)}</div>
-            <div style="display:flex;gap:6px;margin-top:6px;">
-              <button class="btn-sm btn-success" onclick="prefillFromRequest(${i})">이 정보로 생성</button>
-              <button class="btn-sm btn-danger" onclick="db.cardRequests.splice(${i},1);saveDB();renderAdminTab();">삭제</button>
-            </div>
+      } else if (currentAdminTab === 'members') {
+        const mems = db.members || [];
+        body.innerHTML = mems.length ? mems.map((m, i) => `
+          <div class="toggle-row">
+            <div><b>${esc(m.name)}</b> (${esc(m.id)})<div style="font-size:11px;color:var(--text-muted)">${esc(m.phone)} · ${m.points||0}P</div></div>
+            <button class="mini-btn" style="color:#dc2626" onclick="db.members.splice(${i},1);saveDB();renderAdminTab('members')">삭제</button>
           </div>
-        `).join('') : '<div style="font-size:12px;color:var(--muted);text-align:center;padding:20px;">대기 중인 신청 내역이 없습니다.</div>';
-      } else if(currentAdminTab === 'users'){
-        const us = db.users || [];
-        body.innerHTML = us.length ? us.map(u=>`
-          <div style="padding:10px;border:1px solid var(--border);border-radius:12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;">
-            <div><b>${escHtml(u.name)}</b> (${escHtml(u.id)})<div style="font-size:11px;color:var(--muted);">${escHtml(u.phone||'')} · ${u.points||0}P</div></div>
-            <span class="tag-pill">${escHtml(u.role||'member')}</span>
-          </div>
-        `).join('') : '<div style="font-size:12px;color:var(--muted);text-align:center;padding:20px;">가입된 회원이 없습니다.</div>';
-      } else if(currentAdminTab === 'cloud'){
+        `).join('') : '<p style="text-align:center;color:var(--text-muted);padding:20px;font-size:13px">가입된 회원이 없습니다.</p>';
+      } else if (currentAdminTab === 'cloud') {
         body.innerHTML = `
-          <div class="info-banner">Firebase Realtime Database 주소를 입력하면 여러 기기·방문자 간 실시간 동기화가 작동합니다.</div>
-          <div class="field-group"><label class="field-label">Firebase DB URL</label><input class="field-input" id="adm_cloudUrl" value="${escHtml(getCloudUrl())}"></div>
-          <button class="btn-primary" style="margin-bottom:14px;" onclick="saveCloudUrlSetting()">☁️ 클라우드 DB 주소 저장 및 동기화</button>
-          <div class="field-group"><label class="field-label">관리자 새 비밀번호</label><input class="field-input" type="password" id="adm_newPw"></div>
-          <button class="btn-outline" onclick="changeAdminPassword()">🔐 관리자 비밀번호 변경</button>
+          <div class="form-group"><label class="form-label">Firebase Realtime DB URL</label><input class="form-input" id="admCloudUrl" value="${esc(getCloudUrl())}"></div>
+          <button class="full-btn" style="margin-bottom:14px" onclick="saveAdminCloudUrl()">☁️ 실시간 DB 저장 및 동기화</button>
+          <div class="form-group"><label class="form-label">관리자 새 비밀번호 (4자 이상)</label><input class="form-input" type="password" id="admNewPw"></div>
+          <button class="btn-outline" style="width:100%" onclick="changeAdminPw()">🔐 관리자 비밀번호 변경</button>
         `;
       }
     }
 
-    function prefillFromRequest(i){
-      const r = db.cardRequests[i];
-      currentAdminTab = 'create';
-      renderAdminTab();
-      document.getElementById('adm_id').value = r.wishId;
-      document.getElementById('adm_name').value = r.name;
-      document.getElementById('adm_comp').value = r.company;
-      document.getElementById('adm_phone').value = r.phone;
+    function prefillAdminCreate(i) {
+      const r = db.requests[i];
+      renderAdminTab('create');
+      document.getElementById('admCardId').value = r.wishId || ('card' + Date.now().toString().slice(-4));
+      document.getElementById('admName').value = r.name || '';
+      document.getElementById('admComp').value = r.role || '';
+      document.getElementById('admPhone').value = r.phone || '';
     }
 
-    async function adminCreateCustomerCard(){
-      const id = document.getElementById('adm_id').value.trim();
-      const name = document.getElementById('adm_name').value.trim();
-      const role = document.getElementById('adm_role').value.trim() || '대표';
-      const company = document.getElementById('adm_comp').value.trim();
-      const phone = document.getElementById('adm_phone').value.trim();
-      const pw = document.getElementById('adm_pw').value || '1234';
-      if(!id || !name) return showToast('명함 ID와 고객 성함을 입력하세요.');
-      if(db.cards[id]) return showToast('이미 존재하는 명함 ID입니다.');
+    async function adminCreateCard() {
+      const id = document.getElementById('admCardId').value.trim();
+      const name = document.getElementById('admName').value.trim();
+      const company = document.getElementById('admComp').value.trim();
+      const role = document.getElementById('admRole').value.trim() || '대표';
+      const phone = document.getElementById('admPhone').value.trim();
+      const pw = document.getElementById('admPw').value || '1234';
+      if (!id || !name) return showToast('명함 ID와 성함을 입력하세요.');
+      if (db.cards[id]) return showToast('이미 존재하는 ID입니다.');
 
       const pwHash = await hashPw(pw);
-      const base = deepClone(DEFAULT_OWNER_CARD);
-      base.id = id;
-      base.ownerUserId = id;
-      base.ownerPwHash = pwHash;
-      base.name = name;
-      base.role = role;
-      base.company = company;
-      base.phone = phone;
-      base.likes = 0;
-      base.portfolios = [];
-      base.events = [];
-      base.promoVideos = [];
-      base.ads = [];
-      base.cardBook = [];
-      db.cards[id] = normalizeCard(base, id);
+      db.cards[id] = makeDefaultCard(id, {
+        pwHash, name, company, role, phone,
+        headerCompany: company || name,
+        headerIntro: `${name} 님의 스마트 전자명함입니다.`,
+        logoValue: company || name,
+        slides: [], promoVideos: [], ads: [], careers: [], portfolios: [],
+        notices: [], platforms: [], events: [], posts: [], cardBook: [],
+        likeCount: 0, liked: false, shareCount: 0
+      });
       saveDB();
-      showToast(`${name} 고객님의 명함(${id})이 생성되었습니다!`);
-      currentAdminTab = 'cards';
-      renderAdminTab();
+
+      const cardUrl = location.origin + location.pathname + '?id=' + encodeURIComponent(id);
+      const resBox = document.getElementById('adminCreatedResult');
+      const qrBox = document.getElementById('adminCreatedQr');
+      resBox.style.display = 'block';
+      qrBox.innerHTML = '';
+      if (typeof QRCode !== 'undefined') {
+        new QRCode(qrBox, { text: cardUrl, width: 120, height: 120 });
+      }
+      document.getElementById('adminCreatedUrl').textContent = cardUrl;
+      showToast(`🎉 ${name} 님의 명함(${id})이 생성되었습니다!`);
     }
 
-    async function adminResetCardPw(id){
-      const npw = prompt(`[${id}] 명함의 새 비밀번호를 입력하세요 (기본: 1234)`, '1234');
-      if(!npw) return;
-      const h = await hashPw(npw);
-      if(db.cards[id]) db.cards[id].ownerPwHash = h;
-      const u = db.users.find(x => x.id === id || x.cardId === id);
-      if(u) u.pwHash = h;
-      saveDB(); showToast('비밀번호가 초기화되었습니다.');
+    async function adminResetCardPw(id) {
+      const npw = prompt(`[${id}] 명함의 새 비밀번호를 입력하세요`, '1234');
+      if (!npw) return;
+      db.cards[id].pwHash = await hashPw(npw);
+      saveDB();
+      showToast('비밀번호가 변경되었습니다.');
     }
 
-    function switchToCard(id){
+    function adminDeleteCard(id) {
+      if (id === 'owner' || !confirm(`[${id}] 명함을 삭제하시겠습니까?`)) return;
+      delete db.cards[id];
+      if (activeCardId === id) { activeCardId = 'owner'; setCardUrl('owner'); }
+      saveDB();
+      renderAdminTab('cards');
+      renderAll();
+    }
+
+    function switchToCard(id) {
       activeCardId = id;
       setCardUrl(id);
       closeModal('adminCenterModal');
       renderAll();
       showToast(`[${db.cards[id].name}] 명함으로 이동했습니다.`);
     }
-    function saveCloudUrlSetting(){
-      const url = document.getElementById('adm_cloudUrl').value.trim();
-      localStorage.setItem('tc_cloud_db_url', url);
+
+    function saveAdminCloudUrl() {
+      localStorage.setItem(CLOUD_URL_KEY, document.getElementById('admCloudUrl').value.trim());
       saveDB(); syncFromCloud(true);
-      showToast('클라우드 DB 설정이 저장되었습니다.');
+      showToast('☁️ 실시간 DB 설정이 저장되었습니다.');
     }
-    async function changeAdminPassword(){
-      const nw = document.getElementById('adm_newPw').value;
-      if(nw.length < 4) return showToast('4자 이상 입력하세요.');
-      db.adminPwHash = await hashPw(nw);
-      saveDB(); showToast('관리자 비밀번호가 변경되었습니다.');
+
+    async function changeAdminPw() {
+      const nw = document.getElementById('admNewPw').value;
+      if (nw.length < 4) return showToast('4자 이상 입력하세요.');
+      db.adminHash = await hashPw(nw);
+      saveDB();
+      showToast('🔐 관리자 비밀번호가 변경되었습니다.');
     }
 
     /* =====================================================================
        10. 서비스 핸들러, 출석체크 달력, 명함첩, 정보매거진, N pay, AI 비서, 달력
        ===================================================================== */
-    function handleServiceClick(id){
-      const c = getActiveCard();
-      if(id === 'call'){ if(c.phone) location.href = 'tel:'+c.phone; }
-      else if(id === 'cardBook') openCardBook();
-      else if(id === 'video') openVideoFeedModal();
-      else if(id === 'ad') openAdModal();
-      else if(id === 'attend') openAttendanceModal();
-      else if(id === 'magazine') openBoardModal('꿀팁정보');
-      else if(id === 'opentalk'){
-        if(c.openTalkUrl) window.open(c.openTalkUrl, '_blank');
+    function handleServiceClick(key) {
+      const c = getCard();
+      if (key === 'checkin') openAttendanceModal();
+      else if (key === 'cardbook') openCardBook();
+      else if (key === 'create') openCardRequestOrCreate();
+      else if (key === 'gift') {
+        openGenericModal('🎁 톡선물하기', `
+          <p style="font-size:13px;line-height:1.55;margin-bottom:14px">소중한 지인이나 거래처에 감사의 마음을 전해보세요.</p>
+          <a class="full-btn" style="display:block;text-align:center;text-decoration:none" href="https://gift.kakao.com" target="_blank" rel="noopener">카카오톡 선물하기 열기 ↗</a>
+        `);
+      }
+      else if (key === 'ai') openAiModal();
+      else if (key === 'video') openVideoFeedModal();
+      else if (key === 'ad') openAdModal();
+      else if (key === 'talk') {
+        if (c.openTalkUrl) window.open(c.openTalkUrl, '_blank');
         else showToast('등록된 오픈채팅 링크가 없습니다.');
       }
-      else if(id === 'map'){
-        if(c.address) window.open('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(c.address), '_blank');
+    }
+
+    function getAttendanceDates() {
+      if (db.session?.role === 'member') {
+        const m = db.members.find(x => x.id === db.session.id);
+        if (m) { if (!Array.isArray(m.attendanceDates)) m.attendanceDates = []; return m.attendanceDates; }
       }
-      else if(id === 'share') openShareModal();
+      if (db.session?.role === 'admin' || db.session?.role === 'customer') {
+        if (!Array.isArray(db.attendanceDates)) db.attendanceDates = [];
+        return db.attendanceDates;
+      }
+      try {
+        const arr = JSON.parse(localStorage.getItem(GUEST_ATTEND_KEY) || '[]');
+        return Array.isArray(arr) ? arr : [];
+      } catch (e) { return []; }
+    }
+    function saveAttendanceDates(arr) {
+      if (db.session?.role === 'member') {
+        const m = db.members.find(x => x.id === db.session.id);
+        if (m) { m.attendanceDates = arr; saveDB(); return; }
+      }
+      if (db.session?.role === 'admin' || db.session?.role === 'customer') {
+        db.attendanceDates = arr; saveDB(); return;
+      }
+      localStorage.setItem(GUEST_ATTEND_KEY, JSON.stringify(arr));
     }
 
-    let attendViewYear = new Date().getFullYear();
-    let attendViewMonth = new Date().getMonth();
-
-    function getAttendanceDates(){
-      const key = db.session ? db.session.userId : 'guest';
-      db.attendanceByUser = db.attendanceByUser || {};
-      return db.attendanceByUser[key] || [];
-    }
-    function saveAttendanceDates(dates){
-      const key = db.session ? db.session.userId : 'guest';
-      db.attendanceByUser = db.attendanceByUser || {};
-      db.attendanceByUser[key] = dates;
-      saveDB();
-    }
-
-    function openAttendanceModal(){
+    function openAttendanceModal() {
       const now = new Date();
-      attendViewYear = now.getFullYear();
-      attendViewMonth = now.getMonth();
+      attendYear = now.getFullYear();
+      attendMonth = now.getMonth();
       renderAttendanceCalendarModal();
     }
-    function changeAttendMonth(delta){
-      attendViewMonth += delta;
-      if(attendViewMonth < 0){ attendViewMonth = 11; attendViewYear--; }
-      if(attendViewMonth > 11){ attendViewMonth = 0; attendViewYear++; }
+    function changeAttendMonth(delta) {
+      attendMonth += delta;
+      if (attendMonth < 0) { attendMonth = 11; attendYear--; }
+      if (attendMonth > 11) { attendMonth = 0; attendYear++; }
       renderAttendanceCalendarModal();
     }
-    function renderAttendanceCalendarModal(){
+    function renderAttendanceCalendarModal() {
       const dates = getAttendanceDates();
-      const todayKey = formatDateKey(new Date());
+      const todayKey = new Date().toISOString().slice(0, 10);
       const checkedToday = dates.includes(todayKey);
+      const first = new Date(attendYear, attendMonth, 1).getDay();
+      const last = new Date(attendYear, attendMonth + 1, 0).getDate();
+      const prefix = `${attendYear}-${String(attendMonth + 1).padStart(2, '0')}`;
+      const monthCount = dates.filter(d => d.startsWith(prefix)).length;
 
-      const firstDay = new Date(attendViewYear, attendViewMonth, 1).getDay();
-      const lastDate = new Date(attendViewYear, attendViewMonth + 1, 0).getDate();
-      const monthPrefix = `${attendViewYear}-${String(attendViewMonth+1).padStart(2,'0')}`;
-      const monthCount = dates.filter(d => d.startsWith(monthPrefix)).length;
-
-      let cells = '';
-      ['일','월','화','수','목','금','토'].forEach((w,i)=>{
-        cells += `<div class="cal-head" style="color:${i===0?'#ef4444':i===6?'#3b82f6':'var(--muted)'}">${w}</div>`;
-      });
-      for(let i=0;i<firstDay;i++) cells += '<div></div>';
-      for(let d=1;d<=lastDate;d++){
-        const key = `${monthPrefix}-${String(d).padStart(2,'0')}`;
+      let cells = ['일','월','화','수','목','금','토'].map((w, i) =>
+        `<div class="cal-dow ${i===0?'sun':i===6?'sat':''}">${w}</div>`
+      ).join('');
+      for (let i = 0; i < first; i++) cells += '<div></div>';
+      for (let d = 1; d <= last; d++) {
+        const key = `${prefix}-${String(d).padStart(2, '0')}`;
         const stamped = dates.includes(key);
-        const isToday = key === todayKey;
-        cells += `<div class="cal-cell ${isToday?'today':''}" style="${stamped?'background:rgba(16,185,129,.14);border-color:#10b981;font-weight:900;':''}">
-          <span>${d}</span>
-          ${stamped?'<span style="font-size:12px;">✅</span>':''}
+        cells += `<div class="cal-day ${stamped?'checked-day':''} ${key===todayKey?'selected':''}">
+          <span class="num">${d}</span>
+          ${stamped ? '<span style="font-size:11px">✅</span>' : ''}
         </div>`;
       }
 
-      const myPoints = db.session && db.users.find(u=>u.id===db.session.userId)
-        ? db.users.find(u=>u.id===db.session.userId).points || 0 : (dates.length * 5);
+      const pts = db.session?.role === 'member'
+        ? (db.members.find(x => x.id === db.session.id)?.points || 0)
+        : (db.points || 0);
 
       openGenericModal('📅 이달의 출석체크', `
-        <div class="info-banner" style="display:flex;justify-content:space-between;align-items:center;">
-          <span>이번 달 출석: <b>${monthCount}일</b> · 누적: <b>${myPoints}P</b></span>
-          <button class="btn-sm ${checkedToday?'':'btn-success'}" onclick="doAttendanceStamp()">${checkedToday?'오늘 출석완료 ✓':'오늘 출석도장 찍기 (+5P)'}</button>
+        <div class="toggle-row" style="margin-bottom:12px">
+          <span>이번 달 <b>${monthCount}일</b> 출석 · 보유 <b>${pts} P</b></span>
+          <button class="mini-btn" style="background:var(--primary);color:#fff;border-color:var(--primary)" onclick="doAttendanceStamp()">${checkedToday ? '출석완료 ✓' : '출석도장 +5P'}</button>
         </div>
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-          <button class="btn-sm" onclick="changeAttendMonth(-1)">◀ 이전달</button>
-          <b>${attendViewYear}년 ${attendViewMonth+1}월</b>
-          <button class="btn-sm" onclick="changeAttendMonth(1)">다음달 ▶</button>
+        <div class="cal-header">
+          <div class="cal-nav">
+            <button onclick="changeAttendMonth(-1)">‹</button>
+            <span>${attendYear}년 ${attendMonth + 1}월</span>
+            <button onclick="changeAttendMonth(1)">›</button>
+          </div>
         </div>
         <div class="cal-grid">${cells}</div>
       `);
     }
-
-    function doAttendanceStamp(){
+    function doAttendanceStamp() {
       const dates = getAttendanceDates();
-      const todayKey = formatDateKey(new Date());
-      if(dates.includes(todayKey)) return showToast('오늘은 이미 출석체크를 완료했습니다!');
+      const todayKey = new Date().toISOString().slice(0, 10);
+      if (dates.includes(todayKey)) return showToast('오늘은 이미 출석체크를 완료했습니다!');
       dates.push(todayKey);
       saveAttendanceDates(dates);
-      if(db.session){
-        const u = db.users.find(x=>x.id===db.session.userId);
-        if(u) u.points = (u.points||0) + 5;
+      if (db.session?.role === 'member') {
+        const m = db.members.find(x => x.id === db.session.id);
+        if (m) m.points = (m.points || 0) + 5;
+        saveDB();
+      } else {
+        db.points = (db.points || 0) + 5;
         saveDB();
       }
       renderAll();
       renderAttendanceCalendarModal();
-      showToast('오늘 출석체크 완료! (+5P 적립)');
+      showToast('🎉 오늘 출석체크 완료! (+5 P)');
     }
 
-    function openCardBook(){
+    function openCardBook() {
       const list = getActiveCardBook();
-      openGenericModal(`📇 내 명함첩 (${list.length}명)`, `
-        <div class="info-banner">지인이나 거래처 명함을 저장하고 언제든 원터치로 전화·방문할 수 있습니다.</div>
-        ${list.length ? list.map((m,i)=>`
-          <div style="padding:10px;border:1px solid var(--border);border-radius:12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;">
-            <div>
-              <b>${escHtml(m.name)}</b> <span style="font-size:11px;color:var(--muted);">${escHtml(m.role||'')}</span>
-              <div style="font-size:11px;color:var(--muted);">${escHtml(m.company||'')} · ${escHtml(m.phone||'')}</div>
-            </div>
-            <div style="display:flex;gap:6px;">
-              ${m.phone?`<a href="tel:${escHtml(m.phone)}" class="btn-sm">📞 전화</a>`:''}
-              <button class="btn-sm btn-danger" onclick="deleteFromCardBook(${i})">삭제</button>
+      openGenericModal(`📒 내 명함첩 (${list.length}명)`, `
+        ${list.length ? list.map((m, i) => `
+          <div class="toggle-row">
+            <div><b>${esc(m.name)}</b><div style="font-size:11px;color:var(--text-muted)">${esc(m.company||'')} · ${esc(m.phone||'')}</div></div>
+            <div style="display:flex;gap:5px">
+              ${m.phone ? `<a class="mini-btn" style="text-decoration:none" href="tel:${esc(m.phone)}">📞</a>` : ''}
+              <button class="mini-btn" style="color:#dc2626" onclick="deleteFromCardBook(${i})">삭제</button>
             </div>
           </div>
-        `).join('') : '<div style="text-align:center;padding:20px;font-size:12px;color:var(--muted);">저장된 명함이 없습니다.</div>'}
-        <div style="padding:12px;background:var(--surface-2);border-radius:12px;margin-top:10px;">
-          <div style="font-weight:800;font-size:12px;margin-bottom:6px;">+ 새 명함 직접 등록</div>
-          <input class="field-input" id="cb_name" placeholder="성함" style="margin-bottom:6px;">
-          <input class="field-input" id="cb_comp" placeholder="회사 / 직함" style="margin-bottom:6px;">
-          <input class="field-input" id="cb_phone" placeholder="전화번호" style="margin-bottom:8px;">
-          <button class="btn-primary" onclick="addManualCardBook()">+ 명함첩에 저장</button>
+        `).join('') : '<p style="text-align:center;color:var(--text-muted);padding:18px;font-size:13px">보관된 명함이 없습니다.</p>'}
+        <div style="padding:12px;background:var(--bg-soft);border:1px solid var(--border);border-radius:14px;margin-top:10px">
+          <div class="form-group"><input class="form-input" id="cbName" placeholder="이름"></div>
+          <div class="form-group"><input class="form-input" id="cbComp" placeholder="소속/회사"></div>
+          <div class="form-group"><input class="form-input" id="cbPhone" placeholder="전화번호"></div>
+          <button class="full-btn" onclick="addManualCardBook()">+ 명함첩에 직접 저장</button>
         </div>
       `);
     }
-    function addManualCardBook(){
-      const name = document.getElementById('cb_name').value.trim();
-      const company = document.getElementById('cb_comp').value.trim();
-      const phone = document.getElementById('cb_phone').value.trim();
-      if(!name) return showToast('성함을 입력하세요.');
+    function addManualCardBook() {
+      const name = document.getElementById('cbName').value.trim();
+      const company = document.getElementById('cbComp').value.trim();
+      const phone = document.getElementById('cbPhone').value.trim();
+      if (!name) return showToast('이름을 입력하세요.');
       const list = getActiveCardBook();
-      list.unshift({ id:'cb_'+Date.now(), name, company, phone, role:'' });
+      list.unshift({ name, company, phone });
       saveActiveCardBook(list);
-      renderAll(); openCardBook(); showToast('명함첩에 추가되었습니다!');
+      openCardBook();
+      showToast('📒 명함첩에 저장되었습니다.');
     }
-    function deleteFromCardBook(i){
+    function deleteFromCardBook(i) {
       const list = getActiveCardBook();
       list.splice(i, 1);
       saveActiveCardBook(list);
-      renderAll(); openCardBook();
+      openCardBook();
     }
 
-    function openVideoFeedModal(){
-      const vids = getActiveCard().promoVideos || [];
-      openGenericModal('🎬 홍보영상 피드', vids.length ? vids.map(v=>{
-        const yt = getYoutubeId(v.url);
-        return `
-          <div style="margin-bottom:14px;padding:10px;border:1px solid var(--border);border-radius:14px;">
-            <div style="font-weight:800;font-size:13px;margin-bottom:8px;">${escHtml(v.title)}</div>
-            ${yt ? `<iframe style="width:100%;aspect-ratio:16/9;border:0;border-radius:10px;" src="https://www.youtube.com/embed/${yt}" allowfullscreen></iframe>`
-                 : `<a href="${escHtml(v.url)}" target="_blank" class="btn-outline">영상 보러가기 ↗</a>`}
-          </div>
-        `;
-      }).join('') : '<div style="text-align:center;padding:20px;font-size:12px;color:var(--muted);">등록된 홍보영상이 없습니다.</div>');
-    }
-
-    function openAdModal(){
-      const ads = getActiveCard().ads || [];
-      openGenericModal('🎁 광고보고 포인트 받기', ads.length ? ads.map(a=>`
-        <div style="padding:12px;border:1px solid var(--border);border-radius:14px;margin-bottom:8px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <b>${escHtml(a.title)}</b>
-            <span class="tag-pill">+${a.reward||10}P</span>
-          </div>
-          <div style="font-size:12px;color:var(--muted);margin:6px 0;">${escHtml(a.desc||'')}</div>
-          <a href="${escHtml(a.url||'#')}" target="_blank" class="btn-outline" style="text-align:center;text-decoration:none;display:block;" onclick="showToast('광고 참여 확인! +${a.reward||10}P')">광고 확인하기 ↗</a>
+    function openVideoFeedModal() {
+      const vids = getCard().promoVideos || [];
+      openGenericModal('🎬 홍보영상', vids.length ? `<div class="video-feed-scroll">${vids.map(v => `
+        <div class="video-feed-card">
+          <div style="padding:10px 12px;font-weight:800;font-size:13px">${esc(v.title)}</div>
+          <iframe style="width:100%;aspect-ratio:16/9;border:0;display:block" src="${esc(toEmbedUrl(v.url))}" allowfullscreen></iframe>
         </div>
-      `).join('') : '<div style="text-align:center;padding:20px;font-size:12px;color:var(--muted);">현재 진행 중인 광고가 없습니다.</div>');
+      `).join('')}</div>` : '<p style="text-align:center;color:var(--text-muted);padding:20px">등록된 홍보영상이 없습니다.</p>');
     }
 
-    function openNaverPayAction(){
-      const c = getActiveCard();
+    function openAdModal() {
+      const c = getCard();
+      const ads = (c.ads && c.ads.length) ? c.ads : (db.ads || []);
+      openGenericModal('📺 광고보고 포인트 받기', ads.length ? ads.map(a => `
+        <div class="post-card">
+          <div class="post-title">${esc(a.title)}</div>
+          <div class="post-actions">
+            <span class="post-btn" style="background:var(--primary-soft);color:var(--primary)">+${a.reward||10} P</span>
+            <a class="post-btn" href="${esc(a.url||'#')}" target="_blank" rel="noopener" onclick="claimAdPoint(${a.reward||10})">광고 보기 ↗</a>
+          </div>
+        </div>
+      `).join('') : '<p style="text-align:center;color:var(--text-muted);padding:20px">진행 중인 광고가 없습니다.</p>');
+    }
+    function claimAdPoint(reward) {
+      const r = Math.min(20, Math.max(1, parseInt(reward, 10) || 10));
+      if (db.session?.role === 'member') {
+        const m = db.members.find(x => x.id === db.session.id);
+        if (m) m.points = (m.points || 0) + r;
+      } else {
+        db.points = (db.points || 0) + r;
+      }
+      saveDB(); renderAll();
+      showToast(`🪙 광고 참여 포인트 +${r} P 적립!`);
+    }
+
+    function openNaverPayAction(mode) {
+      const c = getCard();
       const pi = c.payInfo || {};
-      const accText = `${pi.bankName||''} ${pi.accountNo||''}`.trim();
-      openGenericModal('💚 N pay · 간편송금 & 결제', `
-        <div style="padding:14px;border:1px solid var(--border);border-radius:16px;background:var(--surface-2);margin-bottom:12px;">
-          <div style="font-size:12px;color:var(--muted);margin-bottom:4px;">입금 계좌 안내</div>
-          <div style="font-size:16px;font-weight:900;margin-bottom:4px;">${escHtml(accText || '등록된 계좌가 없습니다')}</div>
-          <div style="font-size:12px;color:var(--muted);margin-bottom:10px;">예금주: ${escHtml(pi.accountHolder || c.name)}</div>
-          ${accText ? `<button class="btn-primary" onclick="copyPayAccount()">📋 계좌번호 복사하기</button>` : ''}
+      const accStr = `${pi.bankName || ''} ${pi.accountNo || ''}`.trim();
+      openGenericModal(`💚 N pay · ${mode || '송금/결제'}`, `
+        <div style="padding:14px;background:var(--bg-soft);border:1px solid var(--border);border-radius:14px;margin-bottom:12px">
+          <div style="font-size:12px;color:var(--text-muted)">입금 계좌 안내</div>
+          <div style="font-size:16px;font-weight:800;margin:4px 0">${esc(accStr || '등록된 계좌가 없습니다')}</div>
+          <div style="font-size:12px;color:var(--text-sub);margin-bottom:10px">예금주: ${esc(pi.accountHolder || c.name)}</div>
+          ${accStr ? `<button class="full-btn" onclick="copyPayAccount()">📋 계좌번호 복사</button>` : ''}
         </div>
-        ${pi.payQrImg ? `<div style="text-align:center;margin-bottom:12px;"><img src="${escHtml(pi.payQrImg)}" style="max-width:180px;border-radius:12px;border:1px solid var(--border);"><div style="font-size:11px;color:var(--muted);margin-top:4px;">송금 QR 코드</div></div>` : ''}
-        <div style="display:grid;gap:8px;">
-          ${pi.sendUrl ? `<a href="${escHtml(pi.sendUrl)}" target="_blank" class="btn-outline" style="text-align:center;text-decoration:none;">💸 간편송금 바로가기 ↗</a>` : ''}
-          ${pi.payUrl ? `<a href="${escHtml(pi.payUrl)}" target="_blank" class="btn-outline" style="text-align:center;text-decoration:none;">🛒 온라인 결제 페이지 열기 ↗</a>` : ''}
+        ${pi.payQrImg ? `<div style="text-align:center;margin-bottom:12px"><img src="${esc(pi.payQrImg)}" style="max-width:180px;border-radius:12px;border:1px solid var(--border)"><div style="font-size:11px;color:var(--text-muted);margin-top:4px">송금 QR 코드</div></div>` : ''}
+        <div style="display:grid;gap:8px">
+          ${pi.sendUrl ? `<a class="btn-outline" style="text-decoration:none" href="${esc(pi.sendUrl)}" target="_blank" rel="noopener">💸 간편송금 링크 열기 ↗</a>` : ''}
+          ${pi.payUrl ? `<a class="btn-outline" style="text-decoration:none" href="${esc(pi.payUrl)}" target="_blank" rel="noopener">🛒 결제 페이지 열기 ↗</a>` : ''}
         </div>
       `);
     }
-    function copyPayAccount(){
-      const pi = getActiveCard().payInfo || {};
-      const str = `${pi.bankName||''} ${pi.accountNo||''}`.trim();
-      if(navigator.clipboard) navigator.clipboard.writeText(str);
-      showToast('계좌번호가 복사되었습니다!');
+    function copyPayAccount() {
+      const pi = getCard().payInfo || {};
+      const s = `${pi.bankName || ''} ${pi.accountNo || ''}`.trim();
+      if (navigator.clipboard) navigator.clipboard.writeText(s);
+      showToast('📋 계좌번호가 복사되었습니다!');
     }
 
-    function openAiModal(){
-      document.getElementById('aiModal').classList.contains('open') || openModal('aiModal');
-      const body = document.getElementById('aiBody');
-      if(!body.innerHTML.trim()){
-        appendAiMsg('bot', `안녕하세요! [${getActiveCard().name}] 명함 AI 비서입니다. 전화, 일정, 주소, 공유 등을 물어보시면 바로 실행해 드립니다.`);
-      }
+    function openAiModal() {
+      openModal('aiModal');
+      document.getElementById('aiWelcomeMsg').textContent = `안녕하세요! [${getCard().name}] 명함 비서예요. 전화·일정·약력·주소를 물어보거나 시켜 보세요.`;
     }
-    function appendAiMsg(who, text){
-      const body = document.getElementById('aiBody');
+    function appendAiChat(who, text) {
+      const log = document.getElementById('aiChatLog');
       const div = document.createElement('div');
-      div.style.cssText = `padding:9px 12px;border-radius:12px;font-size:12.5px;line-height:1.5;max-width:85%;${who==='bot'?'background:var(--surface-2);align-self:flex-start;':'background:var(--accent);color:#fff;align-self:flex-end;'}`;
-      div.innerText = text;
-      body.appendChild(div);
-      body.scrollTop = body.scrollHeight;
+      div.className = `ai-msg ${who}`;
+      div.textContent = text;
+      log.appendChild(div);
+      log.scrollTop = log.scrollHeight;
     }
-    function startVoiceCommand(){
+    function startVoiceCommand() {
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if(!SR) return showToast('이 브라우저는 음성인식을 지원하지 않습니다.');
+      if (!SR) return showToast('이 브라우저는 음성 인식을 지원하지 않습니다.');
       const rec = new SR();
       rec.lang = 'ko-KR';
-      rec.onresult = (e)=>{
-        const txt = e.results[0][0].transcript;
-        document.getElementById('aiInput').value = txt;
+      rec.onresult = e => {
+        document.getElementById('aiCmdInput').value = e.results[0][0].transcript;
         runAiCommand();
       };
       rec.start();
-      showToast('말씀해 주세요...');
+      showToast('🎙️ 말씀해 주세요...');
     }
-    function runAiCommand(preset){
-      const inp = document.getElementById('aiInput');
-      const cmd = (preset || inp.value).trim();
-      if(!cmd) return;
-      if(!preset) inp.value = '';
-      appendAiMsg('user', cmd);
+    function runAiCommand() {
+      const inp = document.getElementById('aiCmdInput');
+      const cmd = inp.value.trim();
+      if (!cmd) return;
+      inp.value = '';
+      appendAiChat('user', cmd);
 
-      const c = getActiveCard();
-      if(cmd.includes('전화')){
-        appendAiMsg('bot', `${c.name}님의 대표번호(${c.phone})로 연결할게요!`);
-        if(c.phone) setTimeout(()=>location.href='tel:'+c.phone, 500);
-      } else if(cmd.includes('일정') || cmd.includes('스케줄')){
-        const evs = c.events || [];
-        appendAiMsg('bot', evs.length ? `다가오는 일정은 ${evs[0].date} ${evs[0].time} [${evs[0].title}] 입니다.` : '등록된 일정이 없습니다.');
-      } else if(cmd.includes('주소') || cmd.includes('위치') || cmd.includes('길찾기')){
-        appendAiMsg('bot', `주소는 [${c.address}] 입니다. 구글지도를 열어드릴게요!`);
-        if(c.address) setTimeout(()=>window.open('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(c.address),'_blank'), 500);
-      } else if(cmd.includes('공유')){
-        appendAiMsg('bot', '명함 공유 창을 열어드릴게요!');
-        setTimeout(()=>{ closeModal('aiModal'); openShareModal(); }, 400);
-      } else if(cmd.includes('매거진') || cmd.includes('꿀팁')){
-        appendAiMsg('bot', '정보매거진 게시판을 열어드릴게요!');
-        setTimeout(()=>{ closeModal('aiModal'); openBoardModal('꿀팁정보'); }, 400);
+      const c = getCard();
+      if (cmd.includes('전화')) {
+        appendAiChat('bot', `${c.name} 님 번호(${c.phone})로 연결합니다.`);
+        if (c.phone) setTimeout(() => { location.href = 'tel:' + c.phone.replace(/[^0-9+]/g, ''); }, 400);
+      } else if (cmd.includes('약력') || cmd.includes('경력')) {
+        appendAiChat('bot', (c.careers || []).join('\n') || '등록된 약력이 없습니다.');
+      } else if (cmd.includes('일정')) {
+        const ev = (c.events || [])[0];
+        appendAiChat('bot', ev ? `가장 가까운 일정: ${ev.date} ${ev.time} [${ev.title}] (${ev.place})` : '등록된 일정이 없습니다.');
+      } else if (cmd.includes('주소') || cmd.includes('길찾기') || cmd.includes('위치')) {
+        appendAiChat('bot', `주소: ${c.address}\n구글 지도를 엽니다.`);
+        if (c.address) setTimeout(() => window.open('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(c.address), '_blank'), 400);
       } else {
-        appendAiMsg('bot', `[${c.name}] · ${c.role} (${c.company}) | 전화: ${c.phone} | 이메일: ${c.email}`);
+        appendAiChat('bot', `${c.name} (${c.company} · ${c.role})\n📞 ${c.phone}\n✉️ ${c.email}\n📍 ${c.address}`);
       }
     }
 
-    let currentBoardCat = '꿀팁정보';
-    let currentBoardPage = 1;
-    function openBoardModal(cat){
+    function openBoardModal(cat) {
       currentBoardCat = cat || '꿀팁정보';
       currentBoardPage = 1;
       renderBoardModal();
+      openModal('boardModal');
     }
-    function renderBoardModal(){
+    function renderBoardModal() {
+      const c = getCard();
+      document.getElementById('boardModalTitle').textContent = `${c.name}의 정보매거진`;
       const cats = ['꿀팁정보','꿀템정보','핫이슈','사는이야기'];
-      const filtered = (db.boardPosts || []).filter(p => p.category === currentBoardCat);
+      document.getElementById('boardCatTabs').innerHTML = cats.map(ct =>
+        `<button class="tab-chip ${currentBoardCat===ct?'active':''}" onclick="currentBoardCat='${ct}';currentBoardPage=1;renderBoardModal()">${ct}</button>`
+      ).join('');
+      document.getElementById('boardOwnerBar').style.display = canEditActiveCard() ? 'block' : 'none';
+
+      const list = (c.posts || []).filter(p => p.category === currentBoardCat);
       const perPage = 10;
-      const totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
-      const slice = filtered.slice((currentBoardPage-1)*perPage, currentBoardPage*perPage);
+      const totalPages = Math.max(1, Math.ceil(list.length / perPage));
+      const slice = list.slice((currentBoardPage - 1) * perPage, currentBoardPage * perPage);
 
-      openGenericModal('📰 정보매거진 커뮤니티', `
-        <div class="tab-bar" style="margin-bottom:10px;">
-          ${cats.map(c=>`<button class="tab-pill ${currentBoardCat===c?'active':''}" onclick="currentBoardCat='${c}';currentBoardPage=1;renderBoardModal();">${c}</button>`).join('')}
-        </div>
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-          <span style="font-size:12px;color:var(--muted);">총 ${filtered.length}개 게시글</span>
-          <button class="btn-sm btn-success" onclick="closeModal('genericModal');openAddPostModal('${currentBoardCat}')">✏️ 새 글 작성</button>
-        </div>
-        ${slice.length ? slice.map(p=>`
-          <div style="padding:12px;border:1px solid var(--border);border-radius:14px;margin-bottom:10px;">
-            <div style="display:flex;justify-content:space-between;align-items:center;">
-              <b style="font-size:13.5px;">${escHtml(p.title)}</b>
-              ${(isAdmin() || (db.session && db.session.userId===p.authorId)) ? `<button class="btn-sm btn-danger" onclick="deletePost('${p.id}')">삭제</button>` : ''}
-            </div>
-            <div style="font-size:11px;color:var(--muted);margin:3px 0 8px;">${escHtml(p.author)} · ${new Date(p.createdAt).toLocaleDateString()}</div>
-            ${p.img ? `<img src="${escHtml(p.img)}" style="width:100%;max-height:200px;object-fit:cover;border-radius:10px;margin-bottom:8px;">` : ''}
-            ${p.youtube ? `<iframe style="width:100%;aspect-ratio:16/9;border:0;border-radius:10px;margin-bottom:8px;" src="https://www.youtube.com/embed/${getYoutubeId(p.youtube)}" allowfullscreen></iframe>` : ''}
-            <div style="font-size:12.5px;line-height:1.5;white-space:pre-line;margin-bottom:8px;">${escHtml(p.content)}</div>
-            ${p.link ? `<a href="${escHtml(p.link)}" target="_blank" style="font-size:12px;color:var(--accent);font-weight:700;display:inline-block;margin-bottom:8px;">🔗 관련 링크 바로가기 ↗</a>` : ''}
-            <div style="display:flex;gap:8px;align-items:center;padding-top:8px;border-top:1px solid var(--border);">
-              <button class="btn-sm" onclick="likePost('${p.id}')">👍 좋아요 ${p.likes||0}</button>
-              <span style="font-size:11px;color:var(--muted);">댓글 ${(p.comments||[]).length}</span>
-            </div>
-            ${(p.comments||[]).map(cm=>`<div style="font-size:11.5px;padding:6px 8px;background:var(--surface-2);border-radius:8px;margin-top:6px;"><b>${escHtml(cm.author)}:</b> ${escHtml(cm.text)}</div>`).join('')}
-            <div style="display:flex;gap:6px;margin-top:8px;">
-              <input class="field-input" id="cm_${p.id}" placeholder="댓글을 입력하세요..." style="padding:7px 10px;font-size:12px;">
-              <button class="btn-sm" onclick="addPostComment('${p.id}')">등록</button>
-            </div>
+      document.getElementById('boardPostList').innerHTML = slice.length ? slice.map(p => `
+        <div class="post-card">
+          <div class="post-title" onclick="this.parentElement.querySelector('.post-summary').classList.toggle('open')">${esc(p.title)}</div>
+          <div class="post-meta"><span>${esc(p.date||'')}</span><span>❤️ ${p.likes||0}</span></div>
+          <div class="post-summary open">
+            ${p.embed ? (p.embed.includes('youtube') || p.embed.includes('youtu.be')
+              ? `<iframe style="width:100%;aspect-ratio:16/9;border:0;border-radius:8px;margin-bottom:8px" src="${esc(toEmbedUrl(p.embed))}" allowfullscreen></iframe>`
+              : `<img src="${esc(p.embed)}" style="width:100%;max-height:180px;object-fit:cover;border-radius:8px;margin-bottom:8px">`) : ''}
+            <div>${esc(p.summary||'')}</div>
           </div>
-        `).join('') : '<div style="text-align:center;padding:24px;color:var(--muted);font-size:12px;">아직 등록된 글이 없습니다. 첫 글을 작성해 보세요!</div>'}
-        <div style="display:flex;justify-content:center;gap:6px;margin-top:8px;">
-          ${Array.from({length:totalPages},(_,i)=>i+1).map(n=>`<button class="btn-sm ${currentBoardPage===n?'btn-success':''}" onclick="currentBoardPage=${n};renderBoardModal();">${n}</button>`).join('')}
+          <div class="post-actions">
+            <button class="post-btn" onclick="likeBoardPost(${p.id})">👍 좋아요 ${p.likes||0}</button>
+            ${p.url ? `<a class="post-btn" href="${esc(p.url)}" target="_blank" rel="noopener">원문 보기 ↗</a>` : ''}
+            ${canEditActiveCard() ? `<button class="post-btn" style="color:#dc2626" onclick="deleteBoardPost(${p.id})">삭제</button>` : ''}
+          </div>
         </div>
-      `);
+      `).join('') : '<p style="text-align:center;color:var(--text-muted);padding:24px;font-size:13px">등록된 게시글이 없습니다.</p>';
+
+      document.getElementById('boardPagination').innerHTML = Array.from({ length: totalPages }, (_, i) => i + 1).map(n =>
+        `<button class="page-btn ${currentBoardPage===n?'active':''}" onclick="currentBoardPage=${n};renderBoardModal()">${n}</button>`
+      ).join('');
     }
 
-    function openAddPostModal(cat){
-      const defaultCat = cat || currentBoardCat || '꿀팁정보';
-      openGenericModal('✏️ 정보매거진 새 글 작성', `
-        <div class="field-group">
-          <label class="field-label">카테고리</label>
-          <select class="field-select" id="post_cat">
-            <option value="꿀팁정보" ${defaultCat==='꿀팁정보'?'selected':''}>💡 꿀팁정보</option>
-            <option value="꿀템정보" ${defaultCat==='꿀템정보'?'selected':''}>🛍️ 꿀템정보</option>
-            <option value="핫이슈" ${defaultCat==='핫이슈'?'selected':''}>🔥 핫이슈</option>
-            <option value="사는이야기" ${defaultCat==='사는이야기'?'selected':''}>☕ 사는이야기</option>
-          </select>
-        </div>
-        <div class="field-group"><label class="field-label">제목</label><input class="field-input" id="post_title" placeholder="제목을 입력하세요"></div>
-        <div class="field-group"><label class="field-label">내용</label><textarea class="field-textarea" id="post_content" placeholder="내용을 입력하세요"></textarea></div>
-        <div class="field-group">
-          <label class="field-label">사진 첨부 (URL 또는 파일업로드)</label>
-          <input class="field-input" id="post_img" placeholder="https://... (선택)">
-          <input type="file" accept="image/*" style="margin-top:6px;font-size:12px;" onchange="readImgToInput(this, 'post_img', 860)">
-        </div>
-        <div class="field-group"><label class="field-label">유튜브 링크 (선택)</label><input class="field-input" id="post_yt" placeholder="https://youtube.com/..."></div>
-        <div class="field-group"><label class="field-label">참고 링크 (선택)</label><input class="field-input" id="post_link" placeholder="https://..."></div>
-        <button class="btn-primary" onclick="saveNewPost()">📝 게시글 등록하기</button>
-      `);
+    function openAddPostModal() {
+      document.getElementById('newPostCat').value = currentBoardCat || '꿀팁정보';
+      document.getElementById('newPostTitle').value = '';
+      document.getElementById('newPostSummary').value = '';
+      document.getElementById('newPostUrl').value = '';
+      document.getElementById('newPostEmbed').value = '';
+      openModal('addPostModal');
     }
 
-    function saveNewPost(){
-      const category = document.getElementById('post_cat').value;
-      const title = document.getElementById('post_title').value.trim();
-      const content = document.getElementById('post_content').value.trim();
-      const img = document.getElementById('post_img').value.trim();
-      const youtube = document.getElementById('post_yt').value.trim();
-      const link = document.getElementById('post_link').value.trim();
-      if(!title || !content) return showToast('제목과 내용을 모두 입력하세요.');
+    function saveNewPost() {
+      const category = document.getElementById('newPostCat').value;
+      const title = document.getElementById('newPostTitle').value.trim();
+      const summary = document.getElementById('newPostSummary').value.trim();
+      const url = document.getElementById('newPostUrl').value.trim();
+      const embed = document.getElementById('newPostEmbed').value.trim();
+      if (!title || !summary) return showToast('제목과 요약 내용을 입력하세요.');
 
-      const author = db.session ? db.session.name : (getActiveCard().name + ' 방문자');
-      const authorId = db.session ? db.session.userId : 'guest';
-      db.boardPosts = db.boardPosts || [];
-      db.boardPosts.unshift({
-        id:'post_'+Date.now(), category, title, content, img, youtube, link,
-        author, authorId, createdAt:Date.now(), likes:0, comments:[]
+      const c = getCard();
+      c.posts.unshift({
+        id: Date.now(), category, date: new Date().toISOString().slice(0, 10),
+        title, summary, url, embed, likes: 0, comments: []
       });
+      currentBoardCat = category;
+      currentBoardPage = 1;
       saveDB();
+      closeModal('addPostModal');
       renderAll();
-      closeModal('genericModal');
       openBoardModal(category);
-      showToast('정보매거진에 글이 등록되었습니다!');
+      showToast('📰 정보매거진에 글이 등록되었습니다!');
     }
 
-    function likePost(id){
-      const p = db.boardPosts.find(x=>x.id===id);
-      if(p){ p.likes = (p.likes||0)+1; saveDB(); renderBoardModal(); }
+    function likeBoardPost(id) {
+      const p = (getCard().posts || []).find(x => x.id === id);
+      if (p) { p.likes = (p.likes || 0) + 1; saveDB(); renderBoardModal(); }
     }
-    function addPostComment(id){
-      const inp = document.getElementById('cm_'+id);
-      const text = inp.value.trim();
-      if(!text) return;
-      const p = db.boardPosts.find(x=>x.id===id);
-      if(p){
-        p.comments = p.comments || [];
-        p.comments.push({ author: db.session ? db.session.name : '방문자', text });
-        saveDB(); renderBoardModal();
-      }
-    }
-    function deletePost(id){
-      db.boardPosts = db.boardPosts.filter(x=>x.id!==id);
-      saveDB(); renderAll(); renderBoardModal(); showToast('게시글이 삭제되었습니다.');
+    function deleteBoardPost(id) {
+      const c = getCard();
+      c.posts = c.posts.filter(x => x.id !== id);
+      saveDB(); renderAll(); renderBoardModal();
+      showToast('게시글이 삭제되었습니다.');
     }
 
-    let calYear = new Date().getFullYear();
-    let calMonth = new Date().getMonth();
-    let calSelectedDate = formatDateKey(new Date());
-
-    function openCalendarModal(){
+    function openCalendarModal() {
       renderCalendar();
       openModal('calendarModal');
     }
-    function openCalendarForDate(dateStr){
-      const parts = dateStr.split('-');
-      calYear = parseInt(parts[0],10);
-      calMonth = parseInt(parts[1],10) - 1;
-      calSelectedDate = dateStr;
+    function openCalendarForDate(dateStr) {
+      const [y, m] = dateStr.split('-').map(Number);
+      calYear = y; calMonth = m - 1; selectedCalDate = dateStr;
       openCalendarModal();
     }
-    function changeMonth(delta){
+    function changeMonth(delta) {
       calMonth += delta;
-      if(calMonth < 0){ calMonth = 11; calYear--; }
-      if(calMonth > 11){ calMonth = 0; calYear++; }
+      if (calMonth < 0) { calMonth = 11; calYear--; }
+      if (calMonth > 11) { calMonth = 0; calYear++; }
       renderCalendar();
     }
-    function goCalToday(){
+    function goCalToday() {
       const n = new Date();
-      calYear = n.getFullYear(); calMonth = n.getMonth(); calSelectedDate = formatDateKey(n);
+      calYear = n.getFullYear(); calMonth = n.getMonth();
+      selectedCalDate = n.toISOString().slice(0, 10);
       renderCalendar();
     }
-    function renderCalendar(){
-      document.getElementById('calModalTitle').innerText = `${calYear}년 ${calMonth+1}월`;
-      const grid = document.getElementById('calGrid');
+    function renderCalendar() {
+      const c = getCard();
+      document.getElementById('calOwnerTitle').textContent = `${c.name} 님 일정표`;
+      document.getElementById('calMonthLabel').textContent = `${calYear}년 ${calMonth + 1}월`;
       const first = new Date(calYear, calMonth, 1).getDay();
-      const last = new Date(calYear, calMonth+1, 0).getDate();
-      const todayKey = formatDateKey(new Date());
-      const events = getActiveCard().events || [];
+      const last = new Date(calYear, calMonth + 1, 0).getDate();
+      const events = c.events || [];
 
-      let html = ['일','월','화','수','목','금','토'].map((w,i)=>
-        `<div class="cal-head" style="color:${i===0?'#ef4444':i===6?'#3b82f6':'var(--muted)'}">${w}</div>`
+      let html = ['일','월','화','수','목','금','토'].map((w, i) =>
+        `<div class="cal-dow ${i===0?'sun':i===6?'sat':''}">${w}</div>`
       ).join('');
-      for(let i=0;i<first;i++) html += '<div></div>';
-      for(let d=1;d<=last;d++){
-        const key = `${calYear}-${String(calMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
-        const hasEv = events.some(e=>e.date===key);
-        const cls = [key===todayKey?'today':'', key===calSelectedDate?'selected':''].join(' ');
-        html += `<div class="cal-cell ${cls}" onclick="calSelectedDate='${key}';renderCalendar();">
-          <span>${d}</span>${hasEv?'<span class="cal-dot"></span>':''}
+      for (let i = 0; i < first; i++) html += '<div></div>';
+      for (let d = 1; d <= last; d++) {
+        const key = `${calYear}-${String(calMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const dayEvs = events.filter(e => e.date === key);
+        html += `<div class="cal-day ${dayEvs.length?'has-ev':''} ${selectedCalDate===key?'selected':''}" onclick="selectedCalDate='${key}';renderCalendar()">
+          <span class="num">${d}</span>
+          ${dayEvs[0] ? `<span class="cal-mini-tag">${esc(dayEvs[0].title)}</span>` : ''}
         </div>`;
       }
-      grid.innerHTML = html;
+      document.getElementById('calGrid').innerHTML = html;
 
-      const dayEvs = events.filter(e=>e.date===calSelectedDate);
-      document.getElementById('calSelectedInfo').innerHTML = dayEvs.length
-        ? dayEvs.map(e=>`
-          <div style="margin-bottom:8px;">
-            <b>${escHtml(e.date)} ${escHtml(e.time||'')} · ${escHtml(e.title)}</b>
-            <div style="font-size:11.5px;color:var(--muted);margin:2px 0 6px;">${escHtml(e.location||'')}</div>
-            <div style="display:flex;gap:6px;">
-              <button class="btn-sm" onclick="downloadICS('${escHtml(e.id)}')">📅 캘린더 저장 (.ics)</button>
-              <a class="btn-sm" style="text-decoration:none;" target="_blank" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(e.title)}&details=${encodeURIComponent(e.location||'')}">구글캘린더</a>
-            </div>
+      const list = events.filter(e => e.date === selectedCalDate);
+      document.getElementById('calDetailBox').innerHTML = list.length ? list.map(ev => `
+        <div style="margin-bottom:8px">
+          <b>${esc(ev.date)} ${esc(ev.time||'')} · ${esc(ev.title)}</b>
+          <div style="font-size:12px;color:var(--text-muted);margin:3px 0 8px">${esc(ev.place||'')}</div>
+          <div style="display:flex;gap:6px">
+            <button class="mini-btn" onclick="downloadICS('${esc(ev.date)}','${esc(ev.title)}','${esc(ev.place||'')}')">📅 일정 저장 (.ics)</button>
+            <a class="mini-btn" style="text-decoration:none" target="_blank" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(ev.title)}&details=${encodeURIComponent(ev.place||'')}">구글 캘린더</a>
           </div>
-        `).join('')
-        : `<div><b>${calSelectedDate}</b> 등록된 일정이 없습니다.</div>`;
+        </div>
+      `).join('') : `<div style="font-size:13px"><b>${selectedCalDate}</b> 등록된 일정이 없습니다.</div>`;
     }
 
-    function downloadICS(id){
-      const ev = (getActiveCard().events || []).find(e=>e.id===id);
-      if(!ev) return;
-      const dt = ev.date.replace(/-/g,'');
-      const ics = [
-        'BEGIN:VCALENDAR',
-        'VERSION:2.0',
-        'BEGIN:VEVENT',
-        `SUMMARY:${ev.title}`,
-        `DTSTART:${dt}T090000`,
-        `DTEND:${dt}T100000`,
-        `LOCATION:${ev.location||''}`,
-        'END:VEVENT',
-        'END:VCALENDAR'
-      ].join('\r\n');
-      const blob = new Blob([ics], { type:'text/calendar;charset=utf-8' });
+    function downloadICS(date, title, place) {
+      const dt = (date || '').replace(/-/g, '');
+      const ics = `BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nSUMMARY:${title}\r\nDTSTART:${dt}T090000\r\nDTEND:${dt}T100000\r\nLOCATION:${place}\r\nEND:VEVENT\r\nEND:VCALENDAR`;
       const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = `${ev.title}.ics`;
+      a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
+      a.download = `${title || 'schedule'}.ics`;
       a.click();
     }
 
-    function openPrivacyModal(){ openModal('privacyModal'); }
+    function openPrivacyModal() {
+      openGenericModal('🔒 개인정보 처리방침', `
+        <div style="font-size:13px;line-height:1.65;color:var(--text-sub)">
+          1. 본 스마트 전자명함 플랫폼은 회원가입 및 명함 발급 신청에 필요한 최소한의 정보(아이디, 이름, 연락처)만을 수집합니다.<br><br>
+          2. 수집된 정보는 명함 제공 및 관리 목적 외에 제3자에게 제공되지 않습니다.<br><br>
+          3. 회원탈퇴 요청 시 회원의 모든 개인정보는 즉시 파기됩니다.
+        </div>
+      `);
+    }
 
     /* =====================================================================
-       11. 공통 모달(뒤로가기 스택 제어), 토스트, 전체 렌더링, 부팅
+       11. 공통 모달 (모바일 뒤로가기 시 팝업만 닫히도록 스택 제어) & 부팅
        ===================================================================== */
     const modalStack = [];
     let closingFromPopstate = false;
@@ -3020,37 +2932,32 @@
     let historyBackTimer = null;
     let pendingCardUrl = null;
 
-    function setCardUrl(id){
+    function setCardUrl(id) {
       const nextUrl = (id === 'owner') ? location.pathname : ('?id=' + encodeURIComponent(id));
-      if(pendingHistoryBack > 0 || modalStack.length > 0){
-        pendingCardUrl = nextUrl;
-      }
+      if (pendingHistoryBack > 0 || modalStack.length > 0) pendingCardUrl = nextUrl;
       history.replaceState(history.state, '', nextUrl);
     }
 
-    function flushHistoryBack(){
+    function flushHistoryBack() {
       historyBackTimer = null;
-      if(pendingHistoryBack <= 0) return;
+      if (pendingHistoryBack <= 0) return;
       const curDepth = (history.state && typeof history.state.__modalDepth === 'number') ? history.state.__modalDepth : 0;
       const diff = curDepth - modalStack.length;
       pendingHistoryBack = 0;
-      if(diff > 0){
-        history.go(-diff);
-      } else {
-        pendingCardUrl = null;
-      }
+      if (diff > 0) history.go(-diff);
+      else pendingCardUrl = null;
     }
 
-    function openModal(id){
+    function openModal(id) {
       const el = document.getElementById(id);
-      if(!el) return;
+      if (!el) return;
       const alreadyOpen = el.classList.contains('open');
       el.classList.add('open');
-      if(!alreadyOpen){
+      if (!alreadyOpen) {
         const idx = modalStack.indexOf(id);
-        if(idx >= 0) modalStack.splice(idx, 1);
+        if (idx >= 0) modalStack.splice(idx, 1);
         modalStack.push(id);
-        if(pendingHistoryBack > 0){
+        if (pendingHistoryBack > 0) {
           pendingHistoryBack--;
           history.replaceState({ __modalDepth: modalStack.length }, '', location.href);
         } else {
@@ -3059,117 +2966,62 @@
       }
     }
 
-    function closeModal(id){
+    function closeModal(id) {
       const el = document.getElementById(id);
-      if(!el) return;
+      if (!el) return;
       const wasOpen = el.classList.contains('open');
       el.classList.remove('open');
       const idx = modalStack.indexOf(id);
-      if(idx >= 0) modalStack.splice(idx, 1);
+      if (idx >= 0) modalStack.splice(idx, 1);
 
-      if(wasOpen && !closingFromPopstate){
+      if (wasOpen && !closingFromPopstate) {
         pendingHistoryBack++;
-        if(!historyBackTimer){
-          historyBackTimer = setTimeout(flushHistoryBack, 0);
-        }
+        if (!historyBackTimer) historyBackTimer = setTimeout(flushHistoryBack, 0);
       }
     }
 
-    document.querySelectorAll('.modal-backdrop').forEach(m=>{
-      m.addEventListener('click', (e)=>{ if(e.target===m) closeModal(m.id); });
+    document.querySelectorAll('.modal-backdrop').forEach(m => {
+      m.addEventListener('click', e => { if (e.target === m) closeModal(m.id); });
     });
 
-    window.addEventListener('popstate', (e)=>{
+    window.addEventListener('popstate', e => {
       const targetDepth = (e.state && typeof e.state.__modalDepth === 'number') ? e.state.__modalDepth : 0;
-      if(modalStack.length > targetDepth){
+      if (modalStack.length > targetDepth) {
         closingFromPopstate = true;
-        try{
-          while(modalStack.length > targetDepth){
+        try {
+          while (modalStack.length > targetDepth) {
             const topId = modalStack.pop();
-            const topEl = document.getElementById(topId);
-            if(topEl) topEl.classList.remove('open');
+            document.getElementById(topId)?.classList.remove('open');
           }
         } finally {
           closingFromPopstate = false;
         }
       }
-      if(pendingCardUrl){
+      if (pendingCardUrl) {
         const u = pendingCardUrl;
         pendingCardUrl = null;
         history.replaceState(e.state, '', u);
       }
     });
 
-    function openGenericModal(title, html){
-      document.getElementById('genericTitle').innerText = title;
-      document.getElementById('genericBody').innerHTML = html;
+    function openGenericModal(title, html) {
+      document.getElementById('genericModalTitle').textContent = title;
+      document.getElementById('genericModalBody').innerHTML = html;
       openModal('genericModal');
     }
 
     let toastTimer = null;
-    function showToast(msg){
+    function showToast(msg) {
       const el = document.getElementById('toast');
-      el.innerText = msg;
+      el.textContent = msg;
       el.classList.add('show');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(()=>el.classList.remove('show'), 2600);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
     }
 
-    async function renderAll(){
-      applyTone(db.tone || 'light');
-      renderHeaderAndProfile();
-      renderSlider();
-      renderPaperCard();
-      renderCareers();
-      renderPortfolios();
-      renderServices();
-      renderPlatforms();
-      renderMagazinePreview();
-      renderEventsPreview();
-      renderFooter();
-      renderDockAndAuth();
-      document.getElementById('cardBookCount').innerText = `${getActiveCardBook().length}개 저장`;
-      const dates = getAttendanceDates();
-      document.getElementById('attendBtnText').innerText = dates.includes(formatDateKey(new Date())) ? t('출석완료 ✓') : t('출석체크 +5P');
-      await applyDynamicTranslation();
-    }
-
-    /* 스크롤 맨 위로 버튼 */
-    window.addEventListener('scroll', () => {
-      const btn = document.getElementById('scrollTopBtn');
-      if(btn) btn.classList.toggle('show', window.scrollY > 280);
-    }, { passive: true });
-
-    /* 도착 인트로 초기화 */
-    function initArrivalIntro(){
-      const intro = document.getElementById('arrivalIntro');
-      if(!intro) return;
-      const c = getActiveCard();
-      document.getElementById('introCardName').innerText = c.name || '스마트 전자명함';
-      document.getElementById('introCardRole').innerText = [c.company, c.role].filter(Boolean).join(' · ') || '모바일 스마트 명함';
-      const logoBox = document.getElementById('introLogoBox');
-      if(c.photo){
-        logoBox.innerHTML = `<img src="${escHtml(c.photo)}" alt="프로필">`;
-      } else if(c.headerLogo){
-        logoBox.innerHTML = `<img src="${escHtml(c.headerLogo)}" alt="로고">`;
-      } else {
-        logoBox.innerText = (c.name || 'TC').slice(0,2);
-      }
-
-      const startBtn = document.getElementById('introStartBtn');
-      const hint = intro.querySelector('.intro-hint');
-      if(startBtn) startBtn.addEventListener('click', (e)=>{ e.stopPropagation(); dismissArrivalIntro(); });
-      if(hint) hint.addEventListener('click', (e)=>{ e.stopPropagation(); dismissArrivalIntro(); });
-
-      setTimeout(()=>{ dismissArrivalIntro(); }, 1850);
-    }
-
-    initAuthHashes().then(()=>{
-      activeCardId = getUrlCardId();
-      renderAll();
-      initArrivalIntro();
-      syncFromCloud(false);
-    });
+    renderAll();
+    initArrivalIntro();
+    syncFromCloud(false);
   </script>
 </body>
 </html>
